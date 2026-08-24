@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${urbanist.variable} ${oswald.variable} ${sourceCodePro.variable} h-full antialiased`}
+      className={`${urbanist.variable} ${oswald.variable} ${sourceCodePro.variable} h-full`}
     >
       <body className="min-h-full flex flex-col">
         <TooltipProvider>{children}</TooltipProvider>
