@@ -61,6 +61,12 @@ screens → hardening), each gated on pixel parity with the `.dc.html` prototype
   Invented-where-silent (flagged in comments at the definition site): createdAt dates, the
   archived search row, non-hydrofoil artifact/bookmark splits, G05D treemap count, org name,
   design abstracts. Color conflicts resolved to RailTree (#2DD4BF sensors, #FBBF24 aquadyne).
+- **Deferred to M6: strategy read model.** The results screens' strategy panel shows the
+  search's stored input (verbatim invention description + "HF-3 invention disclosure.pdf"
+  chip; design query image + emphasis + Locarno scope; portfolio "312 pasted · 296 resolved
+  · 16 dupes/lapsed" + grouping + last-run). DATA-LAYER.md specifies no read-side strategy
+  API — add `SearchesApi.getStrategy(id)` (read union mirroring `SearchInput` + resolution
+  stats) when M6 builds the panel; source strings live in fiq-04/05/10 strategy `<aside>`s.
 
 ## Stack (pinned at scaffold)
 
