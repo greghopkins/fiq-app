@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#F4F7FA}
+a{color:#1D7FB0;text-decoration:none}
+a:hover{color:#14406B}
+*{box-sizing:border-box}
+::selection{background:#BDE9FA}
+
+[data-pin-reveal]{opacity:0;transition:opacity .15s ease}
+[data-pin-row]:hover [data-pin-reveal],[data-pin-reveal][data-pinned="1"],[data-pin-reveal]:focus-visible{opacity:1}
+aside[data-screen-label="Rail"] nav + div{position:relative}
+aside[data-screen-label="Rail"] nav + div::before{content:"";position:absolute;bottom:100%;left:0;right:0;height:30px;background:linear-gradient(to top,#0F1C33 10%,rgba(15,28,51,0));opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+aside[data-screen-label="Rail"] nav[data-scroll-more="1"] + div::before{opacity:1}
+aside[data-screen-label="Rail"] nav[data-scroll-more="1"] + div [data-scroll-btn]{opacity:1 !important;pointer-events:auto !important}
+aside[data-screen-label="Rail"] div:has(+ nav){position:relative}
+aside[data-screen-label="Rail"] div:has(+ nav)::after{content:"";position:absolute;top:100%;left:0;right:0;height:30px;background:linear-gradient(to bottom,#0F1C33 10%,rgba(15,28,51,0));opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+aside[data-screen-label="Rail"] div:has(+ nav[data-scroll-above="1"])::after{opacity:1}
+aside[data-screen-label="Rail"] nav{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.16) transparent}
+[data-tip]{position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:-4px;bottom:calc(100% + 6px);background:#0B1628;color:#DCE8F7;font:600 11px 'Urbanist',system-ui,sans-serif;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:90;border:1px solid rgba(255,255,255,0.14);box-shadow:0 6px 18px rgba(0,0,0,0.4);pointer-events:none}
+@keyframes fiqShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+@keyframes fiqSpin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="display:flex;height:100vh;overflow-y:hidden;overflow-x:auto;background:#F4F7FA;font-family:'Urbanist',system-ui,sans-serif;color:#14243D">
+  <div style="{{ railWrapStyle }}">
+    <div style="{{ railCollapsedLayer }}">
+      <dc-import name="RailCollapsed" active="utility" view="{{ railView }}" on-show-table="{{ showTable }}" on-show-groups="{{ showGroups }}" hint-size="52px,100%" style="width:52px;height:100%"></dc-import>
+    </div>
+    <div style="{{ railExpandedLayer }}">
+  <aside data-screen-label="Rail" style="height:100%;width:240px;flex-shrink:0;background:#0F1C33;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:10px;padding:16px 16px 12px 16px">
+      <img src="assets/fiq-logo-icon-small.png" alt="FluidityIQ" style="width:24px;height:24px;object-fit:contain">
+      <img src="assets/fiq-logo.png" alt="FluidityIQ" style="height:18px;object-fit:contain">
+    </div>
+    <div style="padding:0 12px 2px 12px">
+      <button data-cmdk-trigger="1" style="display:flex;align-items:center;gap:8px;width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:7px 10px;color:#8FA5C4;font-family:'Urbanist',sans-serif;font-size:12.5px;cursor:pointer;text-align:left" style-hover="background:rgba(255,255,255,0.1);color:#C9D9EE">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <span style="flex:1">Jump to…</span>
+        <span style="font-family:'Source Code Pro',monospace;font-size:10.5px;color:#5D7397;border:1px solid rgba(255,255,255,0.14);border-radius:5px;padding:1px 5px">⌘K</span>
+      </button>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:2px">
+      <dc-import name="RailTree" screen="results-utility" view="{{ railView }}" active-search="{{ railActiveSearch }}" on-show-table="{{ showTable }}" on-show-groups="{{ showGroups }}" hint-size="100%,360px"></dc-import>
+      
+    </nav>
+    <div style="padding:0 14px 8px 14px;flex-shrink:0"><dc-import name="RailPinnedToggle" hint-size="100%,32px"></dc-import></div>
+    <div style="padding:8px 14px 6px 14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:1px">
+      <a href="mailto:support@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path></svg>Support</a>
+      <a href="mailto:feedback@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"></path><path d="M6 12h16"></path></svg>Feedback</a>
+    </div>
+    <div style="padding:2px 10px 10px 10px">
+      <dc-import name="AccountMenu" sub="sam@hopkins.house" hint-size="100%,44px"></dc-import>
+    </div>
+  </aside>
+    </div>
+  </div>
+  <div style="position:relative;flex:1;display:flex;flex-direction:column;min-width:1200px">
+    <header data-screen-label="Top bar" style="height:52px;flex-shrink:0;background:#FFFFFF;border-bottom:1px solid #E3EAF2;display:flex;align-items:center;gap:10px;padding:0 16px">
+      <button onClick="{{ toggleRail }}" title="Toggle sidebar (⌘B)" style="height:30px;margin-left:-16px;border:none;border-radius:0 999px 999px 0;background:#0F1C33;color:#C9D9EE;display:flex;align-items:center;padding:0 12px 0 10px;cursor:pointer;flex-shrink:0;box-shadow:0 2px 5px rgba(15,28,51,0.28),1px 0 3px rgba(15,28,51,0.16)" style-hover="background:linear-gradient(90deg,#0F1C33 0%,#1B2A44 55%);color:#fff;box-shadow:0 3px 7px rgba(15,28,51,0.4),1px 0 3px rgba(15,28,51,0.2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+      </button>
+      <nav style="display:flex;align-items:center;gap:7px;font-size:13px;color:#6B7C95;flex:1;min-width:0">
+        <a href="fiq-02-library.dc.html" style="color:#6B7C95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:1;min-width:36px" style-hover="color:#14243D">Hydrofoil Drive Systems</a>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#B6C4D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        <span style="font-weight:700;color:#14243D;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ searchName }}</span>
+      </nav>
+      <button title="Re-run this strategy" style="flex-shrink:0;display:flex;align-items:center;gap:6px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+        Refresh
+      </button>
+      <button style="flex-shrink:0;display:flex;align-items:center;gap:6px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+        Export
+      </button>
+    </header>
+    <div style="flex:1;display:flex;min-height:0">
+    <sc-if value="{{ isRunning }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Search running" style="flex:1;min-width:0;overflow-y:auto;background:#F8FAFD;display:flex;justify-content:center">
+      <div style="width:100%;max-width:740px;padding:44px 24px 60px 24px">
+        <div style="display:flex;align-items:center;gap:14px">
+          <span style="width:38px;height:38px;border-radius:50%;border:3px solid #D9E6F2;border-top-color:#157FAC;animation:fiqSpin 0.9s linear infinite;flex-shrink:0"></span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:19px;font-weight:800;letter-spacing:-0.01em">Running your search</div>
+            <div style="margin-top:2px;font-size:12.5px;color:#6B7C95">Started <span style="font-family:'Source Code Pro',monospace">{{ runElapsed }}</span> ago · you can leave this page — results keep building and we'll notify you.</div>
+          </div>
+          <button style="flex-shrink:0;display:flex;align-items:center;gap:6px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>
+            Notify me
+          </button>
+          <button onClick="{{ cancelRun }}" style="flex-shrink:0;border:1px solid #DCE4EE;background:#fff;color:#B4232A;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#FDF1F1">Cancel run</button>
+        </div>
+        <div style="margin-top:26px;background:#fff;border:1px solid #E3EAF2;border-radius:13px;padding:8px 6px">
+          <sc-for list="{{ runStages }}" as="rs" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:9px;background:{{ rs.bg }}">
+              <sc-if value="{{ rs.done }}"><span style="width:20px;height:20px;border-radius:50%;background:#DCF3E4;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#2E7D3A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span></sc-if>
+              <sc-if value="{{ rs.active }}"><span style="width:20px;height:20px;border-radius:50%;border:2.5px solid #D9E6F2;border-top-color:#157FAC;animation:fiqSpin 0.9s linear infinite;flex-shrink:0"></span></sc-if>
+              <sc-if value="{{ rs.pending }}"><span style="width:20px;height:20px;border-radius:50%;border:2px solid #E3EAF2;flex-shrink:0"></span></sc-if>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:baseline;gap:10px">
+                  <span style="font-size:13.5px;font-weight:{{ rs.weight }};color:{{ rs.color }}">{{ rs.label }}</span>
+                  <sc-if value="{{ rs.sub }}"><span style="font-size:11.5px;color:#8296AE">{{ rs.sub }}</span></sc-if>
+                  <sc-if value="{{ rs.active }}"><span style="margin-left:auto;font-family:'Source Code Pro',monospace;font-size:12px;font-weight:600;color:#157FAC">{{ runPct }}%</span></sc-if>
+                </div>
+                <sc-if value="{{ rs.active }}">
+                  <span style="display:block;margin-top:7px;height:5px;border-radius:3px;background:#EDF2F8;overflow:hidden"><span style="display:block;height:100%;width:{{ runPct }}%;border-radius:3px;background:linear-gradient(90deg,#46C0EC,#157FAC);transition:width 0.15s linear"></span></span>
+                </sc-if>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="margin-top:22px;display:flex;align-items:center;gap:10px">
+          <span style="font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:0.15em;text-transform:uppercase;color:#6B7C95;white-space:nowrap">Top candidates so far</span>
+          <span style="font-family:'Source Code Pro',monospace;font-size:12px;font-weight:600;color:#157FAC">{{ runCount }}</span>
+          <span style="flex:1;height:1px;background:#E3EAF2"></span>
+        </div>
+        <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ runSkeletons }}" as="sk" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E3EAF2;border-radius:11px;padding:10px 14px;opacity:{{ sk.op }}">
+              <span style="width:34px;height:42px;border-radius:6px;flex-shrink:0;background:linear-gradient(90deg,#EEF3F9 25%,#F7FAFD 50%,#EEF3F9 75%);background-size:200% 100%;animation:fiqShimmer 1.6s linear infinite"></span>
+              <span style="flex:1;display:flex;flex-direction:column;gap:7px"><span style="height:10px;width:{{ sk.w1 }};border-radius:5px;background:linear-gradient(90deg,#EEF3F9 25%,#F7FAFD 50%,#EEF3F9 75%);background-size:200% 100%;animation:fiqShimmer 1.6s linear infinite"></span><span style="height:10px;width:{{ sk.w2 }};border-radius:5px;background:linear-gradient(90deg,#EEF3F9 25%,#F7FAFD 50%,#EEF3F9 75%);background-size:200% 100%;animation:fiqShimmer 1.6s linear infinite"></span></span>
+              <span style="width:56px;height:18px;border-radius:9px;flex-shrink:0;background:linear-gradient(90deg,#EEF3F9 25%,#F7FAFD 50%,#EEF3F9 75%);background-size:200% 100%;animation:fiqShimmer 1.6s linear infinite"></span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin:18px 0 0 0;font-size:12px;color:#8296AE;line-height:1.6">Stages stream over the run's event feed — no polling. Utility runs typically finish in 60–90 seconds; this demo compresses one to about 15.</p>
+      </div>
+    </div>
+    </sc-if>
+    <sc-if value="{{ notRunning }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Strategy tray" style="width:36px;flex-shrink:0;height:100%;background:#fff;border-right:1px solid #E3EAF2;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0">
+      <button onClick="{{ toggleStrategy }}" title="Toggle strategy panel (S)" style="{{ trayStratStyle }}">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <span style="writing-mode:vertical-rl;font-size:11.5px;font-weight:700;letter-spacing:0.04em">Strategy</span>
+        <span style="font-family:'Source Code Pro',monospace;font-size:9.5px;font-weight:600;border:1px solid #D7E1EC;border-radius:4px;padding:1px 4px;background:#fff;color:#6B7C95">S</span>
+      </button>
+    </div>
+    <sc-if value="{{ strategyOpen }}" hint-placeholder-val="{{ false }}">
+      <aside data-screen-label="Strategy panel" style="width:250px;flex-shrink:0;border-right:1px solid #E3EAF2;background:#fff;overflow-y:auto;padding:16px">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:12px">
+          <span style="font-size:13px;font-weight:800;flex:1">Search strategy</span>
+          <button onClick="{{ toggleStrategy }}" title="Close strategy panel" style="width:26px;height:26px;border:none;border-radius:7px;background:transparent;color:#8296AE;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9;color:#14243D">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+        <sc-if value="{{ notPortfolio }}" hint-placeholder-val="{{ true }}">
+        <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:8px">Invention description</div>
+        <p style="margin:0;font-size:12.5px;line-height:1.6;color:#3A4A63">An electric pod drive for hydrofoil watercraft integrating motor, reduction gearbox, and contra-rotating propellers inside a retractable foil strut. Sealed coolant loops couple the motor casing to ambient water; blind-mate couplings allow dockside pod exchange.</p>
+        </sc-if>
+        <sc-if value="{{ isPortfolio }}" hint-placeholder-val="{{ false }}">
+        <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:8px">Portfolio scope</div>
+        <p style="margin:0;font-size:12.5px;line-height:1.6;color:#3A4A63"><b style="font-family:'Source Code Pro',monospace;font-weight:600">312</b> patent IDs pasted from public assignment records — AquaDyne Marine and subsidiaries. Grouping is by claim coherence; there is no invention description to compare against.</p>
+        <div style="margin-top:10px;display:flex;gap:4px;flex-wrap:wrap"><span style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;color:#3A4A63">AquaDyne Marine</span><span style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;color:#3A4A63">AquaDyne Propulsion GmbH</span><span style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;color:#3A4A63">AD Marine KK</span></div>
+        </sc-if>
+        <div style="height:1px;background:#EDF2F8;margin:14px 0"></div>
+        <div style="display:flex;flex-direction:column;gap:11px;font-size:12.5px">
+          <div><div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:3px">Filing date</div><span style="font-family:'Source Code Pro',monospace;font-size:11.5px;color:#3A4A63">2015-01-01 —</span></div>
+          <div><div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:4px">Jurisdictions</div><div style="display:flex;gap:4px;flex-wrap:wrap"><span style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;color:#3A4A63">US</span><span style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;color:#3A4A63">EP</span><span style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;color:#3A4A63">WO</span><span style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;color:#3A4A63">JP</span><span style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;color:#3A4A63">KR</span></div></div>
+          <div><div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:3px">Publication type</div><span style="color:#3A4A63">All</span></div>
+          <sc-if value="{{ notPortfolio }}" hint-placeholder-val="{{ true }}">
+          <div><div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:4px">Attached artifacts</div>
+            <div style="display:flex;align-items:center;gap:7px;border:1px solid #E3EAF2;border-radius:8px;padding:7px 9px">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#157FAC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path></svg>
+              <span style="flex:1;min-width:0;font-size:11.5px;font-weight:600;color:#3A4A63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">HF-3 invention disclosure.pdf</span>
+            </div>
+          </div>
+          </sc-if>
+        </div>
+        <a href="fiq-03-new-search.dc.html" style="display:flex;align-items:center;justify-content:center;gap:7px;margin-top:16px;border:1px solid #DCE4EE;background:#fff;color:#14243D;border-radius:8px;padding:7px 0;font-size:12px;font-weight:700" style-hover="background:#F5F8FB">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+          Edit &amp; re-run
+        </a>
+      </aside>
+    </sc-if>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;min-height:0">
+    <div style="flex-shrink:0;background:#fff;border-bottom:1px solid #E3EAF2;display:flex;align-items:center;gap:10px;padding:8px 16px;overflow:hidden">
+      <div style="position:relative;flex:0 1 280px;min-width:120px">
+        <svg style="position:absolute;left:9px;top:8px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8296AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <input value="{{ q }}" onInput="{{ setQ }}" placeholder="Keyword filter — title, assignee, ID…" style="width:100%;border:1px solid #DCE4EE;border-radius:8px;background:#F8FAFD;padding:6px 10px 6px 28px;font-family:'Urbanist',sans-serif;font-size:12.5px;outline:none" style-focus="border-color:#46C0EC;background:#fff;box-shadow:0 0 0 3px rgba(70,192,236,0.18)">
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow-x:auto">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="2">
+          <button onClick="{{ c.remove }}" title="Remove filter" style="display:inline-flex;align-items:center;gap:6px;border:1px solid #C9E8F6;background:#F0FAFE;color:#157FAC;border-radius:7px;padding:3px 9px;font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#E3F5FC">
+            {{ c.label }}
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </sc-for>
+        <sc-if value="{{ hasChips }}" hint-placeholder-val="{{ false }}">
+          <button onClick="{{ clearFilters }}" style="border:none;background:transparent;color:#6B7C95;font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="color:#E5484D">Clear all</button>
+        </sc-if>
+      </div>
+      <span style="font-size:12px;color:#6B7C95;white-space:nowrap"><b style="font-family:'Source Code Pro',monospace;color:#14243D">{{ shownCount }}</b> of {{ totalCount }}</span>
+      <button onClick="{{ toggleSelect }}" style="display:flex;align-items:center;gap:6px;border:1px solid {{ selBtnBorder }};background:{{ selBtnBg }};color:{{ selBtnColor }};border-radius:8px;padding:5px 10px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">
+      {{ selBtnLabel }}
+      </button>
+    </div>
+    <sc-if value="{{ bulkVisible }}" hint-placeholder-val="{{ false }}">
+      <div style="flex-shrink:0;background:#0F1C33;color:#DCE8F7;display:flex;align-items:center;gap:12px;padding:8px 16px">
+        <span style="font-size:12.5px;font-weight:700"><span style="font-family:'Source Code Pro',monospace;color:#96F5F1">{{ selectedCount }}</span> selected</span>
+        <button onClick="{{ bulkBookmark }}" style="display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,0.2);background:rgba(255,255,255,0.08);color:#fff;border-radius:7px;padding:5px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:rgba(255,255,255,0.16)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+          Bookmark selection
+        </button>
+        <button style="border:1px solid rgba(255,255,255,0.2);background:transparent;color:#C9D9EE;border-radius:7px;padding:5px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:rgba(255,255,255,0.08)">Export selection</button>
+        <button onClick="{{ toggleSelect }}" style="margin-left:auto;border:none;background:transparent;color:#8FA5C4;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="color:#fff">Done</button>
+      </div>
+    </sc-if>
+    <div style="flex:1;display:flex;min-height:0">
+      <main style="flex:1;min-width:0;display:flex;flex-direction:column">
+        <sc-if value="{{ onTable }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1;overflow:auto;background:#fff">
+            <div style="display:grid;grid-template-columns:{{ gridCols }};gap:0;position:sticky;top:0;z-index:5;background:#FBFCFE;border-bottom:1px solid #E3EAF2;padding:0 16px">
+              <span style="padding:0;min-width:0;overflow:hidden"></span>
+              <span style="padding:9px 8px 9px 0;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE"></span>
+              <span style="padding:9px 8px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Patent</span>
+              <button onClick="{{ sortBySim }}" style="display:{{ simDisplay }};align-items:center;gap:4px;border:none;background:transparent;padding:9px 8px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:{{ simSortColor }};cursor:pointer">Similarity {{ simSortArrow }}</button>
+              <span style="padding:9px 8px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;display:{{ cmpDisplay }}">Comparison summary</span>
+              <span style="padding:9px 8px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Assignee</span>
+              <button onClick="{{ sortByFiled }}" style="display:{{ filedDisplay }};border:none;background:transparent;padding:9px 8px;text-align:left;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:{{ filedSortColor }};cursor:pointer">Filed {{ filedSortArrow }}</button>
+              <span style="padding:9px 8px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;display:{{ groupDisplay }}">Group</span>
+              <span style="padding:9px 0 9px 8px"></span>
+            </div>
+            <sc-for list="{{ rows }}" as="p" hint-placeholder-count="9">
+              <div onClick="{{ p.open }}" style="display:grid;grid-template-columns:{{ gridCols }};gap:0;align-items:center;padding:0 16px;border-bottom:1px solid #EDF2F8;cursor:pointer;background:{{ p.rowBg }}" style-hover="background:#F5FAFD">
+                <span style="padding:0;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:center;visibility:{{ selVis }}" onClick="{{ p.stopRow }}"><input type="checkbox" checked="{{ p.checked }}" onChange="{{ p.toggleSelected }}" style="width:15px;height:15px;accent-color:#14406B;cursor:pointer"></span>
+                <span style="padding:8px 8px 8px 0">
+                  <span style="width:40px;height:50px;border:1px solid #E3EAF2;border-radius:6px;background:#F8FAFD;display:flex;align-items:center;justify-content:center;overflow:hidden"><img src="assets/no-image.svg" alt="" style="width:22px;opacity:0.5"></span>
+                </span>
+                <span style="padding:8px;min-width:0">
+                  <span style="display:block;font-family:'Source Code Pro',monospace;font-size:11.5px;font-weight:600;color:#157FAC">{{ p.ucid }}</span>
+                  <span style="display:block;margin-top:2px;font-size:13px;font-weight:700;color:#14243D;line-height:1.35;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">{{ p.title }}</span>
+                </span>
+                <span style="padding:8px;display:{{ simDisplay }};align-items:center">
+                  <span style="display:inline-flex;align-items:center;gap:5px;border:1px solid {{ p.simBorder }};background:{{ p.simBg }};color:{{ p.simColor }};border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700;text-transform:capitalize;flex-shrink:0">{{ p.simIcon }} {{ p.similarity }}</span>
+                </span>
+                <span style="padding:8px;min-width:0;display:{{ cmpDisplay }}">
+                  <span style="display:flex;gap:6px;align-items:flex-start"><span style="flex-shrink:0;margin-top:1px;color:#2E7D3A;font-size:10px;font-weight:800">✓</span><span style="font-size:11.5px;line-height:1.45;color:#3A4A63;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">{{ p.alike }}</span></span>
+                  <span style="display:flex;gap:6px;align-items:flex-start;margin-top:3px"><span style="flex-shrink:0;margin-top:1px;color:#B4494E;font-size:10px;font-weight:800">≠</span><span style="font-size:11.5px;line-height:1.45;color:#6B7C95;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">{{ p.differs }}</span></span>
+                </span>
+                <span style="padding:8px;font-size:12.5px;font-weight:600;color:#3A4A63;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ p.assignee }}</span>
+                <span style="padding:8px;font-family:'Source Code Pro',monospace;font-size:11.5px;color:#3A4A63;display:{{ filedDisplay }}">{{ p.filed }}</span>
+                <span style="padding:8px;display:{{ groupDisplay }}"><span style="display:inline-flex;align-items:center;border:1px solid #E3EAF2;background:#F8FAFD;color:#3A4A63;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:600;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis">{{ p.group }}</span></span>
+                <span style="padding:8px 0 8px 8px;display:flex;justify-content:flex-end" onClick="{{ p.stopRow }}">
+                  <button onClick="{{ p.toggleBookmark }}" title="Bookmark" style="width:28px;height:28px;border:none;border-radius:7px;background:transparent;color:{{ p.bmColor }};cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="{{ p.bmFill }}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+                  </button>
+                </span>
+              </div>
+            </sc-for>
+            <div style="padding:14px 16px;font-size:12px;color:#8296AE">{{ footerNote }}</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onGroups }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;overflow:auto;padding:18px 20px 40px 20px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+              <p style="margin:0;font-size:12.5px;color:#6B7C95;flex:1">{{ groupsIntro }}</p>
+              <button style="display:flex;align-items:center;gap:6px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+                Regroup
+              </button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px">
+              <sc-for list="{{ groupCards }}" as="g" hint-placeholder-count="8">
+                <button onClick="{{ g.filterTo }}" style="text-align:left;background:#fff;border:1px solid #E3EAF2;border-radius:13px;padding:15px 16px;cursor:pointer;font-family:'Urbanist',sans-serif" style-hover="border-color:#BFD3E6;box-shadow:0 4px 14px rgba(16,35,61,0.08)">
+                  <span style="display:flex;align-items:center;gap:8px">
+                    <span style="width:10px;height:10px;border-radius:3px;background:{{ g.color }};flex-shrink:0"></span>
+                    <span style="font-size:14px;font-weight:800;color:#14243D;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ g.name }}</span>
+                    <span style="font-family:'Oswald',sans-serif;font-size:16px;color:#3A4A63">{{ g.count }}</span>
+                  </span>
+                  <span style="display:block;margin-top:6px;font-size:12px;color:#6B7C95;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">{{ g.blurb }}</span>
+                  <span style="display:flex;align-items:center;gap:8px;margin-top:10px">
+                    <span style="font-family:'Oswald',sans-serif;font-size:9.5px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Avg match</span>
+                    <span style="flex:1;height:5px;border-radius:3px;background:#EDF2F8;overflow:hidden"><span style="display:block;height:100%;width:{{ g.scorePct }};background:{{ g.color }}"></span></span>
+                    <span style="font-family:'Source Code Pro',monospace;font-size:11px;color:#3A4A63">{{ g.score }}</span>
+                  </span>
+                </button>
+              </sc-for>
+            </div>
+            <p style="margin:14px 2px 0 2px;font-size:12px;color:#8296AE">134 results didn't cluster confidently and stay ungrouped.</p>
+          </div>
+        </sc-if>
+      </main>
+    </div>
+    </div>
+<sc-if value="{{ analyticsOpen }}" hint-placeholder-val="{{ true }}">
+        <aside data-screen-label="Analytics panel" style="{{ anaPanelStyle }}">
+          <div onMouseDown="{{ startAnaResize }}" title="Drag to resize" style="position:absolute;left:-4px;top:0;bottom:0;width:8px;cursor:col-resize;z-index:5;border-left:2px solid transparent" style-hover="border-left-color:#46C0EC"></div>
+          <div style="display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid #E3EAF2">
+            <span style="font-size:13px;font-weight:800;flex:1">Analytics</span>
+            <span style="font-size:11px;color:#8296AE">Click a value to filter</span>
+            <button onClick="{{ toggleAnalytics }}" title="Close analytics panel" style="width:26px;height:26px;border:none;border-radius:7px;background:transparent;color:#8296AE;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9;color:#14243D">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+            </button>
+          </div>
+          <div style="display:flex;gap:4px;padding:8px 12px;border-bottom:1px solid #E3EAF2">
+            <button onClick="{{ tabAssignee }}" style="flex:1;border:none;border-radius:7px;padding:6px 4px;background:{{ tAsgBg }};color:{{ tAsgColor }};font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer">Assignees</button>
+            <button onClick="{{ tabCountry }}" style="flex:1;border:none;border-radius:7px;padding:6px 4px;background:{{ tCtyBg }};color:{{ tCtyColor }};font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer">Jurisdictions</button>
+            <button onClick="{{ tabGroup }}" style="flex:1;border:none;border-radius:7px;padding:6px 4px;background:{{ tGrpBg }};color:{{ tGrpColor }};font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer">Groups</button>
+            <button onClick="{{ tabIpc }}" style="flex:1;border:none;border-radius:7px;padding:6px 4px;background:{{ tIpcBg }};color:{{ tIpcColor }};font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer">IPC</button>
+          </div>
+          <div style="flex:1;overflow-y:auto;padding:14px">
+            <sc-if value="{{ onAsg }}" hint-placeholder-val="{{ true }}">
+              <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:8px">Portfolio weight vs. recency</div>
+              <svg viewBox="0 0 300 170" style="width:100%;height:auto;background:#FBFCFE;border:1px solid #EDF2F8;border-radius:10px">
+                <line x1="34" y1="140" x2="290" y2="140" stroke="#DCE4EE" stroke-width="1"></line>
+                <line x1="34" y1="10" x2="34" y2="140" stroke="#DCE4EE" stroke-width="1"></line>
+                <text x="36" y="152" font-size="8" fill="#8296AE" font-family="Source Code Pro">2016</text>
+                <text x="150" y="152" font-size="8" fill="#8296AE" font-family="Source Code Pro">2020</text>
+                <text x="266" y="152" font-size="8" fill="#8296AE" font-family="Source Code Pro">2024</text>
+                <text x="8" y="16" font-size="8" fill="#8296AE" font-family="Source Code Pro">40</text>
+                <text x="8" y="138" font-size="8" fill="#8296AE" font-family="Source Code Pro">0</text>
+                <circle cx="216" cy="24" r="13" fill="#46C0EC" fill-opacity="0.75"></circle>
+                <circle cx="176" cy="66" r="10" fill="#24397A" fill-opacity="0.7"></circle>
+                <circle cx="238" cy="82" r="9" fill="#3699BE" fill-opacity="0.7"></circle>
+                <circle cx="252" cy="97" r="7" fill="#6D28D9" fill-opacity="0.55"></circle>
+                <circle cx="120" cy="106" r="6" fill="#0891B2" fill-opacity="0.6"></circle>
+                <circle cx="96" cy="118" r="5" fill="#64748B" fill-opacity="0.6"></circle>
+                <text x="216" y="27" font-size="7.5" fill="#fff" text-anchor="middle" font-family="Urbanist" font-weight="700">AquaDyne</text>
+              </svg>
+              <div style="display:flex;flex-direction:column;gap:4px;margin-top:12px">
+                <sc-for list="{{ assigneeStats }}" as="a" hint-placeholder-count="6">
+                  <button onClick="{{ a.toggle }}" style="display:flex;align-items:center;gap:9px;border:1px solid {{ a.border }};background:{{ a.bg }};border-radius:9px;padding:7px 10px;cursor:pointer;font-family:'Urbanist',sans-serif;text-align:left" style-hover="border-color:#9FCFE8">
+                    <span style="width:9px;height:9px;border-radius:3px;background:{{ a.color }};flex-shrink:0"></span>
+                    <span style="flex:1;font-size:12.5px;font-weight:600;color:#14243D;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ a.name }}</span>
+                    <span style="width:70px;height:5px;border-radius:3px;background:#EDF2F8;overflow:hidden"><span style="display:block;height:100%;width:{{ a.pct }};background:{{ a.color }}"></span></span>
+                    <span style="font-family:'Source Code Pro',monospace;font-size:11.5px;color:#3A4A63;min-width:20px;text-align:right">{{ a.count }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ onCty }}" hint-placeholder-val="{{ false }}">
+              <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:8px">Results by jurisdiction</div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <sc-for list="{{ countryStats }}" as="a" hint-placeholder-count="6">
+                  <button onClick="{{ a.toggle }}" style="display:flex;align-items:center;gap:9px;border:1px solid {{ a.border }};background:{{ a.bg }};border-radius:9px;padding:7px 10px;cursor:pointer;font-family:'Urbanist',sans-serif;text-align:left" style-hover="border-color:#9FCFE8">
+                    <span style="font-family:'Source Code Pro',monospace;font-size:11.5px;font-weight:600;color:#157FAC;width:24px">{{ a.name }}</span>
+                    <span style="flex:1;height:16px;border-radius:4px;background:#EDF2F8;overflow:hidden"><span style="display:block;height:100%;width:{{ a.pct }};background:linear-gradient(90deg,#46C0EC,#24397A)"></span></span>
+                    <span style="font-family:'Source Code Pro',monospace;font-size:11.5px;color:#3A4A63;min-width:26px;text-align:right">{{ a.count }}</span>
+                  </button>
+                </sc-for>
+              </div>
+              <p style="margin:10px 0 0 0;font-size:11px;color:#8296AE;line-height:1.5">Family members in other jurisdictions are folded into their representative record.</p>
+            </sc-if>
+            <sc-if value="{{ onGrp }}" hint-placeholder-val="{{ false }}">
+              <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:8px">Classification groups</div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <sc-for list="{{ groupStats }}" as="a" hint-placeholder-count="8">
+                  <button onClick="{{ a.toggle }}" style="display:flex;align-items:center;gap:9px;border:1px solid {{ a.border }};background:{{ a.bg }};border-radius:9px;padding:7px 10px;cursor:pointer;font-family:'Urbanist',sans-serif;text-align:left" style-hover="border-color:#9FCFE8">
+                    <span style="width:9px;height:9px;border-radius:3px;background:{{ a.color }};flex-shrink:0"></span>
+                    <span style="flex:1;font-size:12px;font-weight:600;color:#14243D;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ a.name }}</span>
+                    <span style="font-family:'Source Code Pro',monospace;font-size:11.5px;color:#3A4A63">{{ a.count }}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{ onIpc }}" hint-placeholder-val="{{ false }}">
+              <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:8px">IPC concentration</div>
+              <div style="display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:44px;gap:4px">
+                <button onClick="{{ ipcB63B.toggle }}" title="B63B — Ships, hulls, foils" style="grid-column:span 4;grid-row:span 2;border:none;border-radius:9px;background:#14406B;color:#fff;cursor:pointer;font-family:'Source Code Pro',monospace;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:8px"><span style="font-size:12px;font-weight:600">B63B</span><span style="font-family:Urbanist;font-size:10px;color:#9CC6E8">Hulls &amp; foils · 148</span></button>
+                <button onClick="{{ ipcB63H.toggle }}" title="B63H — Marine propulsion" style="grid-column:span 2;grid-row:span 2;border:none;border-radius:9px;background:#2278B5;color:#fff;cursor:pointer;font-family:'Source Code Pro',monospace;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;padding:8px"><span style="font-size:12px;font-weight:600">B63H</span><span style="font-family:Urbanist;font-size:10px;color:#C4E4F7">Propulsion · 96</span></button>
+                <button title="H02K — Dynamo-electric machines" style="grid-column:span 3;border:none;border-radius:9px;background:#46C0EC;color:#0F1C33;cursor:pointer;font-family:'Source Code Pro',monospace;display:flex;align-items:flex-end;padding:8px;gap:6px"><span style="font-size:11.5px;font-weight:600">H02K</span><span style="font-family:Urbanist;font-size:10px">54</span></button>
+                <button title="F03B — Hydraulic machines" style="grid-column:span 2;border:none;border-radius:9px;background:#96D8F0;color:#0F1C33;cursor:pointer;font-family:'Source Code Pro',monospace;display:flex;align-items:flex-end;padding:8px;gap:6px"><span style="font-size:11.5px;font-weight:600">F03B</span><span style="font-family:Urbanist;font-size:10px">31</span></button>
+                <button title="G05D — Systems control" style="border:none;border-radius:9px;background:#CFEAF8;color:#14406B;cursor:pointer;font-family:'Source Code Pro',monospace;display:flex;align-items:flex-end;padding:6px"><span style="font-size:10px;font-weight:600">G05D</span></button>
+              </div>
+              <p style="margin:10px 0 0 0;font-size:11px;color:#8296AE;line-height:1.5">Box area ∝ result count for the subclass. 83 further subclasses hold ≤ 12 results each.</p>
+            </sc-if>
+            <div style="margin-top:18px;border-top:1px solid #EDF2F8;padding-top:12px">
+              <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:8px">Filings by year × relevance</div>
+              <div style="display:flex;align-items:flex-end;gap:3px;height:88px">
+                <sc-for list="{{ yearBars }}" as="y" hint-placeholder-count="10">
+                  <span title="{{ y.tip }}" style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;gap:1px;cursor:default">
+                    <span style="height:{{ y.hi }};background:#2E9E44;border-radius:2px 2px 0 0"></span>
+                    <span style="height:{{ y.md }};background:#E2A93B"></span>
+                    <span style="height:{{ y.lo }};background:#D96A6E;border-radius:0 0 2px 2px"></span>
+                  </span>
+                </sc-for>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:4px;font-family:'Source Code Pro',monospace;font-size:9px;color:#8296AE"><span>2016</span><span>2020</span><span>2025</span></div>
+              <div style="display:flex;gap:10px;margin-top:8px;font-size:10.5px;color:#6B7C95">
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#2E9E44"></span>High</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#E2A93B"></span>Medium</span>
+                <span style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:2px;background:#D96A6E"></span>Low</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </sc-if>
+<sc-if value="{{ detail }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Patent detail" style="{{ readPanelStyle }}">
+      <div onMouseDown="{{ startResize }}" title="Drag to resize" style="position:absolute;left:-4px;top:0;bottom:0;width:8px;cursor:col-resize;z-index:5;border-left:2px solid transparent" style-hover="border-left-color:#46C0EC"></div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+        <div style="padding:14px 18px;border-bottom:1px solid #E3EAF2;display:flex;align-items:flex-start;gap:10px">
+          <div style="display:flex;gap:6px;margin-top:2px">
+            <button onClick="{{ prevDetail }}" title="Previous result" style="width:26px;height:26px;border:1px solid #DCE4EE;border-radius:7px;background:#fff;color:#3A4A63;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F5F8FB"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg></button>
+            <button onClick="{{ nextDetail }}" title="Next result" style="width:26px;height:26px;border:1px solid #DCE4EE;border-radius:7px;background:#fff;color:#3A4A63;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F5F8FB"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></button>
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="font-family:'Source Code Pro',monospace;font-size:13px;font-weight:600;color:#157FAC">{{ detail.ucid }}</span>
+              <span style="display:inline-flex;border:1px solid #D9F0E4;background:#F4FCF8;color:#047857;border-radius:6px;padding:1px 7px;font-size:10.5px;font-weight:700">{{ detail.status }}</span>
+            </div>
+            <h2 style="margin:4px 0 0 0;font-size:15.5px;font-weight:800;line-height:1.35">{{ detail.title }}</h2>
+          </div>
+          <button onClick="{{ toggleDetailBookmark }}" title="Bookmark" style="width:30px;height:30px;border:1px solid #DCE4EE;border-radius:8px;background:#fff;color:{{ detail.bmColor }};cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F5F8FB">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="{{ detail.bmFill }}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path></svg>
+          </button>
+          <button title="Open in new window" style="width:30px;height:30px;border:1px solid #DCE4EE;border-radius:8px;background:#fff;color:#3A4A63;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F5F8FB"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></button>
+          <button onClick="{{ closeDetail }}" title="Close" style="width:30px;height:30px;border:none;border-radius:8px;background:transparent;color:#8296AE;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9;color:#14243D"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+        </div>
+        <div style="display:flex;gap:2px;padding:8px 14px;border-bottom:1px solid #E3EAF2">
+          <button onClick="{{ dtabOverview }}" style="border:none;border-radius:7px;padding:6px 11px;background:{{ dOvBg }};color:{{ dOvColor }};font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer">Overview</button>
+          <button onClick="{{ dtabClaims }}" style="border:none;border-radius:7px;padding:6px 11px;background:{{ dClBg }};color:{{ dClColor }};font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer">Claims</button>
+          <button onClick="{{ dtabFamily }}" style="border:none;border-radius:7px;padding:6px 11px;background:{{ dFaBg }};color:{{ dFaColor }};font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer">Family &amp; citations</button>
+          <button onClick="{{ dtabDesc }}" style="border:none;border-radius:7px;padding:6px 11px;background:{{ dDeBg }};color:{{ dDeColor }};font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer">Description</button>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:16px 18px 40px 18px">
+          <sc-if value="{{ dOnOverview }}" hint-placeholder-val="{{ true }}">
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+              <span style="border:1px solid #EDF2F8;border-radius:9px;padding:8px 10px"><span style="display:block;font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Assignee</span><span style="display:block;margin-top:2px;font-size:12px;font-weight:700">{{ detail.assignee }}</span></span>
+              <span style="border:1px solid #EDF2F8;border-radius:9px;padding:8px 10px"><span style="display:block;font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Filed</span><span style="display:block;margin-top:2px;font-family:'Source Code Pro',monospace;font-size:12px;font-weight:600">{{ detail.filed }}</span></span>
+              <span style="border:1px solid #EDF2F8;border-radius:9px;padding:8px 10px"><span style="display:block;font-family:'Oswald',sans-serif;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Published</span><span style="display:block;margin-top:2px;font-family:'Source Code Pro',monospace;font-size:12px;font-weight:600">{{ detail.published }}</span></span>
+            </div>
+            <sc-if value="{{ notPortfolio }}" hint-placeholder-val="{{ true }}">
+            <div style="margin-top:12px;border:1px solid #C9E8F6;background:linear-gradient(150deg,#F0FAFE,#FDFEFF);border-radius:12px;padding:13px 14px">
+              <div style="display:flex;align-items:center;gap:7px;margin-bottom:6px">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#157FAC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path></svg>
+                <span style="font-size:12px;font-weight:800;color:#14406B">Why it matched your invention</span>
+                <span style="margin-left:auto;font-family:'Source Code Pro',monospace;font-size:12px;font-weight:600;color:#157FAC">{{ detail.score }}</span>
+              </div>
+              <p style="margin:0;font-size:12.5px;line-height:1.6;color:#2B4257">{{ detail.match }}</p>
+              <div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;border-top:1px solid rgba(21,127,172,0.15);padding-top:10px">
+                <div style="display:flex;gap:8px;align-items:flex-start">
+                  <span style="flex-shrink:0;display:inline-flex;align-items:center;gap:4px;border:1px solid #BCE5C5;background:#EFFAF1;color:#2E7D3A;border-radius:6px;padding:1px 7px;font-size:10px;font-weight:800;letter-spacing:0.04em;margin-top:1px">✓ ALIKE</span>
+                  <span style="font-size:12px;line-height:1.55;color:#2B4257">{{ detail.alike }}</span>
+                </div>
+                <div style="display:flex;gap:8px;align-items:flex-start">
+                  <span style="flex-shrink:0;display:inline-flex;align-items:center;gap:4px;border:1px solid #F2C6C8;background:#FDF1F1;color:#B4494E;border-radius:6px;padding:1px 7px;font-size:10px;font-weight:800;letter-spacing:0.04em;margin-top:1px">≠ DIFFERS</span>
+                  <span style="font-size:12px;line-height:1.55;color:#2B4257">{{ detail.differs }}</span>
+                </div>
+              </div>
+            </div>
+            </sc-if>
+            <div style="margin-top:14px">
+              <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:7px">Abstract</div>
+              <p style="margin:0;font-size:13px;line-height:1.65;color:#3A4A63">{{ detail.abstract }}</p>
+            </div>
+            <div style="margin-top:14px">
+              <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:7px">Classifications</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <sc-for list="{{ detail.ipcs }}" as="c" hint-placeholder-count="3">
+                  <span style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:7px;padding:3px 9px;font-family:'Source Code Pro',monospace;font-size:11.5px;font-weight:600;color:#3A4A63" title="IPC subclass">{{ c }}</span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="margin-top:14px">
+              <div style="display:flex;align-items:center;margin-bottom:7px">
+                <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE">Drawings</span>
+                <span style="margin-left:auto;font-size:11px;color:#8296AE">6 sheets · front page + figures</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+                <span style="aspect-ratio:3/4;border:1px solid #E3EAF2;border-radius:9px;background:#F8FAFD;display:flex;align-items:center;justify-content:center"><img src="assets/no-image.svg" alt="Figure placeholder" style="width:34px;opacity:0.45"></span>
+                <span style="aspect-ratio:3/4;border:1px solid #E3EAF2;border-radius:9px;background:#F8FAFD;display:flex;align-items:center;justify-content:center"><img src="assets/no-image.svg" alt="Figure placeholder" style="width:34px;opacity:0.45"></span>
+                <span style="aspect-ratio:3/4;border:1px solid #E3EAF2;border-radius:9px;background:#F8FAFD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#8296AE;font-size:12px;font-weight:700">+4 more</span>
+              </div>
+            </div>
+          </sc-if>
+          <sc-if value="{{ dOnClaims }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <span style="font-size:12.5px;color:#6B7C95"><b style="color:#14243D">18 claims</b> · 2 independent</span>
+              <span style="margin-left:auto;font-size:11px;color:#8296AE">Elements matching your description are highlighted</span>
+            </div>
+            <div style="border:1px solid #E3EAF2;border-radius:11px;padding:13px 14px;margin-bottom:9px">
+              <div style="font-size:12px;font-weight:800;color:#14406B;margin-bottom:6px">1. (Independent)</div>
+              <p style="margin:0;font-size:12.5px;line-height:1.7;color:#3A4A63">A marine propulsion apparatus comprising: <mark style="background:#D9F3FC;color:#0E4F6E;border-radius:3px;padding:0 2px">a strut retractable relative to a hull</mark>; a pod fixed to a distal end of the strut, the pod housing <mark style="background:#D9F3FC;color:#0E4F6E;border-radius:3px;padding:0 2px">an electric motor and a reduction gearbox on a common shaft line</mark>; and <mark style="background:#D9F3FC;color:#0E4F6E;border-radius:3px;padding:0 2px">a sealed coolant loop thermally coupling the motor casing to ambient water</mark>, wherein the strut defines a raceway for coolant and power conduits.</p>
+            </div>
+            <div style="border:1px solid #EDF2F8;border-radius:11px;padding:12px 14px;margin-bottom:9px">
+              <div style="font-size:12px;font-weight:700;color:#3A4A63;margin-bottom:5px">2.</div>
+              <p style="margin:0;font-size:12.5px;line-height:1.65;color:#6B7C95">The apparatus of claim 1, wherein the propulsor comprises contra-rotating propellers driven through an epicyclic stage.</p>
+            </div>
+            <div style="border:1px solid #EDF2F8;border-radius:11px;padding:12px 14px">
+              <div style="font-size:12px;font-weight:700;color:#3A4A63;margin-bottom:5px">3.</div>
+              <p style="margin:0;font-size:12.5px;line-height:1.65;color:#6B7C95">The apparatus of claim 1, wherein the raceway includes a fail-safe retraction spring biasing the strut toward a stowed position.</p>
+            </div>
+            <button style="margin-top:10px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:7px 12px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">Show all 18 claims</button>
+          </sc-if>
+          <sc-if value="{{ dOnFamily }}" hint-placeholder-val="{{ false }}">
+            <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:8px">Simple family · 5 members</div>
+            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px">
+              <div style="display:flex;align-items:center;gap:9px;border:1px solid #C9E8F6;background:#F7FCFE;border-radius:9px;padding:8px 11px">
+                <span style="font-family:'Source Code Pro',monospace;font-size:11.5px;font-weight:600;color:#157FAC">{{ detail.ucid }}</span>
+                <span style="font-size:11px;color:#6B7C95">Granted · this record</span>
+                <span style="margin-left:auto;font-family:'Source Code Pro',monospace;font-size:10.5px;color:#8296AE">{{ detail.filed }}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;border:1px solid #EDF2F8;border-radius:9px;padding:8px 11px;margin-left:18px">
+                <span style="font-family:'Source Code Pro',monospace;font-size:11.5px;font-weight:600;color:#3A4A63">EP 4,022,183 B1</span>
+                <span style="font-size:11px;color:#6B7C95">Granted · EPO validation ×7</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;border:1px solid #EDF2F8;border-radius:9px;padding:8px 11px;margin-left:18px">
+                <span style="font-family:'Source Code Pro',monospace;font-size:11.5px;font-weight:600;color:#3A4A63">JP 7,318,996 B2</span>
+                <span style="font-size:11px;color:#6B7C95">Granted</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:9px;border:1px solid #EDF2F8;border-radius:9px;padding:8px 11px;margin-left:18px">
+                <span style="font-family:'Source Code Pro',monospace;font-size:11.5px;font-weight:600;color:#3A4A63">WO 2021/188432 A1</span>
+                <span style="font-size:11px;color:#6B7C95">PCT parent</span>
+              </div>
+            </div>
+            <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:4px">Cited by this patent · 12</div>
+            <p style="margin:0 0 7px 0;font-size:11px;color:#8296AE">Backward citations — earlier art the examiner or applicant relied on.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px">
+              <button style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:7px;padding:3px 8px;font-family:'Source Code Pro',monospace;font-size:11px;color:#157FAC;cursor:pointer" style-hover="border-color:#9FCFE8">US 9,821,896 B2</button>
+              <button style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:7px;padding:3px 8px;font-family:'Source Code Pro',monospace;font-size:11px;color:#157FAC;cursor:pointer" style-hover="border-color:#9FCFE8">US 10,102,414 B1</button>
+              <button style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:7px;padding:3px 8px;font-family:'Source Code Pro',monospace;font-size:11px;color:#157FAC;cursor:pointer" style-hover="border-color:#9FCFE8">EP 3,205,573 A1</button>
+              <button style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:7px;padding:3px 8px;font-family:'Source Code Pro',monospace;font-size:11px;color:#157FAC;cursor:pointer" style-hover="border-color:#9FCFE8">+9 more</button>
+            </div>
+            <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.13em;text-transform:uppercase;color:#8296AE;margin-bottom:4px">Citing this patent · 7</div>
+            <p style="margin:0 0 7px 0;font-size:11px;color:#8296AE">Forward citations — later filings that build on it. A quick proxy for influence.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:5px">
+              <button style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:7px;padding:3px 8px;font-family:'Source Code Pro',monospace;font-size:11px;color:#157FAC;cursor:pointer" style-hover="border-color:#9FCFE8">US 2024/0025512 A1</button>
+              <button style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:7px;padding:3px 8px;font-family:'Source Code Pro',monospace;font-size:11px;color:#157FAC;cursor:pointer" style-hover="border-color:#9FCFE8">CN 117,082,110 A</button>
+              <button style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:7px;padding:3px 8px;font-family:'Source Code Pro',monospace;font-size:11px;color:#157FAC;cursor:pointer" style-hover="border-color:#9FCFE8">+5 more</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{ dOnDesc }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <input placeholder="Find in description…" style="flex:1;border:1px solid #DCE4EE;border-radius:8px;padding:7px 10px;font-family:'Urbanist',sans-serif;font-size:12.5px;outline:none" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)">
+              <a href="#" style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px">Full text <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>
+            </div>
+            <div style="font-size:12px;font-weight:800;color:#14406B;margin-bottom:5px">FIELD OF THE INVENTION</div>
+            <p style="margin:0 0 12px 0;font-size:12.5px;line-height:1.7;color:#3A4A63">The present disclosure relates to marine propulsion, and more particularly to retractable hydrofoil drive units in which an electric machine and its reduction stage are packaged within a submerged pod.</p>
+            <div style="font-size:12px;font-weight:800;color:#14406B;margin-bottom:5px">BACKGROUND</div>
+            <p style="margin:0 0 12px 0;font-size:12.5px;line-height:1.7;color:#3A4A63">Hydrofoil craft reduce wetted-surface drag by lifting the hull clear of the water at speed. Existing pod drives suffer from limited thermal headroom because the motor casing is isolated from ambient water by elastomeric seals… <mark style="background:#D9F3FC;color:#0E4F6E;border-radius:3px;padding:0 2px">a sealed coolant loop thermally coupling the casing to ambient water</mark> avoids the compromise.</p>
+            <div style="font-size:12px;font-weight:800;color:#14406B;margin-bottom:5px">SUMMARY</div>
+            <p style="margin:0;font-size:12.5px;line-height:1.7;color:#3A4A63">In one aspect, a strut defines an internal raceway carrying both power conduits and coolant lines, permitting full retraction without flexible service loops…</p>
+          </sc-if>
+        </div>
+        <div style="border-top:1px solid #E3EAF2;padding:10px 18px;display:flex;align-items:center;gap:8px">
+          <span style="font-size:11.5px;color:#8296AE">Result {{ detail.pos }} of {{ shownCount }} · arrived from table</span>
+          <a href="fiq-06-research.dc.html" style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+            Ask research agent about this patent
+          </a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+<div data-screen-label="Panel tray" style="width:36px;flex-shrink:0;height:100%;background:#fff;border-left:1px solid #E3EAF2;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0;order:99">
+    <button onClick="{{ toggleAnalytics }}" title="Toggle analytics panel" style="{{ trayAnaStyle }}">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+      <span style="writing-mode:vertical-rl;font-size:11.5px;font-weight:700;letter-spacing:0.04em">Analytics</span>
+      <span style="font-family:'Source Code Pro',monospace;font-size:9.5px;font-weight:600;border:1px solid #D7E1EC;border-radius:4px;padding:1px 4px;background:#fff;color:#6B7C95">A</span>
+    </button>
+    <button onClick="{{ toggleDetailTray }}" title="Toggle details panel" style="{{ trayDetStyle }}">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="M16 13H8"></path><path d="M16 17H8"></path><path d="M10 9H8"></path></svg>
+      <span style="writing-mode:vertical-rl;font-size:11.5px;font-weight:700;letter-spacing:0.04em">Details</span>
+      <span style="font-family:'Source Code Pro',monospace;font-size:9.5px;font-weight:600;border:1px solid #D7E1EC;border-radius:4px;padding:1px 4px;background:#fff;color:#6B7C95">R</span>
+    </button>
+  </div>
+    </sc-if>
+    </div>
+  <div data-screen-label="Keyboard hints" style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,0.94);border:1px solid #E3EAF2;border-radius:999px;padding:7px 16px;box-shadow:0 8px 24px rgba(16,35,61,0.14);backdrop-filter:blur(4px);white-space:nowrap">
+    <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#6B7C95"><span style="font-family:'Source Code Pro',monospace;font-size:10.5px;font-weight:600;color:#14243D;border:1px solid #D7E1EC;border-radius:5px;padding:1px 6px;background:#fff">J ↓</span>next</span>
+    <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#6B7C95"><span style="font-family:'Source Code Pro',monospace;font-size:10.5px;font-weight:600;color:#14243D;border:1px solid #D7E1EC;border-radius:5px;padding:1px 6px;background:#fff">K ↑</span>prev</span>
+    <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#6B7C95"><span style="font-family:'Source Code Pro',monospace;font-size:10.5px;font-weight:600;color:#14243D;border:1px solid #D7E1EC;border-radius:5px;padding:1px 6px;background:#fff">B</span>bookmark</span>
+    <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#6B7C95"><span style="font-family:'Source Code Pro',monospace;font-size:10.5px;font-weight:600;color:#14243D;border:1px solid #D7E1EC;border-radius:5px;padding:1px 6px;background:#fff">R ↵</span>details panel</span>
+    <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#6B7C95"><span style="font-family:'Source Code Pro',monospace;font-size:10.5px;font-weight:600;color:#14243D;border:1px solid #D7E1EC;border-radius:5px;padding:1px 6px;background:#fff">A space</span>analytics panel</span>
+    <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#6B7C95"><span style="font-family:'Source Code Pro',monospace;font-size:10.5px;font-weight:600;color:#14243D;border:1px solid #D7E1EC;border-radius:5px;padding:1px 6px;background:#fff">S</span>strategy panel</span>
+    <span style="display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#6B7C95"><span style="font-family:'Source Code Pro',monospace;font-size:10.5px;font-weight:600;color:#14243D;border:1px solid #D7E1EC;border-radius:5px;padding:1px 6px;background:#fff">esc</span>close panels</span>
+  </div>
+  </div>
+<dc-import name="CommandK" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 940}, &quot;analyticsOpen&quot;: {&quot;editor&quot;: null, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;}, &quot;running&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Preview state&quot;, &quot;description&quot;: &quot;Show the captive search-run loading experience (also reachable via ?running)&quot;}, &quot;searchType&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;utility&quot;, &quot;portfolio&quot;], &quot;default&quot;: &quot;utility&quot;, &quot;tsType&quot;: &quot;\&quot;utility\&quot; | \&quot;portfolio\&quot;&quot;, &quot;section&quot;: &quot;Preview state&quot;, &quot;description&quot;: &quot;Portfolio mode: coherence view of a pasted patent set — no description comparison (also ?type=portfolio)&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    try { this.setState({ railCollapsed: localStorage.getItem('fiq-rail-collapsed') === '1' }); } catch (e) {}
+    if (this.props.running || new URLSearchParams(window.location.search).has('running')) this.startRun();
+    
+    this._onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); this._toggleRail(); return; }
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+      let k = e.key.toLowerCase();
+      if (k === 'arrowdown') k = 'j';
+      else if (k === 'arrowup') k = 'k';
+      else if (k === 'enter') k = 'r';
+      else if (k === ' ') k = 'a';
+      if (['j', 'k', 'b', 'r', 'a', 's', 'escape'].indexOf(k) < 0) return;
+      e.preventDefault();
+      if (k === 'a') { this.setState(s => ({ analyticsOpen: !s.analyticsOpen })); return; }
+      if (k === 's') { this.setState(s => ({ strategyOpen: !s.strategyOpen })); return; }
+      const ids = this.filteredPatents().map(p => p.id);
+      if (!ids.length) return;
+      const st = this.state;
+      const cur = st.detailId && ids.indexOf(st.detailId) >= 0 ? ids.indexOf(st.detailId) : -1;
+      if (k === 'j') { e.preventDefault(); this.setState({ detailId: ids[Math.min(ids.length - 1, cur + 1)], detailTab: 'overview' }); }
+      else if (k === 'k') { e.preventDefault(); this.setState({ detailId: ids[Math.max(0, cur < 0 ? 0 : cur - 1)], detailTab: 'overview' }); }
+      else if (k === 'b') { const id = st.detailId || ids[0]; this.setState(s => ({ bookmarks: { ...s.bookmarks, [id]: !s.bookmarks[id] } })); }
+      else if (k === 'r') { this.setState(s => ({ detailId: s.detailId ? null : ids[0], detailTab: 'overview' })); }
+      else if (k === 'escape') { if (st.detailId || st.analyticsOpen || st.strategyOpen) this.setState({ detailId: null, analyticsOpen: false, strategyOpen: false }); }
+    };
+    window.addEventListener('keydown', this._onKey);
+    this._onResize = () => this.forceUpdate();
+    window.addEventListener('resize', this._onResize);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); window.removeEventListener('resize', this._onResize); if (this._runTimer) clearInterval(this._runTimer); }
+  componentDidUpdate(prevProps) {
+    if (this.props.running && !prevProps.running) this.startRun();
+    else if (!this.props.running && prevProps.running && this.state.runActive) this.stopRun();
+  }
+  stopRun() {
+    if (this._runTimer) { clearInterval(this._runTimer); this._runTimer = null; }
+    this.setState({ runActive: false });
+  }
+  startRun() {
+    if (this._runTimer) clearInterval(this._runTimer);
+    this.setState({ runActive: true, runStage: 0, runPct: 0, runCount: 0, runSecs: 0, analyticsOpen: false, detailId: null });
+    const t0 = Date.now();
+    this._runTimer = setInterval(() => {
+      this.setState((s) => {
+        const secs = Math.floor((Date.now() - t0) / 1000);
+        let pct = s.runPct + (s.runStage === 2 ? 2.1 : 4.6) + Math.random() * 2;
+        let stage = s.runStage, count = s.runCount;
+        if (stage >= 2) count = Math.min(412, count + Math.round(8 + Math.random() * 30));
+        if (pct >= 100) { stage += 1; pct = 0; }
+        if (stage > 4) { clearInterval(this._runTimer); this._runTimer = null; return { runActive: false, runCount: 412 }; }
+        return { runStage: stage, runPct: Math.min(99, Math.round(pct)), runCount: count, runSecs: secs };
+      });
+    }, 150);
+  }
+  cmp(id) {
+    const m = {
+      1: { alike: 'Retractable strut, in-pod motor + reduction, water-coupled cooling', differs: 'Contra-rotating propulsor vs. your single prop; vapor-phase coolant loop' },
+      2: { alike: 'Fail-safe foil retraction mirrors your stowing mechanism', differs: 'Electro-hydraulic actuation; no drivetrain or thermal claims' },
+      3: { alike: 'Shared epicyclic reduction, halved shaft-seal count', differs: 'Silent on retraction and thermal path — propulsor only' },
+      4: { alike: 'Closed-loop ride-height control with foil flap actuation', differs: 'System-level control claim; no pod, drivetrain, or sealing' },
+      5: { alike: 'Conformal coolant jacket, single-penetration manifold', differs: 'Stationary machine mounting; no retraction or strut raceway' },
+      6: { alike: 'Retraction envelope and hull-aperture packaging', differs: 'Fairing-only claims; no propulsion or thermal content' },
+      7: { alike: 'Cavitation suppression on the suction face', differs: 'Passive ventilation vs. your active section shaping' },
+      8: { alike: 'Foil-borne pod drive at speed', differs: 'Hybrid waterjet architecture; mode-switching drivetrain' },
+      9: { alike: 'Redundant actuator network, graceful degradation', differs: 'Network topology claims only; combination art for dependents' },
+      10: { alike: 'Blind-mate power + coolant couplings at strut-pod interface', differs: 'Dockside serviceability focus; no integrated reduction claims' },
+      11: { alike: 'High-shear foil surface treatment', differs: 'Coating chemistry only — outside your claim set' },
+      12: { alike: 'Wave-aware height estimation feeding foil control', differs: 'Sensor-fusion claims; no propulsion hardware' }
+    };
+    return m[id] || { alike: '—', differs: '—' };
+  }
+  _toggleRail() {
+    this.setState((s) => {
+      const next = !s.railCollapsed;
+      try { localStorage.setItem('fiq-rail-collapsed', next ? '1' : '0'); } catch (e) {}
+      return { railCollapsed: next };
+    });
+  }
+  _railVals() {
+    const c = !!this.state.railCollapsed;
+    const layer = (w, on) => 'position:absolute;left:0;top:0;bottom:0;width:' + w + 'px;opacity:' + (on ? '1' : '0') + ';pointer-events:' + (on ? 'auto' : 'none') + ';transition:opacity .16s linear' + (on ? ' .06s' : '');
+    return {
+      railOpen: !c, railClosed: c,
+      railWrapStyle: 'position:relative;z-index:40;height:100%;flex-shrink:0;background:#0F1C33;width:' + (c ? 52 : 240) + 'px;transition:width .2s linear',
+      railExpandedLayer: layer(240, !c),
+      railCollapsedLayer: layer(52, c),
+      toggleRail: () => this._toggleRail(),
+      expandRail: () => this._toggleRail()
+    };
+  }
+  state = {
+    runActive: false, runStage: 0, runPct: 0, runCount: 0, runSecs: 0, strategyOpen: false,
+    view: "table", analyticsOpen: true, anaTab: "assignee", q: "",
+    selectMode: false, selected: {}, bookmarks: { 1: true, 5: true },
+    fAssignees: [], fCountries: [], fGroups: [], fSims: [],
+    detailId: null, detailTab: "overview", sortKey: "score", sortDir: -1, readW: 480, anaW: 330
+  };
+  patents = [
+    { id: 1, ucid: "US 11,842,301 B2", title: "Retractable hydrofoil assembly with integrated electric pod drive", assignee: "AquaDyne Marine", filed: "2021-03-12", published: "2023-12-01", sim: "high", score: 0.94, group: "Pod drivetrains", country: "US", status: "Granted · Active", ipcs: ["B63B 1/28", "B63H 21/17", "H02K 5/12"], abstract: "A hydrofoil drive unit in which an electric motor, epicyclic reduction and contra-rotating propulsor are packaged in a submerged pod at the end of a retractable strut. A sealed coolant loop couples the motor casing to ambient water, and the strut raceway carries power and coolant without flexible service loops.", match: "Shares your core combination: retractable strut + in-pod motor/gearbox + water-coupled thermal path. Diverges on the propulsor (contra-rotating vs. your single prop) — claim 1's coolant raceway overlaps your sealing emphasis." },
+    { id: 2, ucid: "EP 4,188,220 A1", title: "Foil trim actuator with fail-safe retraction", assignee: "Nautel Systems", filed: "2022-06-30", published: "2023-05-17", sim: "high", score: 0.91, group: "Foil actuation & trim", country: "EP", status: "Pending", ipcs: ["B63B 1/24", "F15B 20/00"], abstract: "An electro-hydraulic trim actuator for hydrofoil control surfaces with a spring-loaded fail-safe that retracts the foil on power loss.", match: "Overlaps your trim-control periphery; the fail-safe retraction mirrors your stowing mechanism language." },
+    { id: 3, ucid: "WO 2024/102938 A1", title: "Contra-rotating propulsor with shared epicyclic reduction", assignee: "HelioCraft Propulsion", filed: "2023-11-02", published: "2024-05-16", sim: "high", score: 0.89, group: "Pod drivetrains", country: "WO", status: "PCT · Pending", ipcs: ["B63H 5/10", "F16H 1/28"], abstract: "A propulsor in which two contra-rotating propellers are driven from one motor through a shared epicyclic stage, halving shaft-seal count.", match: "Strong overlap on the reduction architecture; silent on retraction and thermal paths." },
+    { id: 4, ucid: "US 2023/0159143 A1", title: "Active ride-height regulation for hydrofoil craft", assignee: "Bluewater Robotics", filed: "2021-11-19", published: "2023-05-25", sim: "medium", score: 0.77, group: "Ride control", country: "US", status: "Pending", ipcs: ["B63B 1/28", "G05D 1/08"], abstract: "Closed-loop ride-height control fusing hull-mounted height sensors with foil flap actuation.", match: "Adjacent system claim — relevant as combination art for your control electronics." },
+    { id: 5, ucid: "US 11,701,922 B1", title: "Sealed thermal path for submerged motor housings", assignee: "AquaDyne Marine", filed: "2020-08-04", published: "2023-07-18", sim: "high", score: 0.87, group: "Thermal & sealing", country: "US", status: "Granted · Active", ipcs: ["H02K 5/12", "H02K 9/19"], abstract: "A conformal coolant jacket for submerged electric machines with a single-penetration manifold.", match: "Directly overlaps your sealing/thermal emphasis — closest art on the coolant manifold." },
+    { id: 6, ucid: "JP 2022-178401 A", title: "Hydrofoil craft with retractable strut fairing", assignee: "Kaisei Heavy Industries", filed: "2021-05-27", published: "2022-12-01", sim: "medium", score: 0.74, group: "Struts & fairings", country: "JP", status: "Pending", ipcs: ["B63B 1/26"], abstract: "A fairing that closes the hull aperture when the strut retracts, reducing drag in displacement mode.", match: "Peripheral — packaging art around your retraction envelope." },
+    { id: 7, ucid: "US 10,988,222 B2", title: "Ventilated foil section for cavitation suppression", assignee: "Meridian Foils", filed: "2019-02-11", published: "2021-04-27", sim: "medium", score: 0.71, group: "Cavitation control", country: "US", status: "Granted · Active", ipcs: ["B63B 1/34"], abstract: "Passive ventilation channels along the suction face delay cavitation onset at high loading.", match: "Relevant to your cavitation secondary claims only." },
+    { id: 8, ucid: "CN 115,891,301 A", title: "Integrated waterjet-foil hybrid drive", assignee: "Shenhai Dynamics", filed: "2022-09-15", published: "2023-04-07", sim: "low", score: 0.58, group: "Hybrid drives", country: "CN", status: "Pending", ipcs: ["B63H 11/08"], abstract: "A hybrid drive combining a waterjet in displacement mode with foil-borne pod drive at speed.", match: "Different architecture; cited for the mode-switching drivetrain only." },
+    { id: 9, ucid: "EP 3,992,072 B1", title: "Fault-tolerant actuator network for marine control surfaces", assignee: "Nautel Systems", filed: "2020-10-30", published: "2023-02-22", sim: "medium", score: 0.69, group: "Foil actuation & trim", country: "EP", status: "Granted · Active", ipcs: ["G05D 1/08", "B63B 79/10"], abstract: "A redundant CAN-based actuator network with graceful degradation for foil control surfaces.", match: "Combination art for your redundancy dependent claims." },
+    { id: 10, ucid: "US 11,318,997 B2", title: "Modular strut with quick-swap propulsion pod", assignee: "AquaDyne Marine", filed: "2019-12-06", published: "2022-05-03", sim: "high", score: 0.85, group: "Pod drivetrains", country: "US", status: "Granted · Active", ipcs: ["B63H 21/30", "B63B 1/28"], abstract: "A strut-pod interface with blind-mate power and coolant couplings for dockside pod exchange.", match: "The blind-mate coolant coupling reads on your serviceability claims." },
+    { id: 11, ucid: "KR 10-2023-0112456 A", title: "Anti-fouling coating for foil surfaces", assignee: "Haeyang Tech", filed: "2022-01-21", published: "2023-08-02", sim: "low", score: 0.52, group: "Materials & coatings", country: "KR", status: "Pending", ipcs: ["C09D 5/16"], abstract: "A silicone-epoxy anti-fouling coating tuned for high-shear foil surfaces.", match: "Low relevance — materials art outside your claim set." },
+    { id: 12, ucid: "US 2024/0025512 A1", title: "Height sensor fusion using hull lidar and pressure taps", assignee: "Bluewater Robotics", filed: "2022-07-14", published: "2024-01-25", sim: "medium", score: 0.73, group: "Ride control", country: "US", status: "Pending", ipcs: ["G01S 17/88", "B63B 79/15"], abstract: "Sensor fusion of downward lidar and distributed pressure taps for wave-aware height estimation.", match: "Cites result #1; adjacent to your control periphery." }
+  ];
+  groups = [
+    { name: "Pod drivetrains", count: 61, score: 0.86, color: "#2278B5", blurb: "In-pod motor + reduction packaging, strut integration, serviceability." },
+    { name: "Foil actuation & trim", count: 48, score: 0.79, color: "#46C0EC", blurb: "Flap and trim actuators, fail-safe retraction, actuation networks." },
+    { name: "Ride control", count: 39, score: 0.74, color: "#24397A", blurb: "Height sensing, wave-aware estimation, closed-loop foil control." },
+    { name: "Thermal & sealing", count: 33, score: 0.71, color: "#0891B2", blurb: "Coolant loops, shaft seals, submerged-machine thermal paths." },
+    { name: "Cavitation control", count: 29, score: 0.66, color: "#3699BE", blurb: "Ventilated sections, micro-textures, cavitation-onset delay." },
+    { name: "Struts & fairings", count: 27, score: 0.62, color: "#6D28D9", blurb: "Retraction kinematics, hull apertures, drag-reducing fairings." },
+    { name: "Hybrid drives", count: 22, score: 0.55, color: "#64748B", blurb: "Waterjet/foil mode switching, dual-mode drivetrains." },
+    { name: "Materials & coatings", count: 19, score: 0.49, color: "#94A3B8", blurb: "Foil laminates, anti-fouling and erosion coatings." }
+  ];
+  assigneeAgg = [
+    { name: "AquaDyne Marine", count: 38, color: "#46C0EC" },
+    { name: "Nautel Systems", count: 24, color: "#24397A" },
+    { name: "Bluewater Robotics", count: 19, color: "#3699BE" },
+    { name: "HelioCraft Propulsion", count: 14, color: "#6D28D9" },
+    { name: "Meridian Foils", count: 11, color: "#0891B2" },
+    { name: "Kaisei Heavy Industries", count: 9, color: "#64748B" }
+  ];
+  countryAgg = [
+    { name: "US", count: 182 }, { name: "EP", count: 84 }, { name: "WO", count: 56 },
+    { name: "JP", count: 38 }, { name: "CN", count: 31 }, { name: "KR", count: 21 }
+  ];
+  years = [
+    { y: 2016, hi: 2, md: 5, lo: 4 }, { y: 2017, hi: 3, md: 6, lo: 5 }, { y: 2018, hi: 4, md: 8, lo: 6 },
+    { y: 2019, hi: 6, md: 10, lo: 7 }, { y: 2020, hi: 8, md: 12, lo: 8 }, { y: 2021, hi: 12, md: 15, lo: 9 },
+    { y: 2022, hi: 15, md: 17, lo: 10 }, { y: 2023, hi: 18, md: 16, lo: 9 }, { y: 2024, hi: 14, md: 12, lo: 7 }, { y: 2025, hi: 7, md: 6, lo: 3 }
+  ];
+  simMeta(sim) {
+    if (sim === "high") return { simBg: "#EFFAF1", simBorder: "#BCE5C5", simColor: "#2E7D3A", simIcon: "↗" };
+    if (sim === "medium") return { simBg: "#FDF6E3", simBorder: "#F1DFA4", simColor: "#9A7B18", simIcon: "→" };
+    return { simBg: "#FDF1F1", simBorder: "#F2C6C8", simColor: "#B4494E", simIcon: "↘" };
+  }
+  filteredPatents() {
+    const { q, fAssignees, fCountries, fGroups, fSims, sortKey, sortDir } = this.state;
+    const needle = q.trim().toLowerCase();
+    let list = this.patents.filter((p) => {
+      if (needle && !(p.title + " " + p.assignee + " " + p.ucid).toLowerCase().includes(needle)) return false;
+      if (fAssignees.length && !fAssignees.includes(p.assignee)) return false;
+      if (fCountries.length && !fCountries.includes(p.country)) return false;
+      if (fGroups.length && !fGroups.includes(p.group)) return false;
+      if (fSims.length && !fSims.includes(p.sim)) return false;
+      return true;
+    });
+    list.sort((a, b) => (sortKey === "filed" ? (a.filed < b.filed ? -1 : 1) : (a.score - b.score)) * sortDir);
+    return list;
+  }
+  toggleIn(key, value) {
+    this.setState((s) => {
+      const arr = s[key].includes(value) ? s[key].filter((v) => v !== value) : [...s[key], value];
+      return { [key]: arr };
+    });
+  }
+  renderVals() {
+    const st = this.state;
+    const isPortfolio = this.props.searchType === 'portfolio' || new URLSearchParams(window.location.search).get('type') === 'portfolio';
+    const shown = this.filteredPatents();
+    const shownIds = shown.map((p) => p.id);
+    const detailPatent = st.detailId ? this.patents.find((p) => p.id === st.detailId) : null;
+    const tabBtn = (on) => ({ bg: on ? "#14406B" : "transparent", color: on ? "#fff" : "#6B7C95" });
+    const tA = tabBtn(st.anaTab === "assignee"), tC = tabBtn(st.anaTab === "country"), tG = tabBtn(st.anaTab === "group"), tI = tabBtn(st.anaTab === "ipc");
+    const dt = (on) => ({ bg: on ? "#EAF3FA" : "transparent", color: on ? "#14406B" : "#6B7C95" });
+    const dOv = dt(st.detailTab === "overview"), dCl = dt(st.detailTab === "claims"), dFa = dt(st.detailTab === "family"), dDe = dt(st.detailTab === "desc");
+    const railW = st.railCollapsed ? 52 : 240;
+    const outer = Math.max(window.innerWidth, 1440) - railW - 72 - (st.strategyOpen ? 250 : 0);
+    const bothOpen = st.analyticsOpen && !!st.detailId;
+    const anaWidth = st.analyticsOpen ? Math.max(240, Math.min(st.anaW || 330, Math.round(outer * (bothOpen ? 0.24 : 0.3)))) : 0;
+    const readWidth = st.detailId ? Math.max(340, Math.min(st.readW || 480, Math.round(outer * (bothOpen ? 0.36 : 0.44)))) : 0;
+    this._anaWidth = anaWidth; this._readWidth = readWidth;
+    const availW = outer - anaWidth - readWidth;
+    this._showCmp = availW >= 1000;
+    this._showGroup = availW >= 780;
+    this._showFiled = availW >= 660;
+    const chips = [];
+    st.fAssignees.forEach((v) => chips.push({ label: "Assignee: " + v, remove: (e) => { e.stopPropagation(); this.toggleIn("fAssignees", v); } }));
+    st.fCountries.forEach((v) => chips.push({ label: "Jurisdiction: " + v, remove: (e) => { e.stopPropagation(); this.toggleIn("fCountries", v); } }));
+    st.fGroups.forEach((v) => chips.push({ label: "Group: " + v, remove: (e) => { e.stopPropagation(); this.toggleIn("fGroups", v); } }));
+    st.fSims.forEach((v) => chips.push({ label: "Similarity: " + v, remove: (e) => { e.stopPropagation(); this.toggleIn("fSims", v); } }));
+    const selectedCount = Object.values(st.selected).filter(Boolean).length;
+    const maxYear = 45;
+    const stageDefs = [
+      { label: 'Parsing invention description', sub: 'claim elements + technical concepts' },
+      { label: 'Embedding claim elements', sub: '' },
+      { label: 'Scanning 142M documents', sub: 'semantic + classification retrieval' },
+      { label: 'Scoring similarity & bucketing', sub: 'high / medium / low vs your description' },
+      { label: 'Grouping by classification theme', sub: 'clusters land on the Groups tab' }
+    ];
+    const runStages = stageDefs.map((d, i) => {
+      const done = st.runStage > i, active = st.runStage === i;
+      return { ...d, done, active, pending: st.runStage < i,
+        bg: active ? '#F5FAFD' : 'transparent',
+        weight: active ? '800' : done ? '700' : '600',
+        color: done || active ? '#14243D' : '#9DB2CB' };
+    });
+    const mm = Math.floor(st.runSecs / 60), ss = ('0' + (st.runSecs % 60)).slice(-2);
+    return { ...this._railVals(),
+      isRunning: st.runActive, notRunning: !st.runActive,
+      cancelRun: () => this.stopRun(),
+      strategyOpen: st.strategyOpen,
+      toggleStrategy: () => this.setState((s) => ({ strategyOpen: !s.strategyOpen })),
+      trayStratStyle: 'display:flex;flex-direction:column;align-items:center;gap:7px;border:none;border-radius:8px;padding:10px 5px;cursor:pointer;font-family:\'Urbanist\',sans-serif;background:' + (st.strategyOpen ? '#EAF3FA' : 'transparent') + ';color:' + (st.strategyOpen ? '#14406B' : '#6B7C95') + ';box-shadow:' + (st.strategyOpen ? 'inset 2px 0 0 #46C0EC' : 'none'),
+      runStages, runPct: String(st.runPct), runCount: String(st.runCount),
+      runElapsed: mm + ':' + ss,
+      runSkeletons: [ { op: '1', w1: '46%', w2: '72%' }, { op: '0.75', w1: '58%', w2: '64%' }, { op: '0.5', w1: '40%', w2: '70%' }, { op: '0.3', w1: '52%', w2: '60%' } ],
+      onTable: st.view === "table", onGroups: st.view === "groups", railView: st.view,
+      analyticsOpen: st.analyticsOpen, selectMode: st.selectMode,
+      gridCols: (st.selectMode ? "28px " : "0px ") + "48px minmax(220px,1.6fr) " + (isPortfolio ? "" : "120px ") + (this._showCmp && !isPortfolio ? "minmax(230px,1.5fr) " : "") + "minmax(120px,0.9fr) " + (this._showFiled ? "92px " : "") + (this._showGroup ? "minmax(110px,0.8fr) " : "") + "40px",
+      cmpDisplay: this._showCmp && !isPortfolio ? "block" : "none",
+      simDisplay: isPortfolio ? "none" : "flex",
+      isPortfolio, notPortfolio: !isPortfolio,
+      searchName: isPortfolio ? "AquaDyne Marine — granted fleet" : "Compact hydrofoil propulsion unit",
+      railActiveSearch: isPortfolio ? "AquaDyne Marine — granted fleet" : "Compact hydrofoil propulsion unit",
+      totalCount: isPortfolio ? "640" : "412",
+      footerNote: isPortfolio ? "Showing 640 portfolio members, ranked by cluster coherence — scroll loads more." : "Showing the top of 412 ranked results — scroll loads more.",
+      groupsIntro: isPortfolio ? "The portfolio grouped into coherence clusters. Click a cluster to filter the table to its members." : "Results grouped by classification theme. Click a group to filter the table to its members.",
+      filedDisplay: this._showFiled ? "block" : "none",
+      groupDisplay: this._showGroup ? "block" : "none",
+      selVis: st.selectMode ? "visible" : "hidden",
+      q: st.q, chips, hasChips: chips.length > 0, shownCount: String(shown.length),
+      selectedCount: String(selectedCount), bulkVisible: st.selectMode && selectedCount > 0,
+      selBtnLabel: st.selectMode ? "Exit select" : "Select",
+      selBtnBg: st.selectMode ? "#EAF3FA" : "#fff", selBtnBorder: st.selectMode ? "#9FCFE8" : "#DCE4EE", selBtnColor: st.selectMode ? "#14406B" : "#3A4A63",
+      anaBtnBg: st.analyticsOpen ? "#EAF3FA" : "#fff", anaBtnBorder: st.analyticsOpen ? "#9FCFE8" : "#DCE4EE", anaBtnColor: st.analyticsOpen ? "#14406B" : "#3A4A63",
+      navTableBg: st.view === "table" ? "rgba(70,192,236,0.14)" : "transparent", navTableColor: st.view === "table" ? "#EAF7FD" : "#9FB2CC", navTableShadow: st.view === "table" ? "inset 2px 0 0 #46C0EC" : "none",
+      navGroupsBg: st.view === "groups" ? "rgba(70,192,236,0.14)" : "transparent", navGroupsColor: st.view === "groups" ? "#EAF7FD" : "#9FB2CC", navGroupsShadow: st.view === "groups" ? "inset 2px 0 0 #46C0EC" : "none",
+      simSortColor: st.sortKey === "score" ? "#14406B" : "#8296AE", simSortArrow: st.sortKey === "score" ? (st.sortDir === -1 ? "↓" : "↑") : "",
+      filedSortColor: st.sortKey === "filed" ? "#14406B" : "#8296AE", filedSortArrow: st.sortKey === "filed" ? (st.sortDir === -1 ? "↓" : "↑") : "",
+      rows: shown.map((p) => ({
+        ...p, ...this.simMeta(p.sim), ...this.cmp(p.id),
+        similarity: p.sim, score: p.score.toFixed(2), scorePct: Math.round(p.score * 100) + "%",
+        rowBg: st.detailId === p.id ? "#F0FAFE" : "#fff",
+        checked: !!st.selected[p.id],
+        bmColor: st.bookmarks[p.id] ? "#C08A1E" : "#B6C4D6",
+        bmFill: st.bookmarks[p.id] ? "#F2C14E" : "none",
+        open: () => this.setState({ detailId: p.id, detailTab: "overview" }),
+        stopRow: (e) => e.stopPropagation(),
+        toggleSelected: () => this.setState((s) => ({ selected: { ...s.selected, [p.id]: !s.selected[p.id] } })),
+        toggleBookmark: (e) => { e.stopPropagation(); this.setState((s) => ({ bookmarks: { ...s.bookmarks, [p.id]: !s.bookmarks[p.id] } })); }
+      })),
+      groupCards: this.groups.map((g) => ({
+        ...g, count: String(g.count), score: g.score.toFixed(2), scorePct: Math.round(g.score * 100) + "%",
+        filterTo: () => this.setState((s) => ({ view: "table", fGroups: [g.name] }))
+      })),
+      assigneeStats: this.assigneeAgg.map((a) => ({
+        ...a, count: String(a.count), pct: Math.round((a.count / 38) * 100) + "%",
+        bg: st.fAssignees.includes(a.name) ? "#F0FAFE" : "#fff", border: st.fAssignees.includes(a.name) ? "#9FCFE8" : "#EDF2F8",
+        toggle: () => this.toggleIn("fAssignees", a.name)
+      })),
+      countryStats: this.countryAgg.map((a) => ({
+        ...a, count: String(a.count), pct: Math.round((a.count / 182) * 100) + "%",
+        bg: st.fCountries.includes(a.name) ? "#F0FAFE" : "#fff", border: st.fCountries.includes(a.name) ? "#9FCFE8" : "#EDF2F8",
+        toggle: () => this.toggleIn("fCountries", a.name)
+      })),
+      groupStats: this.groups.map((g) => ({
+        name: g.name, color: g.color, count: String(g.count),
+        bg: st.fGroups.includes(g.name) ? "#F0FAFE" : "#fff", border: st.fGroups.includes(g.name) ? "#9FCFE8" : "#EDF2F8",
+        toggle: () => this.toggleIn("fGroups", g.name)
+      })),
+      ipcB63B: { toggle: () => {} }, ipcB63H: { toggle: () => {} },
+      yearBars: this.years.map((y) => ({
+        hi: Math.round((y.hi / maxYear) * 100) + "%", md: Math.round((y.md / maxYear) * 100) + "%", lo: Math.round((y.lo / maxYear) * 100) + "%",
+        tip: y.y + ": " + y.hi + " high · " + y.md + " medium · " + y.lo + " low"
+      })),
+      tAsgBg: tA.bg, tAsgColor: tA.color, tCtyBg: tC.bg, tCtyColor: tC.color, tGrpBg: tG.bg, tGrpColor: tG.color, tIpcBg: tI.bg, tIpcColor: tI.color,
+      onAsg: st.anaTab === "assignee", onCty: st.anaTab === "country", onGrp: st.anaTab === "group", onIpc: st.anaTab === "ipc",
+      detail: detailPatent ? {
+        ...detailPatent, ...this.cmp(detailPatent.id), score: detailPatent.score.toFixed(2),
+        pos: String(shownIds.indexOf(detailPatent.id) + 1),
+        bmColor: st.bookmarks[detailPatent.id] ? "#C08A1E" : "#8296AE",
+        bmFill: st.bookmarks[detailPatent.id] ? "#F2C14E" : "none"
+      } : null,
+      dOnOverview: st.detailTab === "overview", dOnClaims: st.detailTab === "claims", dOnFamily: st.detailTab === "family", dOnDesc: st.detailTab === "desc",
+      dOvBg: dOv.bg, dOvColor: dOv.color, dClBg: dCl.bg, dClColor: dCl.color, dFaBg: dFa.bg, dFaColor: dFa.color, dDeBg: dDe.bg, dDeColor: dDe.color,
+      showTable: () => this.setState({ view: "table" }),
+      showGroups: () => this.setState({ view: "groups" }),
+      toggleAnalytics: () => this.setState((s) => ({ analyticsOpen: !s.analyticsOpen })),
+      tabAssignee: () => this.setState({ anaTab: "assignee" }),
+      tabCountry: () => this.setState({ anaTab: "country" }),
+      tabGroup: () => this.setState({ anaTab: "group" }),
+      tabIpc: () => this.setState({ anaTab: "ipc" }),
+      setQ: (e) => this.setState({ q: e.target.value }),
+      clearFilters: () => this.setState({ fAssignees: [], fCountries: [], fGroups: [], fSims: [], q: "" }),
+      toggleSelect: () => this.setState((s) => ({ selectMode: !s.selectMode, selected: {} })),
+      bulkBookmark: () => this.setState((s) => {
+        const bm = { ...s.bookmarks };
+        Object.keys(s.selected).forEach((id) => { if (s.selected[id]) bm[id] = true; });
+        return { bookmarks: bm, selectMode: false, selected: {} };
+      }),
+      sortBySim: () => this.setState((s) => ({ sortKey: "score", sortDir: s.sortKey === "score" ? -s.sortDir : -1 })),
+      sortByFiled: () => this.setState((s) => ({ sortKey: "filed", sortDir: s.sortKey === "filed" ? -s.sortDir : -1 })),
+      closeDetail: () => this.setState({ detailId: null }),
+      readPanelStyle: 'position:relative;height:100%;flex-shrink:0;display:flex;background:#fff;border-left:1px solid #E3EAF2;width:' + this._readWidth + 'px',
+      anaPanelStyle: 'position:relative;height:100%;width:' + this._anaWidth + 'px;flex-shrink:0;border-left:1px solid #E3EAF2;background:#fff;display:flex;flex-direction:column;min-height:0',
+      startAnaResize: (e) => {
+        e.preventDefault();
+        const startX = e.clientX, startW = this.state.anaW || 330;
+        const move = (ev) => this.setState({ anaW: Math.max(280, Math.min(640, startW + (startX - ev.clientX))) });
+        const up = () => { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); };
+        document.addEventListener('mousemove', move);
+        document.addEventListener('mouseup', up);
+      },
+      trayAnaStyle: 'display:flex;flex-direction:column;align-items:center;gap:7px;border:none;border-radius:8px;padding:10px 5px;cursor:pointer;font-family:\'Urbanist\',sans-serif;background:' + (st.analyticsOpen ? '#EAF3FA' : 'transparent') + ';color:' + (st.analyticsOpen ? '#14406B' : '#6B7C95') + ';box-shadow:' + (st.analyticsOpen ? 'inset -2px 0 0 #46C0EC' : 'none'),
+      trayDetStyle: 'display:flex;flex-direction:column;align-items:center;gap:7px;border:none;border-radius:8px;padding:10px 5px;cursor:pointer;font-family:\'Urbanist\',sans-serif;background:' + (st.detailId ? '#EAF3FA' : 'transparent') + ';color:' + (st.detailId ? '#14406B' : '#6B7C95') + ';box-shadow:' + (st.detailId ? 'inset -2px 0 0 #46C0EC' : 'none'),
+      toggleDetailTray: () => this.setState((s) => ({ detailId: s.detailId ? null : (shownIds[0] || null), detailTab: 'overview' })),
+      startResize: (e) => {
+        e.preventDefault();
+        const startX = e.clientX, startW = this.state.readW || 480;
+        const move = (ev) => this.setState({ readW: Math.max(380, Math.min(820, startW + (startX - ev.clientX))) });
+        const up = () => { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); };
+        document.addEventListener('mousemove', move);
+        document.addEventListener('mouseup', up);
+      },
+      prevDetail: () => this.setState((s) => {
+        const i = shownIds.indexOf(s.detailId);
+        return { detailId: shownIds[(i - 1 + shownIds.length) % shownIds.length] };
+      }),
+      nextDetail: () => this.setState((s) => {
+        const i = shownIds.indexOf(s.detailId);
+        return { detailId: shownIds[(i + 1) % shownIds.length] };
+      }),
+      swallow: (e) => e.stopPropagation()
+    };
+  }
+}
+</script>
+</body>
+</html>

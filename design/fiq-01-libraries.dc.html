@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#F4F7FA}
+a{color:#1D7FB0;text-decoration:none}
+a:hover{color:#14406B}
+*{box-sizing:border-box}
+::selection{background:#BDE9FA}
+
+[data-pin-reveal]{opacity:0;transition:opacity .15s ease}
+[data-pin-row]:hover [data-pin-reveal],[data-pin-reveal][data-pinned="1"],[data-pin-reveal]:focus-visible{opacity:1}
+aside[data-screen-label="Rail"] nav + div{position:relative}
+aside[data-screen-label="Rail"] nav + div::before{content:"";position:absolute;bottom:100%;left:0;right:0;height:30px;background:linear-gradient(to top,#0F1C33 10%,rgba(15,28,51,0));opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+aside[data-screen-label="Rail"] nav[data-scroll-more="1"] + div::before{opacity:1}
+aside[data-screen-label="Rail"] nav[data-scroll-more="1"] + div [data-scroll-btn]{opacity:1 !important;pointer-events:auto !important}
+aside[data-screen-label="Rail"] div:has(+ nav){position:relative}
+aside[data-screen-label="Rail"] div:has(+ nav)::after{content:"";position:absolute;top:100%;left:0;right:0;height:30px;background:linear-gradient(to bottom,#0F1C33 10%,rgba(15,28,51,0));opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+aside[data-screen-label="Rail"] div:has(+ nav[data-scroll-above="1"])::after{opacity:1}
+aside[data-screen-label="Rail"] nav{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.16) transparent}
+[data-tip]{position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:-4px;bottom:calc(100% + 6px);background:#0B1628;color:#DCE8F7;font:600 11px 'Urbanist',system-ui,sans-serif;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:90;border:1px solid rgba(255,255,255,0.14);box-shadow:0 6px 18px rgba(0,0,0,0.4);pointer-events:none}
+</style>
+</helmet>
+<div style="display:flex;height:100vh;overflow:hidden;background:#F4F7FA;font-family:'Urbanist',system-ui,sans-serif;color:#14243D" onClick="{{ closeMenus }}">
+  <div style="{{ railWrapStyle }}">
+    <div style="{{ railCollapsedLayer }}">
+      <dc-import name="RailCollapsed" active="libraries" hint-size="52px,100%" style="width:52px;height:100%"></dc-import>
+    </div>
+    <div style="{{ railExpandedLayer }}">
+  <aside data-screen-label="Rail" style="height:100%;width:240px;flex-shrink:0;background:#0F1C33;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:10px;padding:18px 18px 14px 18px">
+      <img src="assets/fiq-logo-icon-small.png" alt="FluidityIQ" style="width:26px;height:26px;object-fit:contain">
+      <img src="assets/fiq-logo.png" alt="FluidityIQ" style="height:20px;object-fit:contain">
+    </div>
+    <div style="padding:0 14px 6px 14px">
+      <button data-cmdk-trigger="1" style="display:flex;align-items:center;gap:8px;width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:8px 10px;color:#8FA5C4;font-family:'Urbanist',sans-serif;font-size:13px;cursor:pointer;text-align:left" style-hover="background:rgba(255,255,255,0.1);color:#C9D9EE">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <span style="flex:1">Jump to…</span>
+        <span style="font-family:'Source Code Pro',monospace;font-size:11px;color:#5D7397;border:1px solid rgba(255,255,255,0.14);border-radius:5px;padding:1px 5px">⌘K</span>
+      </button>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:2px">
+      <sc-if value="{{ firstRun }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;color:#8FA5C4;font-size:12.5px;font-weight:600">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"></path></svg>
+          <span style="flex:1">All libraries</span>
+          <span style="font-family:'Source Code Pro',monospace;font-size:10.5px;color:#5D7397">0</span>
+        </div>
+        <div style="margin:6px 2px 0 2px;border:1px dashed rgba(255,255,255,0.16);border-radius:8px;padding:10px;font-size:11.5px;color:#8FA5C4;line-height:1.5;text-align:center">Your libraries and searches will build a map here</div>
+      </sc-if>
+      <sc-if value="{{ hasLibraries }}" hint-placeholder-val="{{ true }}">
+      <dc-import name="RailTree" screen="libraries" hint-size="100%,320px"></dc-import>
+      </sc-if>
+    </nav>
+    <div style="padding:0 14px 8px 14px;flex-shrink:0"><dc-import name="RailPinnedToggle" hint-size="100%,32px"></dc-import></div>
+    <div style="padding:14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;flex-direction:column;gap:1px;margin:0 -2px">
+      <a href="mailto:support@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path></svg>Support</a>
+      <a href="mailto:feedback@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"></path><path d="M6 12h16"></path></svg>Feedback</a>
+      </div>
+      <dc-import name="AccountMenu" sub="sam@hopkins.house" hint-size="100%,44px"></dc-import>
+    </div>
+  </aside>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header data-screen-label="Top bar" style="height:56px;flex-shrink:0;background:#FFFFFF;border-bottom:1px solid #E3EAF2;display:flex;align-items:center;gap:12px;padding:0 20px">
+      <button onClick="{{ toggleRail }}" title="Toggle sidebar (⌘B)" style="height:30px;margin-left:-20px;border:none;border-radius:0 999px 999px 0;background:#0F1C33;color:#C9D9EE;display:flex;align-items:center;padding:0 12px 0 10px;cursor:pointer;flex-shrink:0;box-shadow:0 2px 5px rgba(15,28,51,0.28),1px 0 3px rgba(15,28,51,0.16)" style-hover="background:linear-gradient(90deg,#0F1C33 0%,#1B2A44 55%);color:#fff;box-shadow:0 3px 7px rgba(15,28,51,0.4),1px 0 3px rgba(15,28,51,0.2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+      </button>
+      <nav style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:#6B7C95;flex:1;min-width:0">
+        <span style="font-weight:700;color:#14243D">Libraries</span>
+      </nav>
+    </header>
+    <main style="flex:1;overflow-y:auto;padding:26px 28px 60px 28px">
+      <div style="max-width:1060px;margin:0 auto">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px">
+          <div>
+            <h1 style="margin:0;font-size:22px;font-weight:800;letter-spacing:-0.01em">Private Innovation Libraries</h1>
+            <p style="margin:6px 0 0 0;font-size:13.5px;color:#6B7C95">Each library holds your searches, uploaded artifacts, and bookmarked patents for one program.</p>
+          </div>
+          <button onClick="{{ openDialog }}" style="display:flex;align-items:center;gap:8px;background:#14406B;color:#fff;border:none;border-radius:9px;padding:9px 16px;font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 1px 2px rgba(16,35,61,0.2)" style-hover="background:#1B5488">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            New library
+          </button>
+        </div>
+        <sc-if value="{{ firstRun }}" hint-placeholder-val="{{ false }}">
+          <div data-screen-label="Libraries — first run" style="padding:34px 0 0 0;display:flex;flex-direction:column;align-items:center">
+            <div style="text-align:center;max-width:680px">
+              <h2 style="margin:0;font-size:26px;font-weight:800;letter-spacing:-0.01em">Welcome to FluidityIQ</h2>
+              <p style="margin:8px 0 0 0;font-size:14.5px;line-height:1.6;color:#6B7C95">Everything starts with a Private Innovation Library — here's the path from zero to insight.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:stretch;margin-top:28px;max-width:980px">
+              <div style="border:1.5px solid #46C0EC;border-radius:14px;background:#fff;box-shadow:0 8px 24px -10px rgba(70,192,236,0.45);padding:20px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:9px"><span style="width:26px;height:26px;border-radius:999px;background:#1B3150;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">1</span><span style="font-size:15px;font-weight:800">Create a library</span></div>
+                <p style="margin:0;font-size:13px;line-height:1.55;color:#6B7C95">A private home for one project or matter — its searches, bookmarks, and documents.</p>
+                <div style="margin-top:auto;padding-top:6px">
+                  <button onClick="{{ openDialog }}" style="display:inline-flex;align-items:center;gap:8px;background:#14406B;color:#fff;border:none;border-radius:9px;padding:9px 16px;font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer" style-hover="background:#1B5488">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+                    Create your first library
+                  </button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;padding:0 10px;color:#9DB2CB"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div>
+              <div style="border:1px solid #E3EAF2;border-radius:14px;background:#fff;padding:20px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:9px"><span style="width:26px;height:26px;border-radius:999px;background:#EDF2F8;color:#6B7C95;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">2</span><span style="font-size:15px;font-weight:800;color:#3A4A63">Run a search</span></div>
+                <p style="margin:0;font-size:13px;line-height:1.55;color:#6B7C95">Describe an invention in plain language — or upload a design — and FIQ finds the closest patents.</p>
+                <span style="margin-top:auto;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.14em;color:#9DB2CB">UP NEXT</span>
+              </div>
+              <div style="display:flex;align-items:center;padding:0 10px;color:#9DB2CB"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div>
+              <div style="border:1px solid #E3EAF2;border-radius:14px;background:#fff;padding:20px;display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:9px"><span style="width:26px;height:26px;border-radius:999px;background:#EDF2F8;color:#6B7C95;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">3</span><span style="font-size:15px;font-weight:800;color:#3A4A63">Bookmark &amp; ask</span></div>
+                <p style="margin:0;font-size:13px;line-height:1.55;color:#6B7C95">Save the patents that matter; the research agent reasons over everything you collect.</p>
+                <span style="margin-top:auto;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.14em;color:#9DB2CB">THEN</span>
+              </div>
+            </div>
+            <button onClick="{{ openDialog }}" style="margin-top:22px;width:100%;max-width:980px;border:2px dashed #C4D2E2;border-radius:14px;background:rgba(255,255,255,0.6);padding:18px;display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;cursor:pointer;text-align:left;font-family:'Urbanist',sans-serif" style-hover="border-color:#46C0EC;background:#fff">
+              <span style="width:44px;height:44px;border-radius:11px;background:rgba(70,192,236,0.14);display:flex;align-items:center;justify-content:center;color:#157FAC"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></span>
+              <span><span style="display:block;font-size:14.5px;font-weight:700;color:#14243D">Your first library will appear here</span><span style="display:block;margin-top:3px;font-size:12.5px;color:#8296AE">Name it after the matter or product line it serves</span></span>
+              <span style="display:flex;gap:16px;opacity:0.45"><span style="width:52px;height:10px;border-radius:999px;background:#DCE4EE"></span><span style="width:52px;height:10px;border-radius:999px;background:#DCE4EE"></span></span>
+            </button>
+            <p style="margin:20px 0 0 0;font-size:12.5px;color:#8296AE">Most teams create one library per matter or product line — you can share or archive them later.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ hasLibraries }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:center;gap:10px;margin:18px 0 12px 0">
+          <div style="position:relative;flex:1;max-width:340px">
+            <svg style="position:absolute;left:10px;top:9px" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8296AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input value="{{ q }}" onInput="{{ setQ }}" placeholder="Filter libraries…" style="width:100%;border:1px solid #DCE4EE;border-radius:9px;background:#fff;padding:8px 12px 8px 32px;font-family:'Urbanist',sans-serif;font-size:13.5px;color:#14243D;outline:none" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)">
+          </div>
+          <button onClick="{{ toggleArchived }}" style="display:flex;align-items:center;gap:7px;border:1px solid {{ archivedBtnBorder }};background:{{ archivedBtnBg }};color:{{ archivedBtnColor }};border-radius:9px;padding:8px 13px;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;flex-shrink:0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>
+            Archived · 2
+          </button>
+          <span style="margin-left:auto;font-size:12.5px;color:#8296AE"><span style="font-family:'Source Code Pro',monospace">{{ activeCount }}</span> active</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ rows }}" as="lib" hint-placeholder-count="4">
+            <div style="position:relative;background:#fff;border:1px solid #E3EAF2;border-radius:14px;box-shadow:0 1px 2px rgba(16,35,61,0.04);transition:box-shadow 0.2s,border-color 0.2s" style-hover="border-color:#BFD3E6;box-shadow:0 4px 14px rgba(16,35,61,0.08)">
+              <a href="fiq-02-library.dc.html" style="display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:16px 88px 16px 18px;color:inherit">
+                <span style="width:44px;height:44px;border-radius:11px;background:{{ lib.tileBg }};display:flex;align-items:center;justify-content:center;color:{{ lib.tileColor }}">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="18" x="3" y="3" rx="1"></rect><path d="M7 3v18"></path><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"></path></svg>
+                </span>
+                <span style="min-width:0">
+                  <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0">
+                    <span style="font-size:15.5px;font-weight:700;color:#14243D;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%">{{ lib.name }}</span>
+                    <sc-if value="{{ lib.isDefault }}" hint-placeholder-val="{{ false }}">
+                      <span title="Opens as your default library" style="display:inline-flex;align-items:center;gap:5px;border:1px solid #FCD34D;background:#FEF3C7;color:#78350F;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="#F59E0B" stroke="#B45309" stroke-width="1.5"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                        Default
+                      </span>
+                    </sc-if>
+                    <sc-if value="{{ lib.sharedBy }}" hint-placeholder-val="{{ false }}">
+                      <span title="Created by {{ lib.sharedBy }}" style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0;white-space:nowrap;border:1px solid rgba(27,49,80,0.4);background:#24397A;color:#fff;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:600">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="10" r="3"></circle><path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"></path></svg>
+                        <span style="white-space:nowrap">Created by <b>{{ lib.sharedBy }}</b></span>
+                      </span>
+                    </sc-if>
+                    <sc-if value="{{ lib.collabLabel }}" hint-placeholder-val="{{ false }}">
+                      <span title="Number of collaborators" style="display:inline-flex;align-items:center;gap:5px;flex-shrink:0;white-space:nowrap;border:1px solid rgba(53,66,74,0.25);background:#3699BE;color:#fff;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700">
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        {{ lib.collabLabel }}
+                      </span>
+                    </sc-if>
+                  </span>
+                  <span style="display:block;margin-top:4px;font-size:13px;color:#6B7C95;line-height:1.45;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">{{ lib.details }}</span>
+                </span>
+                <span style="display:flex;align-items:center;gap:16px;flex-shrink:0">
+                  <span style="text-align:right">
+                    <span style="display:block;font-family:'Oswald',sans-serif;font-size:19px;font-weight:500;color:#14243D;line-height:1">{{ lib.searches }}</span>
+                    <span style="display:block;margin-top:3px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Searches</span>
+                  </span>
+                  <span style="text-align:right">
+                    <span style="display:block;font-family:'Oswald',sans-serif;font-size:19px;font-weight:500;color:#14243D;line-height:1">{{ lib.docs }}</span>
+                    <span style="display:block;margin-top:3px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Docs + marks</span>
+                  </span>
+                  <span style="text-align:right;min-width:74px">
+                    <span style="display:block;font-size:12.5px;font-weight:600;color:#3A4A63">{{ lib.updated }}</span>
+                    <span style="display:block;margin-top:3px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Updated</span>
+                  </span>
+                </span>
+              </a>
+              <sc-if value="{{ lib.pinned }}" hint-placeholder-val="{{ false }}">
+                <span title="Pinned to sidebar" style="position:absolute;top:50%;transform:translateY(-50%);right:48px;width:30px;height:30px;color:#157FAC;display:flex;align-items:center;justify-content:center">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="rgba(70,192,236,0.3)" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7h1a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h1z"></path></svg>
+                </span>
+              </sc-if>
+              <button onClick="{{ lib.toggleMenu }}" title="Library actions" style="position:absolute;top:50%;transform:translateY(-50%);right:12px;width:30px;height:30px;border-radius:8px;border:none;background:transparent;color:#8296AE;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9;color:#14243D">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+              </button>
+              <sc-if value="{{ lib.menuOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;top:calc(50% + 20px);right:12px;z-index:30;background:#fff;border:1px solid #E3EAF2;border-radius:11px;box-shadow:0 10px 30px rgba(16,35,61,0.16);padding:6px;min-width:198px;display:flex;flex-direction:column">
+                  <button onClick="{{ lib.togglePin }}" style="display:flex;align-items:center;gap:9px;border:none;background:transparent;border-radius:7px;padding:7px 9px;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:500;color:#14243D;cursor:pointer;text-align:left" style-hover="background:#F1F5F9"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7C95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7h1a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h1z"></path></svg>{{ lib.pinTitle }}</button>
+                  <button style="display:flex;align-items:center;gap:9px;border:none;background:transparent;border-radius:7px;padding:7px 9px;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:500;color:#14243D;cursor:pointer;text-align:left" style-hover="background:#F1F5F9"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7C95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><path d="M4 22v-7"></path></svg>{{ lib.defaultLabel }}</button>
+                  <button style="display:flex;align-items:center;gap:9px;border:none;background:transparent;border-radius:7px;padding:7px 9px;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:500;color:#14243D;cursor:pointer;text-align:left" style-hover="background:#F1F5F9"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7C95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><path d="M16 6l-4-4-4 4"></path><path d="M12 2v13"></path></svg>Sharing…</button>
+                  <div style="height:1px;background:#EDF2F8;margin:4px 6px"></div>
+                  <button style="display:flex;align-items:center;gap:9px;border:none;background:transparent;border-radius:7px;padding:7px 9px;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:500;color:#14243D;cursor:pointer;text-align:left" style-hover="background:#F1F5F9"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7C95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>Edit library</button>
+                  <button style="display:flex;align-items:center;gap:9px;border:none;background:transparent;border-radius:7px;padding:7px 9px;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:500;color:#14243D;cursor:pointer;text-align:left" style-hover="background:#F1F5F9"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6B7C95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>{{ lib.archiveLabel }}</button>
+                  <button style="display:flex;align-items:center;gap:9px;border:none;background:transparent;border-radius:7px;padding:7px 9px;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:600;color:#E5484D;cursor:pointer;text-align:left" style-hover="background:#FEF1F1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>Delete library</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ showArchived }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:26px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+              <span style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#8296AE">Archived</span>
+              <span style="flex:1;height:1px;background:#E3EAF2"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ archivedRows }}" as="lib" hint-placeholder-count="2">
+                <a href="fiq-02-library.dc.html" style="display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:14px 18px;background:#FBFCFE;border:1px dashed #D5DFEB;border-radius:14px;color:inherit;opacity:0.82" style-hover="opacity:1;border-color:#BFD3E6">
+                  <span style="width:44px;height:44px;border-radius:11px;background:#EEF2F7;display:flex;align-items:center;justify-content:center;color:#8296AE">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"></rect><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"></path><path d="M10 12h4"></path></svg>
+                  </span>
+                  <span style="min-width:0">
+                    <span style="font-size:14.5px;font-weight:700;color:#3A4A63">{{ lib.name }}</span>
+                    <span style="display:block;margin-top:3px;font-size:12.5px;color:#8296AE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ lib.details }}</span>
+                  </span>
+                  <span style="font-size:12px;color:#8296AE">Archived {{ lib.updated }} · <u>Unarchive</u></span>
+                </a>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+  <sc-if value="{{ dialogOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:60;background:rgba(11,22,40,0.45);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;padding:24px" onClick="{{ closeDialog }}">
+      <div style="width:460px;max-width:100%;background:#fff;border-radius:16px;box-shadow:0 24px 70px rgba(9,20,38,0.35);padding:22px" onClick="{{ swallow }}">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+          <div>
+            <h2 style="margin:0;font-size:17px;font-weight:800">New library</h2>
+            <p style="margin:5px 0 0 0;font-size:13px;color:#6B7C95">A private space for one program's searches, artifacts, and bookmarks.</p>
+          </div>
+          <button onClick="{{ closeDialog }}" style="width:28px;height:28px;border:none;background:transparent;border-radius:7px;color:#8296AE;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9;color:#14243D">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </div>
+        <div style="margin-top:18px;display:flex;flex-direction:column;gap:14px">
+          <label style="display:block">
+            <span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Name</span>
+            <input placeholder="e.g. HF-4 Foil Program" style="width:100%;border:1px solid #DCE4EE;border-radius:9px;padding:9px 12px;font-family:'Urbanist',sans-serif;font-size:13.5px;outline:none" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)">
+          </label>
+          <label style="display:block">
+            <span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Details</span>
+            <textarea placeholder="What is this library for? Shown to collaborators." rows="3" style="width:100%;border:1px solid #DCE4EE;border-radius:9px;padding:9px 12px;font-family:'Urbanist',sans-serif;font-size:13.5px;outline:none;resize:vertical" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)"></textarea>
+          </label>
+          <label style="display:flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#3A4A63;cursor:pointer">
+            <input type="checkbox" style="width:15px;height:15px;accent-color:#14406B">
+            Set as my default library
+          </label>
+        </div>
+        <div style="margin-top:20px;display:flex;justify-content:flex-end;gap:10px">
+          <button onClick="{{ closeDialog }}" style="border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:9px;padding:8px 15px;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">Cancel</button>
+          <button onClick="{{ closeDialog }}" style="border:none;background:#14406B;color:#fff;border-radius:9px;padding:8px 16px;font-family:'Urbanist',sans-serif;font-size:13px;font-weight:700;cursor:pointer" style-hover="background:#1B5488">Create library</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+<dc-import name="CommandK" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}, &quot;firstRun&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: false, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Preview state&quot;, &quot;description&quot;: &quot;Show the brand-new-user welcome (guided 3-step loop) instead of populated rows&quot;}}">
+class Component extends DCLogic {
+  state = { q: "", showArchived: false, menuFor: null, dialogOpen: false, railCollapsed: false };
+  componentDidMount() {
+    try { this.setState({ railCollapsed: localStorage.getItem('fiq-rail-collapsed') === '1' }); } catch (e) {}
+    this._onKey = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        this._toggleRail();
+      }
+    };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); }
+  _toggleRail() {
+    this.setState((s) => {
+      const next = !s.railCollapsed;
+      try { localStorage.setItem('fiq-rail-collapsed', next ? '1' : '0'); } catch (e) {}
+      return { railCollapsed: next };
+    });
+  }
+  _railVals() {
+    const c = !!this.state.railCollapsed;
+    const layer = (w, on) => 'position:absolute;left:0;top:0;bottom:0;width:' + w + 'px;opacity:' + (on ? '1' : '0') + ';pointer-events:' + (on ? 'auto' : 'none') + ';transition:opacity .16s linear' + (on ? ' .06s' : '');
+    return {
+      railOpen: !c, railClosed: c,
+      railWrapStyle: 'position:relative;z-index:40;height:100%;flex-shrink:0;background:#0F1C33;width:' + (c ? 52 : 240) + 'px;transition:width .2s linear',
+      railExpandedLayer: layer(240, !c),
+      railCollapsedLayer: layer(52, c),
+      toggleRail: () => this._toggleRail(),
+      expandRail: () => this._toggleRail()
+    };
+  }
+  libs = [
+    { id: 1, name: "Hydrofoil Drive Systems", details: "Prior art and competitive landscape for the HF-3 hydrofoil propulsion program — foil actuation, ride control, and pod drivetrains.", isDefault: true, sharedBy: null, collab: 2, searches: 20, docs: 51, updated: "Aug 12", tileBg: "#E3F5FC", tileColor: "#157FAC", dot: "#46C0EC" },
+    { id: 2, name: "Marine Sensor Arrays", details: "Sonar, LiDAR, and hull-mounted sensing prior art shared from the perception team's FTO work.", isDefault: false, sharedBy: "Priya Natarajan", collab: 0, searches: 5, docs: 22, updated: "Aug 9", tileBg: "#EAEFFB", tileColor: "#24397A", dot: "#96F5F1" },
+    { id: 3, name: "Bottle & Closure Designs", details: "Design-patent clearance for the 2027 hydration line — bottle silhouettes, caps, and spout ornamentation.", isDefault: false, sharedBy: null, collab: 0, searches: 4, docs: 31, updated: "Aug 4", tileBg: "#F1EDFB", tileColor: "#6D28D9", dot: "#A78BFA" },
+    { id: 4, name: "AquaDyne Competitive Watch", details: "Rolling portfolio analysis of AquaDyne Marine and adjacent propulsion filers; refreshed monthly for the IP committee.", isDefault: false, sharedBy: null, collab: 5, searches: 4, docs: 74, updated: "Jul 28", tileBg: "#E6F6EF", tileColor: "#047857", dot: "#34D399" },
+    { id: 5, name: "Electric Outboard Systems", details: "Tiller and transom-mount electric propulsion — drives, battery skegs, and cowling designs for the EO line.", isDefault: false, sharedBy: "Marcus Webb", collab: 2, searches: 4, docs: 28, updated: "Jul 25", tileBg: "#E3F5FC", tileColor: "#157FAC", dot: "#60A5FA" },
+    { id: 6, name: "Autonomous Docking", details: "Vision-guided berthing, proximity sensing, and mooring robotics for the harbor-assist initiative.", isDefault: false, sharedBy: null, collab: 0, searches: 3, docs: 17, updated: "Jul 19", tileBg: "#E6F6EF", tileColor: "#047857", dot: "#4ADE80" },
+    { id: 7, name: "Hull Coatings & Materials", details: "Foul-release chemistry, doped gelcoats, and recyclable laminate stacks for next-gen hulls.", isDefault: false, sharedBy: null, collab: 0, searches: 3, docs: 26, updated: "Jul 12", tileBg: "#F1EDFB", tileColor: "#6D28D9", dot: "#C084FC" },
+    { id: 8, name: "Deck Hardware & Rigging", details: "Cleats, winches, and load-path hardware — clearance ahead of the 2027 deck refresh.", isDefault: false, sharedBy: null, collab: 0, searches: 3, docs: 12, updated: "Jul 3", tileBg: "#FEF6E7", tileColor: "#B45309", dot: "#FB923C" },
+    { id: 9, name: "Marine HVAC & Refrigeration", details: "Seawater-loop chillers and galley refrigeration modules for the cabin-comfort program.", isDefault: false, sharedBy: null, collab: 0, searches: 2, docs: 9, updated: "Jun 26", tileBg: "#E3F5FC", tileColor: "#157FAC", dot: "#22D3EE" },
+    { id: 10, name: "Trailer & Launch Systems", details: "Self-aligning bunks and powered winches — accessories FTO for the trailer partnership.", isDefault: false, sharedBy: null, collab: 0, searches: 2, docs: 8, updated: "Jun 18", tileBg: "#FEF6E7", tileColor: "#B45309", dot: "#FACC15" },
+    { id: 11, name: "Navigation Display Designs", details: "Chartplotter bezels, glass-helm layouts, and mounting arms — ornamental clearance for the helm suite.", isDefault: false, sharedBy: null, collab: 0, searches: 3, docs: 14, updated: "Jun 5", tileBg: "#F1EDFB", tileColor: "#6D28D9", dot: "#F472B6" },
+    { id: 12, name: "Acoustic Stealth Program", details: "Decoupled mounts and anechoic treatments for low-signature survey craft.", isDefault: false, sharedBy: null, collab: 3, searches: 2, docs: 11, updated: "May 22", tileBg: "#EAEFFB", tileColor: "#24397A", dot: "#94A3B8" },
+    { id: 13, name: "Desalination Modules", details: "Energy-recovery RO pumps and compact watermaker skids shared from the systems team.", isDefault: false, sharedBy: "Priya Natarajan", collab: 1, searches: 3, docs: 19, updated: "May 9", tileBg: "#E6F6EF", tileColor: "#047857", dot: "#34D399" },
+    { id: 14, name: "Legacy Jet Drive IP", details: "Axial-flow impellers and reverse-bucket linkages retained from the jet-drive era.", isDefault: false, sharedBy: null, collab: 0, searches: 2, docs: 23, updated: "Apr 30", tileBg: "#EAEFFB", tileColor: "#24397A", dot: "#F87171" }
+  ];
+  archived = [
+    { name: "Legacy Pump Concepts", details: "2022 impeller and jet-drive concepts, superseded by the HF program.", updated: "Mar 2025" },
+    { name: "2023 Freedom-to-Operate", details: "Closed FTO review for the SeaSled launch.", updated: "Nov 2024" }
+  ];
+  pins() {
+    try {
+      const p = JSON.parse(localStorage.getItem('fiq-pins'));
+      if (p && Array.isArray(p.libs) && Array.isArray(p.searches)) return p;
+    } catch (e) {}
+    return { libs: ['Hydrofoil Drive Systems', 'AquaDyne Competitive Watch'], searches: ['Compact hydrofoil propulsion unit', 'Foil pod housing — ornamental', 'Ride-height control & foil trim', 'AquaDyne Marine — granted fleet', 'Submerged motor cooling loops', 'Quick-swap pod couplings'] };
+  }
+  setPins(p) {
+    try { localStorage.setItem('fiq-pins', JSON.stringify(p)); } catch (e) {}
+    window.dispatchEvent(new CustomEvent('fiq-pins-changed'));
+    this.forceUpdate();
+  }
+  togglePinName(kind, name) {
+    const p = this.pins();
+    const i = p[kind].indexOf(name);
+    if (i >= 0) p[kind].splice(i, 1); else p[kind].push(name);
+    this.setPins(p);
+  }
+  renderVals() {
+    const { q, showArchived, menuFor, dialogOpen } = this.state;
+    const needle = q.trim().toLowerCase();
+    const match = (l) => !needle || l.name.toLowerCase().includes(needle) || l.details.toLowerCase().includes(needle);
+    const rows = this.libs.filter(match).map((l) => ({
+      ...l,
+      collabLabel: l.collab > 0 ? String(l.collab) : null,
+      menuOpen: menuFor === l.id,
+      defaultLabel: l.isDefault ? "Unset as default" : "Mark as default",
+      archiveLabel: "Archive library",
+      toggleMenu: (e) => { e.preventDefault(); e.stopPropagation(); this.setState((s) => ({ menuFor: s.menuFor === l.id ? null : l.id })); },
+      pinned: this.pins().libs.indexOf(l.name) >= 0,
+      pinnedAttr: this.pins().libs.indexOf(l.name) >= 0 ? '1' : '0',
+      pinColor: this.pins().libs.indexOf(l.name) >= 0 ? '#157FAC' : '#B6C4D6',
+      pinFill: this.pins().libs.indexOf(l.name) >= 0 ? 'rgba(70,192,236,0.3)' : 'none',
+      pinTitle: this.pins().libs.indexOf(l.name) >= 0 ? 'Unpin from sidebar' : 'Pin to sidebar',
+      togglePin: (e) => { e.preventDefault(); e.stopPropagation(); this.setState({ menuFor: null }); this.togglePinName('libs', l.name); }
+    }));
+    const firstRun = !!this.props.firstRun || new URLSearchParams(window.location.search).has('first-run');
+    return {
+      firstRun, hasLibraries: !firstRun, railAllCount: firstRun ? '0' : '14',
+      ...this._railVals(),
+      q, showArchived, dialogOpen, rows,
+      archivedRows: this.archived,
+      recents: this.libs.slice(0, 3).map((l) => ({ name: l.name, dot: l.dot })),
+      activeCount: String(rows.length),
+      archivedBtnBg: showArchived ? "#EAF3FA" : "#fff",
+      archivedBtnBorder: showArchived ? "#9FCFE8" : "#DCE4EE",
+      archivedBtnColor: showArchived ? "#14406B" : "#3A4A63",
+      setQ: (e) => this.setState({ q: e.target.value }),
+      toggleArchived: () => this.setState((s) => ({ showArchived: !s.showArchived })),
+      openDialog: () => this.setState({ dialogOpen: true, menuFor: null }),
+      closeDialog: () => this.setState({ dialogOpen: false }),
+      closeMenus: () => { if (this.state.menuFor !== null) this.setState({ menuFor: null }); },
+      swallow: (e) => e.stopPropagation()
+    };
+  }
+}
+</script>
+</body>
+</html>

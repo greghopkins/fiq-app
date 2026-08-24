@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="assets/licons.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#F8FAFC}
+a{color:#1D7FB0;text-decoration:none}
+a:hover{color:#14406B}
+*{box-sizing:border-box}
+input,textarea,select,button{font-family:'Urbanist',system-ui,sans-serif}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F8FAFC;font-family:'Urbanist',system-ui,sans-serif;color:#42424C;font-size:16px">
+
+  <sc-if value="{{ hasShell }}" hint-placeholder-val="{{ true }}">
+  <div style="{{ shellStyle }}" data-screen-label="Legacy shell">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:52px">
+      <div style="display:flex;flex:1;align-items:center;gap:12px">
+        <a href="#libraries" style="display:flex;padding:12px 0;flex-shrink:0"><img src="assets/fiq-logo-icon-small.png" alt="Fiq Logo" style="width:30px;height:30px;object-fit:contain"></a>
+        <sc-if value="{{ crumbNone }}" hint-placeholder-val="{{ true }}">
+          <img src="assets/fiq-logo.png" alt="FluidityIQ" style="height:26px;margin-top:6px;object-fit:contain">
+        </sc-if>
+        <sc-if value="{{ crumbLibrary }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:8px;color:#fff;font-size:14px">
+            <a href="#libraries" style="display:flex;color:#fff" title="Show all Libraries"><l-i n="list" s="16" c="#fff"></l-i></a>
+            <l-i n="chevron-right" s="13" c="rgba(255,255,255,0.5)"></l-i>
+            <span style="display:flex;align-items:center;gap:6px;font-weight:500"><l-i n="library" s="15" c="#fff"></l-i>Battery Electrode Tech<l-i n="chevron-down" s="13" c="rgba(255,255,255,0.6)"></l-i></span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ crumbSearch }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:8px;color:#fff;font-size:14px">
+            <a href="#libraries" style="display:flex;color:#fff" title="Show all Libraries"><l-i n="list" s="16" c="#fff"></l-i></a>
+            <l-i n="chevron-right" s="13" c="rgba(255,255,255,0.5)"></l-i>
+            <a href="#searches" style="display:flex;align-items:center;gap:6px;font-weight:500;color:#fff"><l-i n="library" s="15" c="#fff"></l-i>Battery Electrode Tech<l-i n="chevron-down" s="13" c="rgba(255,255,255,0.6)"></l-i></a>
+            <l-i n="chevron-right" s="13" c="rgba(255,255,255,0.5)"></l-i>
+            <span style="display:flex;align-items:center;gap:6px;font-weight:500"><l-i n="search-check" s="15" c="#fff"></l-i>Solid-state electrolyte separators<l-i n="chevron-down" s="13" c="rgba(255,255,255,0.6)"></l-i></span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ crumbDesign }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:8px;color:#fff;font-size:14px">
+            <a href="#libraries" style="display:flex;color:#fff" title="Show all Libraries"><l-i n="list" s="16" c="#fff"></l-i></a>
+            <l-i n="chevron-right" s="13" c="rgba(255,255,255,0.5)"></l-i>
+            <a href="#searches" style="display:flex;align-items:center;gap:6px;font-weight:500;color:#fff"><l-i n="library" s="15" c="#fff"></l-i>Battery Electrode Tech<l-i n="chevron-down" s="13" c="rgba(255,255,255,0.6)"></l-i></a>
+            <l-i n="chevron-right" s="13" c="rgba(255,255,255,0.5)"></l-i>
+            <span style="display:flex;align-items:center;gap:6px;font-weight:500"><l-i n="search-check" s="15" c="#fff"></l-i>Athletic shoe sole tread<span style="display:inline-flex;align-items:center;gap:4px;border-radius:999px;border:1px solid rgba(221,214,254,0.6);background:rgba(245,243,255,0.15);color:#DDD6FE;padding:1px 6px;font-size:11px;font-weight:600"><l-i n="image" s="11" c="#DDD6FE"></l-i></span><l-i n="chevron-down" s="13" c="rgba(255,255,255,0.6)"></l-i></span>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display:flex;flex-shrink:0;align-items:center;gap:16px">
+        <l-i n="bell" s="24" c="#8B95A5"></l-i>
+        <div style="width:40px;height:40px;border-radius:999px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#42424C;cursor:pointer">GH</div>
+      </div>
+    </div>
+    <sc-if value="{{ hasSubnav }}" hint-placeholder-val="{{ true }}">
+    <div style="display:flex;flex:1;align-items:flex-end;overflow:hidden">
+      <sc-if value="{{ crumbNone }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:16px">
+          <a href="#libraries" style="display:flex;align-items:center;gap:8px;height:40px;padding:0 8px;color:#fff;font-size:15px;border-bottom:4px solid #46C0EC"><l-i n="list" s="20" c="#fff"></l-i>Libraries<span style="display:inline-flex;align-items:center;height:20px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,0.08);font-size:12px;font-weight:600;letter-spacing:0.05em">4</span></a>
+        </div>
+      </sc-if>
+      <sc-if value="{{ crumbLibrary }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:16px">
+          <a href="#searches" style="{{ tabSearchesStyle }}"><l-i n="search-check" s="20" c="#fff"></l-i>Searches<span style="display:inline-flex;align-items:center;height:20px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,0.08);font-size:12px;font-weight:600;letter-spacing:0.05em">4</span></a>
+          <a href="#artifacts" style="{{ tabArtifactsStyle }}"><span style="position:relative;width:20px;height:20px;display:inline-block"><l-i n="scroll-text" s="17" c="#fff"></l-i><span style="position:absolute;top:-5px;left:7px"><l-i n="bookmark" s="15" c="#fff" f="#374050"></l-i></span></span>Private Innovation Library<span style="display:inline-flex;align-items:center;height:20px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,0.08);font-size:12px;font-weight:600;letter-spacing:0.05em">23</span></a>
+        </div>
+      </sc-if>
+      <sc-if value="{{ crumbSearch }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;gap:16px">
+          <a href="#results" style="{{ tabResultsStyle }}"><l-i n="rows-4" s="20" c="#fff"></l-i>Results</a>
+          <a href="#groups" style="{{ tabGroupsStyle }}"><l-i n="layout-grid" s="20" c="#fff"></l-i>Classification Groups<span style="display:inline-flex;align-items:center;height:20px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,0.08);font-size:12px;font-weight:600;letter-spacing:0.05em">6</span></a>
+          <a href="#research" style="{{ tabResearchStyle }}"><l-i n="book-open-text" s="20" c="#fff"></l-i>Research<span style="display:inline-flex;align-items:center;height:20px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,0.08);font-size:12px;font-weight:600;letter-spacing:0.05em">3</span></a>
+        </div>
+      </sc-if>
+    </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isLibraries }}" hint-placeholder-val="{{ true }}">
+  <div style="padding:16px" data-screen-label="Legacy · Libraries">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;font-size:20px;font-weight:600;color:#42424C">
+      Active Private Innovation Libraries
+      <button title="New Library" style="width:40px;height:40px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#3FADD4"><l-i n="plus" s="16" c="#fff"></l-i></button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="position:relative;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);cursor:pointer;transition:box-shadow .3s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="position:absolute;right:-8px;top:-8px;z-index:10;display:flex;gap:4px">
+          <span style="display:inline-flex;align-items:center;gap:6px;border-radius:6px;border:1px solid rgba(251,191,36,0.9);background:#FEF3C7;color:#451A03;padding:4px 10px;font-size:12px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,0.05)" title="Opens as your default library"><l-i n="star" s="14" c="#B45309" f="#F59E0B"></l-i>Default</span>
+        </div>
+        <div style="background:rgba(226,232,240,0.35);padding:6px 16px;border-radius:13px 13px 0 0;box-shadow:0 1px 2px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="font-size:16px;font-weight:500;letter-spacing:0.015em">Battery Electrode Tech</div>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="16" c="#42424C" f="#42424C"></l-i></button>
+        </div>
+        <div style="padding:16px">
+          <p style="margin:0 0 16px 0;font-size:14px;color:#64748B;letter-spacing:0.015em;line-height:1.45;height:60px;overflow:hidden">Solid-state and silicon-anode electrode R&amp;D. Novelty checks for the SSE-114 disclosure family plus ongoing separator coating landscape.</p>
+          <div style="display:flex;justify-content:flex-end;gap:24px">
+            <a href="#searches" style="display:flex;align-items:center;gap:8px;padding:4px;border-bottom:2px solid transparent;color:inherit" style-hover="border-bottom-color:rgba(36,57,122,0.5)"><l-i n="search-check" s="22" c="#000"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Searches</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">4</span></a>
+            <a href="#artifacts" style="display:flex;align-items:center;gap:8px;padding:4px;border-bottom:2px solid transparent;color:inherit" style-hover="border-bottom-color:rgba(36,57,122,0.5)"><span style="position:relative;width:22px;height:24px;display:inline-block"><l-i n="scroll-text" s="19" c="#000"></l-i><span style="position:absolute;top:-6px;left:8px"><l-i n="bookmark" s="17" c="#000" f="#fff"></l-i></span></span><span style="font-size:14px;text-transform:uppercase;color:#24397A">Artifacts &amp; Bookmarks</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">23</span></a>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);cursor:pointer;transition:box-shadow .3s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="position:absolute;right:-8px;top:-8px;z-index:10;display:flex;gap:4px">
+          <span style="display:inline-flex;align-items:center;gap:6px;border-radius:6px;border:1px solid rgba(27,49,80,0.5);background:#24397A;color:#fff;padding:4px 10px;font-size:12px;font-weight:600;box-shadow:0 4px 6px rgba(0,0,0,0.1)"><l-i n="circle-user" s="14" c="#fff"></l-i><span><span style="color:rgba(255,255,255,0.9)">Created by </span><b>Sarah Kim</b></span></span>
+          <span style="display:inline-flex;align-items:center;gap:6px;border-radius:6px;border:1px solid rgba(66,66,76,0.4);background:#36A6BF;color:#fff;padding:4px 10px;font-size:12px;font-weight:600;box-shadow:0 4px 6px rgba(0,0,0,0.1)" title="Number of Collaborators"><l-i n="users" s="14" c="#fff"></l-i>3</span>
+        </div>
+        <div style="background:rgba(226,232,240,0.35);padding:6px 16px;border-radius:13px 13px 0 0;box-shadow:0 1px 2px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="font-size:16px;font-weight:500;letter-spacing:0.015em">Medical Device Portfolio</div>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="16" c="#42424C" f="#42424C"></l-i></button>
+        </div>
+        <div style="padding:16px">
+          <p style="margin:0 0 16px 0;font-size:14px;color:#64748B;letter-spacing:0.015em;line-height:1.45;height:60px;overflow:hidden">Cardiac monitoring and infusion device landscape shared across the licensing team. Quarterly FTO refresh cadence.</p>
+          <div style="display:flex;justify-content:flex-end;gap:24px">
+            <span style="display:flex;align-items:center;gap:8px;padding:4px;border-bottom:2px solid transparent"><l-i n="search-check" s="22" c="#000"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Searches</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">6</span></span>
+            <span style="display:flex;align-items:center;gap:8px;padding:4px;border-bottom:2px solid transparent"><span style="position:relative;width:22px;height:24px;display:inline-block"><l-i n="scroll-text" s="19" c="#000"></l-i><span style="position:absolute;top:-6px;left:8px"><l-i n="bookmark" s="17" c="#000" f="#fff"></l-i></span></span><span style="font-size:14px;text-transform:uppercase;color:#24397A">Artifacts &amp; Bookmarks</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">41</span></span>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);cursor:pointer;transition:box-shadow .3s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="background:rgba(226,232,240,0.35);padding:6px 16px;border-radius:13px 13px 0 0;box-shadow:0 1px 2px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="font-size:16px;font-weight:500;letter-spacing:0.015em">Wearable Sensor Patents</div>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="16" c="#42424C" f="#42424C"></l-i></button>
+        </div>
+        <div style="padding:16px">
+          <p style="margin:0 0 16px 0;font-size:14px;color:#64748B;letter-spacing:0.015em;line-height:1.45;height:60px;overflow:hidden">Optical heart-rate and sweat-analyte sensing. Supporting the Q4 design-around effort.</p>
+          <div style="display:flex;justify-content:flex-end;gap:24px">
+            <span style="display:flex;align-items:center;gap:8px;padding:4px;border-bottom:2px solid transparent"><l-i n="search-check" s="22" c="#000"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Searches</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">2</span></span>
+            <span style="display:flex;align-items:center;gap:8px;padding:4px;border-bottom:2px solid transparent"><span style="position:relative;width:22px;height:24px;display:inline-block"><l-i n="scroll-text" s="19" c="#000"></l-i><span style="position:absolute;top:-6px;left:8px"><l-i n="bookmark" s="17" c="#000" f="#fff"></l-i></span></span><span style="font-size:14px;text-transform:uppercase;color:#24397A">Artifacts &amp; Bookmarks</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">9</span></span>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);cursor:pointer;transition:box-shadow .3s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="position:absolute;right:-8px;top:-8px;z-index:10;display:flex;gap:4px">
+          <span style="display:inline-flex;align-items:center;gap:6px;border-radius:6px;border:1px solid rgba(66,66,76,0.4);background:#36A6BF;color:#fff;padding:4px 10px;font-size:12px;font-weight:600;box-shadow:0 4px 6px rgba(0,0,0,0.1)" title="Number of Collaborators"><l-i n="users" s="14" c="#fff"></l-i>2</span>
+        </div>
+        <div style="background:rgba(226,232,240,0.35);padding:6px 16px;border-radius:13px 13px 0 0;box-shadow:0 1px 2px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="font-size:16px;font-weight:500;letter-spacing:0.015em">Acme Corp FTO Review</div>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="16" c="#42424C" f="#42424C"></l-i></button>
+        </div>
+        <div style="padding:16px">
+          <p style="margin:0 0 16px 0;font-size:14px;color:#64748B;letter-spacing:0.015em;line-height:1.45;height:60px;overflow:hidden">Freedom-to-operate review against Acme Corp's cell-stack portfolio ahead of the licensing negotiation.</p>
+          <div style="display:flex;justify-content:flex-end;gap:24px">
+            <span style="display:flex;align-items:center;gap:8px;padding:4px;border-bottom:2px solid transparent"><l-i n="search-check" s="22" c="#000"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Searches</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">3</span></span>
+            <span style="display:flex;align-items:center;gap:8px;padding:4px;border-bottom:2px solid transparent"><span style="position:relative;width:22px;height:24px;display:inline-block"><l-i n="scroll-text" s="19" c="#000"></l-i><span style="position:absolute;top:-6px;left:8px"><l-i n="bookmark" s="17" c="#000" f="#fff"></l-i></span></span><span style="font-size:14px;text-transform:uppercase;color:#24397A">Artifacts &amp; Bookmarks</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">17</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative;margin:32px 0;text-align:center">
+      <div style="position:absolute;left:0;right:0;top:50%;height:1px;background:#E2E8F0"></div>
+      <button onClick="{{ toggleArchived }}" style="position:relative;border:none;background:#F8FAFC;color:#42424C;font-size:16px;font-weight:600;height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;cursor:pointer">2 Archived Private Innovation Libraries<span style="{{ archChevStyle }}"><l-i n="chevron-up" s="16" c="#42424C"></l-i></span></button>
+    </div>
+    <sc-if value="{{ showArchived }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="position:relative;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);opacity:0.85">
+          <div style="background:rgba(226,232,240,0.35);padding:6px 16px;border-radius:13px 13px 0 0;display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div style="font-size:16px;font-weight:500;letter-spacing:0.015em">2023 Competitor Scan</div>
+            <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer"><l-i n="ellipsis" s="16" c="#42424C" f="#42424C"></l-i></button>
+          </div>
+          <div style="padding:16px">
+            <p style="margin:0 0 16px 0;font-size:14px;color:#64748B;line-height:1.45;height:60px;overflow:hidden">Annual competitor patent scan. Superseded by per-program libraries.</p>
+            <div style="display:flex;justify-content:flex-end;gap:24px">
+              <span style="display:flex;align-items:center;gap:8px;padding:4px"><l-i n="search-check" s="22" c="#000"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Searches</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;color:#42424C">5</span></span>
+              <span style="display:flex;align-items:center;gap:8px;padding:4px"><span style="position:relative;width:22px;height:24px;display:inline-block"><l-i n="scroll-text" s="19" c="#000"></l-i><span style="position:absolute;top:-6px;left:8px"><l-i n="bookmark" s="17" c="#000" f="#fff"></l-i></span></span><span style="font-size:14px;text-transform:uppercase;color:#24397A">Artifacts &amp; Bookmarks</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;color:#42424C">12</span></span>
+            </div>
+          </div>
+        </div>
+        <div style="position:relative;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);opacity:0.85">
+          <div style="background:rgba(226,232,240,0.35);padding:6px 16px;border-radius:13px 13px 0 0;display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <div style="font-size:16px;font-weight:500;letter-spacing:0.015em">Legacy Drivetrain</div>
+            <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer"><l-i n="ellipsis" s="16" c="#42424C" f="#42424C"></l-i></button>
+          </div>
+          <div style="padding:16px">
+            <p style="margin:0 0 16px 0;font-size:14px;color:#64748B;line-height:1.45;height:60px;overflow:hidden">Retired program. Kept for record.</p>
+            <div style="display:flex;justify-content:flex-end;gap:24px">
+              <span style="display:flex;align-items:center;gap:8px;padding:4px"><l-i n="search-check" s="22" c="#000"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Searches</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;color:#42424C">1</span></span>
+              <span style="display:flex;align-items:center;gap:8px;padding:4px"><span style="position:relative;width:22px;height:24px;display:inline-block"><l-i n="scroll-text" s="19" c="#000"></l-i><span style="position:absolute;top:-6px;left:8px"><l-i n="bookmark" s="17" c="#000" f="#fff"></l-i></span></span><span style="font-size:14px;text-transform:uppercase;color:#24397A">Artifacts &amp; Bookmarks</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;color:#42424C">3</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isSearches }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:16px" data-screen-label="Legacy · Searches">
+    <div style="display:flex;align-items:center;gap:16px;font-size:20px;font-weight:600;color:#42424C">
+      Active Searches
+      <a href="#newsearch" title="New Search" style="width:40px;height:40px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#3FADD4"><l-i n="plus" s="16" c="#fff"></l-i></a>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+      <a href="#results" style="display:block;color:inherit;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);transition:box-shadow .3s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="background:rgba(226,232,240,0.35);padding:6px 16px;border-radius:13px 13px 0 0;box-shadow:0 1px 2px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;font-size:16px;font-weight:500;letter-spacing:0.015em"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Solid-state electrolyte separators</span><span style="display:inline-flex;align-items:center;gap:4px;border-radius:999px;border:1px solid #BFDBFE;background:#EFF6FF;color:#1D4ED8;padding:2px 10px;font-size:12px;font-weight:600;letter-spacing:0.03em;flex-shrink:0"><l-i n="search" s="12" c="#1D4ED8"></l-i>Utility</span></div>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="16" c="#42424C" f="#42424C"></l-i></button>
+        </div>
+        <div style="padding:16px">
+          <p style="margin:0 0 16px 0;font-size:14px;color:#64748B;letter-spacing:0.015em;line-height:1.45;min-height:80px;overflow:hidden">A ceramic-polymer composite separator for solid-state lithium cells. Sulfide electrolyte layer laminated to a porous aramid scaffold, with an interfacial coating that suppresses dendrite growth at the anode interface while keeping ionic conductivity above 1 mS/cm.</p>
+          <div style="display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap">
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="bookmark" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Bookmarks</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">12</span></span>
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="calendar" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Created</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">Mar 14, 2026</span></span>
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="calendar-check" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Last Run</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">Aug 11, 2026</span></span>
+          </div>
+        </div>
+      </a>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);transition:box-shadow .3s;cursor:pointer" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="background:rgba(226,232,240,0.35);padding:6px 16px;border-radius:13px 13px 0 0;box-shadow:0 1px 2px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;font-size:16px;font-weight:500;letter-spacing:0.015em"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Silicon anode binder chemistry</span><span style="display:inline-flex;align-items:center;gap:4px;border-radius:999px;border:1px solid #BFDBFE;background:#EFF6FF;color:#1D4ED8;padding:2px 10px;font-size:12px;font-weight:600;letter-spacing:0.03em;flex-shrink:0"><l-i n="search" s="12" c="#1D4ED8"></l-i>Utility</span></div>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="16" c="#42424C" f="#42424C"></l-i></button>
+        </div>
+        <div style="padding:16px">
+          <p style="margin:0 0 16px 0;font-size:14px;color:#64748B;letter-spacing:0.015em;line-height:1.45;min-height:80px;overflow:hidden">Self-healing polymer binders for high-silicon anodes: polyrotaxane crosslinkers, catechol adhesion motifs, and conductive additive dispersion during calendering.</p>
+          <div style="display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap">
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="bookmark" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Bookmarks</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">5</span></span>
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="calendar" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Created</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">May 2, 2026</span></span>
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="calendar-check" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Last Run</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">Jul 28, 2026</span></span>
+          </div>
+        </div>
+      </div>
+      <a href="#design" style="display:block;color:inherit;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);transition:box-shadow .3s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="background:rgba(226,232,240,0.35);padding:6px 16px;border-radius:13px 13px 0 0;box-shadow:0 1px 2px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;font-size:16px;font-weight:500;letter-spacing:0.015em"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Athletic shoe sole tread</span><span style="display:inline-flex;align-items:center;gap:4px;border-radius:999px;border:1px solid #DDD6FE;background:#F5F3FF;color:#6D28D9;padding:2px 10px;font-size:12px;font-weight:600;letter-spacing:0.03em;flex-shrink:0"><l-i n="image" s="12" c="#6D28D9"></l-i>Design</span></div>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="16" c="#42424C" f="#42424C"></l-i></button>
+        </div>
+        <div style="padding:16px">
+          <div style="display:flex;gap:12px;min-height:80px;margin-bottom:16px">
+            <div style="width:80px;height:80px;flex-shrink:0;border-radius:4px;background:#F1F5F9;display:flex;align-items:center;justify-content:center"><l-i n="image" s="32" c="#94A3B8"></l-i></div>
+            <div style="min-width:0;flex:1">
+              <p style="margin:0 0 6px 0;font-size:12px;font-weight:500;text-transform:uppercase;color:#64748B">Seed patents</p>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <div style="width:44px;height:44px;border:1px solid #E2E8F0;border-radius:4px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;font-family:'Source Code Pro',monospace;font-size:9px;color:#64748B" title="USD1023456">USD1023</div>
+                <div style="width:44px;height:44px;border:1px solid #E2E8F0;border-radius:4px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;font-family:'Source Code Pro',monospace;font-size:9px;color:#64748B" title="USD0998321">USD0998</div>
+                <div style="width:44px;height:44px;border:1px solid #E2E8F0;border-radius:4px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;font-family:'Source Code Pro',monospace;font-size:9px;color:#64748B" title="EM008765432">EM00876</div>
+                <div style="width:44px;height:44px;border:1px dashed #E2E8F0;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#64748B">+3</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap">
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="bookmark" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Bookmarks</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">8</span></span>
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="calendar" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Created</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">Jun 9, 2026</span></span>
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="calendar-check" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Last Run</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">Aug 3, 2026</span></span>
+          </div>
+        </div>
+      </a>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);transition:box-shadow .3s;cursor:pointer" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="background:rgba(226,232,240,0.35);padding:6px 16px;border-radius:13px 13px 0 0;box-shadow:0 1px 2px rgba(0,0,0,0.05);display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;font-size:16px;font-weight:500;letter-spacing:0.015em"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Acme cell-stack portfolio</span><span style="display:inline-flex;align-items:center;gap:4px;border-radius:999px;border:1px solid #A7F3D0;background:#ECFDF5;color:#047857;padding:2px 10px;font-size:12px;font-weight:600;letter-spacing:0.03em;flex-shrink:0"><l-i n="briefcase" s="12" c="#047857"></l-i>Portfolio</span></div>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="16" c="#42424C" f="#42424C"></l-i></button>
+        </div>
+        <div style="padding:16px">
+          <p style="margin:0 0 16px 0;font-size:14px;color:#64748B;letter-spacing:0.015em;line-height:1.45;min-height:80px;overflow:hidden">312 patent IDs pasted from Acme's public assignments. Coherence clustering to map their cell-stack claims against our disclosure set.</p>
+          <div style="display:flex;justify-content:flex-end;gap:32px;flex-wrap:wrap">
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="bookmark" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Bookmarks</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">0</span></span>
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="calendar" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Created</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">Jul 21, 2026</span></span>
+            <span style="display:flex;align-items:center;gap:8px"><l-i n="calendar-check" s="16" c="#42424C"></l-i><span style="font-size:14px;text-transform:uppercase;color:#24397A">Last Run</span><span style="display:inline-flex;align-items:center;border-radius:999px;background:#F3F4F6;padding:2px 10px;font-size:12px;letter-spacing:0.05em;color:#42424C">Jul 21, 2026</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="position:relative;margin:32px 0;text-align:center">
+      <div style="position:absolute;left:0;right:0;top:50%;height:1px;background:#E2E8F0"></div>
+      <button style="position:relative;border:none;background:#F8FAFC;color:#42424C;font-size:16px;font-weight:600;height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:8px;cursor:pointer">1 Archived Searches<l-i n="chevron-up" s="16" c="#42424C"></l-i></button>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isArtifacts }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:16px" data-screen-label="Legacy · Private Innovation Library">
+    <div style="display:flex;flex-direction:column;background:transparent">
+      <div style="display:flex;height:80px;align-items:center;justify-content:space-between;gap:8px;border-radius:13px 13px 0 0;background:#fff;padding:16px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="position:relative;width:28px;height:30px;display:inline-block"><l-i n="scroll-text" s="24" c="#42424C"></l-i><span style="position:absolute;top:-8px;left:10px"><l-i n="bookmark" s="20" c="#42424C" f="#fff"></l-i></span></span>
+          <span style="font-size:20px">Artifacts &amp; Bookmarks</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <button style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;color:#42424C;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="scroll-text" s="16" c="#42424C"></l-i>Add Artifacts</button>
+          <button style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;color:#42424C;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="list-filter" s="16" c="#42424C"></l-i>All<l-i n="chevron-down" s="14" c="#64748B"></l-i></button>
+          <button title="Refresh Processing Status" style="width:40px;height:40px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="refresh-ccw" s="16" c="#22C55E"></l-i></button>
+          <button title="Collapse" style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="panel-left-close" s="16" c="#42424C"></l-i></button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:16px;margin:0 16px 16px 16px">
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:16px;display:flex;align-items:center;gap:16px">
+          <l-i n="file-text" s="28" c="#24397A"></l-i>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;font-weight:600">Invention disclosure – SSE-114.pdf</div>
+            <div style="font-size:13px;color:#64748B">Primary disclosure for the composite separator. Uploaded Mar 14, 2026</div>
+          </div>
+          <span style="border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;background:#BBF7D0;color:#052E16">Processed</span>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="download" s="16" c="#42424C"></l-i></button>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#FEE2E2"><l-i n="trash" s="16" c="#DC2626"></l-i></button>
+        </div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:16px;display:flex;align-items:center;gap:16px">
+          <l-i n="file-text" s="28" c="#24397A"></l-i>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;font-weight:600">Lab notebook excerpts Q2.docx</div>
+            <div style="font-size:13px;color:#64748B">Cycling data + interface SEM notes. Uploaded Aug 18, 2026</div>
+          </div>
+          <span style="border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;background:#FEF08A;color:#422006">Processing</span>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="download" s="16" c="#42424C"></l-i></button>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#FEE2E2"><l-i n="trash" s="16" c="#DC2626"></l-i></button>
+        </div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:16px;display:flex;align-items:center;gap:16px">
+          <l-i n="bookmark" s="26" c="#24397A" f="#24397A"></l-i>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Source Code Pro',monospace;font-size:13px;color:#1D7FB0">US-11842301-B2</span><span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Composite solid electrolyte separator with dendrite-suppressing interlayer</span></div>
+            <div style="font-size:13px;color:#64748B">Bookmarked from “Solid-state electrolyte separators” · Aug 11, 2026</div>
+          </div>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="external-link" s="16" c="#42424C"></l-i></button>
+        </div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:16px;display:flex;align-items:center;gap:16px">
+          <l-i n="bookmark" s="26" c="#24397A" f="#24397A"></l-i>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Source Code Pro',monospace;font-size:13px;color:#1D7FB0">EP-4187648-A1</span><span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Sulfide solid electrolyte sheet and laminating method</span></div>
+            <div style="font-size:13px;color:#64748B">Bookmarked from “Solid-state electrolyte separators” · Aug 11, 2026</div>
+          </div>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="external-link" s="16" c="#42424C"></l-i></button>
+        </div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:16px;display:flex;align-items:center;gap:16px">
+          <l-i n="file-text" s="28" c="#24397A"></l-i>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:15px;font-weight:600">Prior art memo – separators.pdf</div>
+            <div style="font-size:13px;color:#64748B">Outside counsel memo, June review. Uploaded Jun 22, 2026</div>
+          </div>
+          <span style="border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;background:#BBF7D0;color:#052E16">Processed</span>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="download" s="16" c="#42424C"></l-i></button>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#FEE2E2"><l-i n="trash" s="16" c="#DC2626"></l-i></button>
+        </div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:16px;display:flex;align-items:center;gap:16px">
+          <l-i n="bookmark" s="26" c="#24397A" f="#24397A"></l-i>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Source Code Pro',monospace;font-size:13px;color:#1D7FB0">US-2025/0176842-A1</span><span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Aramid nanofiber scaffold for lithium metal batteries</span></div>
+            <div style="font-size:13px;color:#64748B">Bookmarked from “Silicon anode binder chemistry” · Jul 28, 2026</div>
+          </div>
+          <button style="width:40px;height:40px;border-radius:999px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="external-link" s="16" c="#42424C"></l-i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isNewsearch }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:16px;max-width:900px" data-screen-label="Legacy · New Utility Search">
+    <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05)">
+      <div style="background:rgba(226,232,240,0.35);padding:10px 16px;border-radius:13px 13px 0 0;font-size:16px;font-weight:500;letter-spacing:0.015em">New Utility Patent Search</div>
+      <div style="padding:24px;display:flex;flex-direction:column;gap:20px">
+        <div>
+          <label style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">Name</label>
+          <input value="Solid-state electrolyte separators" style="width:100%;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 12px;font-size:14px;color:#42424C;background:#fff">
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+            <label style="font-size:14px;font-weight:600">Invention Description</label>
+            <button title="Improve with AI" style="display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13px;color:#24397A;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="brain" s="14" c="#24397A"></l-i>AI assist</button>
+          </div>
+          <textarea rows="7" style="width:100%;border:1px solid #E2E8F0;border-radius:8px;padding:10px 12px;font-size:14px;line-height:1.5;color:#42424C;resize:vertical">A ceramic-polymer composite separator for solid-state lithium cells. Sulfide electrolyte layer laminated to a porous aramid scaffold, with an interfacial coating that suppresses dendrite growth at the anode interface while keeping ionic conductivity above 1 mS/cm.</textarea>
+        </div>
+        <div style="border:1px solid #E2E8F0;border-radius:12px;padding:16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <span style="font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#64748B">Filters</span>
+            <l-i n="chevron-up" s="16" c="#64748B"></l-i>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px 20px">
+            <div>
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Filing Date</label>
+              <div style="display:flex;gap:8px">
+                <div style="flex:1;display:flex;align-items:center;gap:6px;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 10px;font-size:13px;color:#64748B"><l-i n="calendar" s="14" c="#64748B"></l-i>2018-01-01</div>
+                <div style="flex:1;display:flex;align-items:center;gap:6px;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 10px;font-size:13px;color:#94A3B8"><l-i n="calendar" s="14" c="#94A3B8"></l-i>To</div>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Priority Date</label>
+              <div style="display:flex;gap:8px">
+                <div style="flex:1;display:flex;align-items:center;gap:6px;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 10px;font-size:13px;color:#94A3B8"><l-i n="calendar" s="14" c="#94A3B8"></l-i>From</div>
+                <div style="flex:1;display:flex;align-items:center;gap:6px;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 10px;font-size:13px;color:#94A3B8"><l-i n="calendar" s="14" c="#94A3B8"></l-i>To</div>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Publication Date</label>
+              <div style="display:flex;gap:8px">
+                <div style="flex:1;display:flex;align-items:center;gap:6px;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 10px;font-size:13px;color:#94A3B8"><l-i n="calendar" s="14" c="#94A3B8"></l-i>From</div>
+                <div style="flex:1;display:flex;align-items:center;gap:6px;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 10px;font-size:13px;color:#94A3B8"><l-i n="calendar" s="14" c="#94A3B8"></l-i>To</div>
+              </div>
+            </div>
+            <div>
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Publication Type</label>
+              <div style="display:flex;align-items:center;justify-content:space-between;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 12px;font-size:14px">All<l-i n="chevron-down" s="14" c="#64748B"></l-i></div>
+            </div>
+            <div style="grid-column:span 2">
+              <label style="display:block;font-size:13px;font-weight:600;margin-bottom:6px">Jurisdictions</label>
+              <div style="display:flex;align-items:center;gap:6px;min-height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:4px 8px;flex-wrap:wrap">
+                <span style="display:inline-flex;align-items:center;gap:4px;background:#46C0EC;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600">US<l-i n="x" s="11" c="#fff"></l-i></span>
+                <span style="display:inline-flex;align-items:center;gap:4px;background:#46C0EC;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600">EP<l-i n="x" s="11" c="#fff"></l-i></span>
+                <span style="display:inline-flex;align-items:center;gap:4px;background:#46C0EC;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600">WO<l-i n="x" s="11" c="#fff"></l-i></span>
+                <span style="font-size:13px;color:#94A3B8">Add jurisdiction…</span>
+              </div>
+            </div>
+            <div style="grid-column:span 3">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                <label style="font-size:13px;font-weight:600">Assignees</label>
+                <span style="display:inline-flex;border:1px solid #E2E8F0;border-radius:999px;overflow:hidden;font-size:12px;font-weight:600">
+                  <span style="padding:4px 12px;background:#46C0EC;color:#fff">Include</span>
+                  <span style="padding:4px 12px;color:#64748B">Exclude</span>
+                </span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;min-height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:4px 8px">
+                <span style="font-size:13px;color:#94A3B8">Type an assignee and press Enter…</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="border:1px solid #E2E8F0;border-radius:12px;padding:16px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><l-i n="paperclip" s="15" c="#64748B"></l-i><span style="font-size:14px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#64748B">Attach artifacts</span></div>
+          <label style="display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0;cursor:pointer"><span style="width:16px;height:16px;border-radius:4px;background:#46C0EC;display:inline-flex;align-items:center;justify-content:center"><l-i n="check" s="12" c="#fff"></l-i></span>Invention disclosure – SSE-114.pdf</label>
+          <label style="display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 0;cursor:pointer"><span style="width:16px;height:16px;border-radius:4px;border:1px solid #CBD5E1;display:inline-block"></span>Prior art memo – separators.pdf</label>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:12px">
+          <a href="#searches" style="display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:500;color:#42424C" style-hover="background:#F1F5F9">Cancel</a>
+          <a href="#results" style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 24px;border-radius:999px;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500" style-hover="background:#3FADD4"><l-i n="search" s="15" c="#fff"></l-i>Search</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isResults }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;padding:16px;gap:16px;align-items:stretch;height:calc(100vh - 96px);overflow:hidden" data-screen-label="Legacy · Results (utility)">
+    <div style="width:32vw;min-width:380px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;overflow-y:auto">
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px">
+        <div style="font-size:14px;font-weight:600;margin-bottom:10px">Relevance by year</div>
+        <div style="display:flex;align-items:flex-end;gap:6px;height:110px">
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:100%"><div style="height:6%;background:#BBF7D0"></div><div style="height:10%;background:#FEF08A"></div><div style="height:8%;background:#FECACA"></div></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:100%"><div style="height:8%;background:#BBF7D0"></div><div style="height:12%;background:#FEF08A"></div><div style="height:10%;background:#FECACA"></div></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:100%"><div style="height:12%;background:#BBF7D0"></div><div style="height:16%;background:#FEF08A"></div><div style="height:9%;background:#FECACA"></div></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:100%"><div style="height:16%;background:#BBF7D0"></div><div style="height:20%;background:#FEF08A"></div><div style="height:12%;background:#FECACA"></div></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:100%"><div style="height:22%;background:#BBF7D0"></div><div style="height:24%;background:#FEF08A"></div><div style="height:14%;background:#FECACA"></div></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:100%"><div style="height:26%;background:#BBF7D0"></div><div style="height:28%;background:#FEF08A"></div><div style="height:12%;background:#FECACA"></div></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:100%"><div style="height:20%;background:#BBF7D0"></div><div style="height:22%;background:#FEF08A"></div><div style="height:8%;background:#FECACA"></div></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:100%"><div style="height:12%;background:#BBF7D0"></div><div style="height:14%;background:#FEF08A"></div><div style="height:5%;background:#FECACA"></div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#94A3B8;margin-top:4px"><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+      </div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;flex:1;min-height:0;display:flex;flex-direction:column">
+        <div style="display:flex;gap:2px;border-bottom:1px solid #E2E8F0;margin-bottom:14px">
+          <button onClick="{{ tabAssignee }}" style="{{ anaTabAssignee }}">Assignee</button>
+          <button onClick="{{ tabCountry }}" style="{{ anaTabCountry }}">Country</button>
+          <button onClick="{{ tabGroupsA }}" style="{{ anaTabGroups }}">Groups</button>
+          <button onClick="{{ tabIpc }}" style="{{ anaTabIpc }}">IPC</button>
+        </div>
+        <sc-if value="{{ anaAssignee }}" hint-placeholder-val="{{ true }}">
+          <div style="position:relative;height:150px;border:1px solid #F1F5F9;border-radius:8px;margin-bottom:12px;background:linear-gradient(to top,#F8FAFC,transparent)">
+            <span style="position:absolute;left:18%;top:30%;width:14px;height:14px;border-radius:999px;background:rgba(70,192,236,0.75)"></span>
+            <span style="position:absolute;left:32%;top:55%;width:22px;height:22px;border-radius:999px;background:rgba(70,192,236,0.55)"></span>
+            <span style="position:absolute;left:52%;top:22%;width:10px;height:10px;border-radius:999px;background:rgba(36,57,122,0.7)"></span>
+            <span style="position:absolute;left:64%;top:48%;width:17px;height:17px;border-radius:999px;background:rgba(70,192,236,0.65)"></span>
+            <span style="position:absolute;left:78%;top:35%;width:12px;height:12px;border-radius:999px;background:rgba(54,166,191,0.7)"></span>
+            <span style="position:absolute;left:44%;top:70%;width:9px;height:9px;border-radius:999px;background:rgba(70,192,236,0.5)"></span>
+            <span style="position:absolute;right:8px;bottom:6px;font-size:10px;color:#94A3B8">avg similarity × count</span>
+          </div>
+          <div style="overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:8px">
+            <button onClick="{{ filterLG }}" style="display:flex;align-items:center;gap:10px;border:none;background:transparent;padding:4px 2px;cursor:pointer;font-size:13px;color:#42424C" style-hover="background:#F8FAFC"><span style="width:120px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">LG Energy Solution</span><span style="flex:1;height:8px;border-radius:4px;background:#EFF6FF"><span style="display:block;width:86%;height:8px;border-radius:4px;background:#46C0EC"></span></span><span style="width:28px;text-align:right;font-family:'Source Code Pro',monospace;font-size:12px">31</span></button>
+            <button style="display:flex;align-items:center;gap:10px;border:none;background:transparent;padding:4px 2px;cursor:pointer;font-size:13px;color:#42424C" style-hover="background:#F8FAFC"><span style="width:120px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Toyota Motor Corp</span><span style="flex:1;height:8px;border-radius:4px;background:#EFF6FF"><span style="display:block;width:72%;height:8px;border-radius:4px;background:#46C0EC"></span></span><span style="width:28px;text-align:right;font-family:'Source Code Pro',monospace;font-size:12px">26</span></button>
+            <button style="display:flex;align-items:center;gap:10px;border:none;background:transparent;padding:4px 2px;cursor:pointer;font-size:13px;color:#42424C" style-hover="background:#F8FAFC"><span style="width:120px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Samsung SDI</span><span style="flex:1;height:8px;border-radius:4px;background:#EFF6FF"><span style="display:block;width:61%;height:8px;border-radius:4px;background:#46C0EC"></span></span><span style="width:28px;text-align:right;font-family:'Source Code Pro',monospace;font-size:12px">22</span></button>
+            <button style="display:flex;align-items:center;gap:10px;border:none;background:transparent;padding:4px 2px;cursor:pointer;font-size:13px;color:#42424C" style-hover="background:#F8FAFC"><span style="width:120px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">QuantumScape</span><span style="flex:1;height:8px;border-radius:4px;background:#EFF6FF"><span style="display:block;width:47%;height:8px;border-radius:4px;background:#46C0EC"></span></span><span style="width:28px;text-align:right;font-family:'Source Code Pro',monospace;font-size:12px">17</span></button>
+            <button style="display:flex;align-items:center;gap:10px;border:none;background:transparent;padding:4px 2px;cursor:pointer;font-size:13px;color:#42424C" style-hover="background:#F8FAFC"><span style="width:120px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Panasonic Holdings</span><span style="flex:1;height:8px;border-radius:4px;background:#EFF6FF"><span style="display:block;width:39%;height:8px;border-radius:4px;background:#46C0EC"></span></span><span style="width:28px;text-align:right;font-family:'Source Code Pro',monospace;font-size:12px">14</span></button>
+            <button style="display:flex;align-items:center;gap:10px;border:none;background:transparent;padding:4px 2px;cursor:pointer;font-size:13px;color:#42424C" style-hover="background:#F8FAFC"><span style="width:120px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Solid Power Inc</span><span style="flex:1;height:8px;border-radius:4px;background:#EFF6FF"><span style="display:block;width:31%;height:8px;border-radius:4px;background:#46C0EC"></span></span><span style="width:28px;text-align:right;font-family:'Source Code Pro',monospace;font-size:12px">11</span></button>
+          </div>
+        </sc-if>
+        <sc-if value="{{ anaOther }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:13px;text-align:center;padding:20px">Chart for this tab (choropleth / scatter / treemap) renders here in the app.<br>Click a value to filter the grid.</div>
+        </sc-if>
+      </div>
+    </div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap">
+        <button title="Hide analytics" style="width:40px;height:40px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="panel-left-close" s="16" c="#42424C"></l-i></button>
+        <div style="display:flex;align-items:stretch">
+          <div style="display:flex;align-items:center;gap:6px;min-width:340px;border:1px solid #E2E8F0;border-radius:8px 0 0 8px;padding:4px 8px;background:#fff">
+            <span style="display:inline-flex;align-items:center;gap:4px;background:#46C0EC;color:#fff;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600">ceramic<l-i n="x" s="11" c="#fff"></l-i></span>
+            <span style="font-size:13px;color:#94A3B8">Text filter</span>
+          </div>
+          <button style="border:none;background:#46C0EC;color:#F8FAFC;border-radius:0 8px 8px 0;padding:0 16px;font-size:14px;font-weight:500;cursor:pointer">Apply</button>
+        </div>
+        <div style="flex:1"></div>
+        <button style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;color:#42424C;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="check" s="15" c="#42424C"></l-i>Select</button>
+        <button style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;color:#42424C;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="download" s="15" c="#42424C"></l-i>Export Excel</button>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+        <span style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.04em;color:#64748B">Filtered by</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid rgba(70,192,236,0.3);background:rgba(70,192,236,0.1);padding:4px 4px 4px 10px;font-size:12px;font-weight:500;color:#1B3150"><l-i n="building-2" s="14" c="#1B3150"></l-i><span style="font-family:'Source Code Pro',monospace;font-size:11px">Assignee: is "LG Energy Solution"</span><button style="width:20px;height:20px;border:none;border-radius:999px;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:rgba(70,192,236,0.2)"><l-i n="x" s="13" c="#1B3150"></l-i></button></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;border-radius:999px;border:1px solid rgba(70,192,236,0.3);background:rgba(70,192,236,0.1);padding:4px 4px 4px 10px;font-size:12px;font-weight:500;color:#1B3150"><l-i n="filter" s="14" c="#1B3150"></l-i><span style="font-family:'Source Code Pro',monospace;font-size:11px">Similarity: 2 selected</span><button style="width:20px;height:20px;border:none;border-radius:999px;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:rgba(70,192,236,0.2)"><l-i n="x" s="13" c="#1B3150"></l-i></button></span>
+        <button style="margin-left:auto;border:none;background:transparent;height:28px;padding:0 10px;border-radius:999px;font-size:12px;color:#42424C;cursor:pointer" style-hover="background:#F1F5F9">Clear all filters</button>
+      </div>
+      <div style="flex:1;min-height:0;background:#fff;border:1px solid #E2E8F0;border-radius:8px;overflow:auto">
+        <table style="width:100%;min-width:1180px;border-collapse:collapse;font-size:13px">
+          <thead>
+            <tr style="border-bottom:1px solid #E2E8F0;background:#fff;position:sticky;top:0">
+              <th style="width:44px;padding:10px 6px"></th>
+              <th style="text-align:left;padding:10px 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#42424C;min-width:340px">Patent Details</th>
+              <th style="text-align:left;padding:10px 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#42424C;min-width:280px">Comparison Summary</th>
+              <th style="text-align:left;padding:10px 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#42424C">Assignee</th>
+              <th style="text-align:left;padding:10px 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#42424C">Priority Date</th>
+              <th style="text-align:left;padding:10px 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#42424C">Jurisdiction</th>
+              <th style="text-align:left;padding:10px 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#42424C">Classification Group</th>
+              <th style="text-align:left;padding:10px 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#42424C">Similarity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #F1F5F9;vertical-align:top" style-hover="background:#F8FAFC">
+              <td style="padding:12px 6px;text-align:center"><l-i n="bookmark" s="17" c="#24397A" f="#24397A"></l-i></td>
+              <td style="padding:12px 8px"><div style="display:flex;gap:10px"><div style="width:56px;height:64px;flex-shrink:0;border:1px solid #E2E8F0;border-radius:4px;background:#F8FAFC;display:flex;align-items:center;justify-content:center"><l-i n="image" s="20" c="#CBD5E1"></l-i></div><div style="min-width:0"><a href="#popout" style="display:inline-flex;align-items:center;gap:5px;font-family:'Source Code Pro',monospace;font-size:12.5px;color:#1D7FB0">US-11842301-B2<l-i n="external-link" s="12" c="#1D7FB0"></l-i></a><div style="font-weight:600;line-height:1.35;margin-top:2px">Composite solid electrolyte separator with dendrite-suppressing interlayer</div></div></div></td>
+              <td style="padding:12px 8px;color:#64748B;line-height:1.4">Closest overlap: laminated sulfide layer on porous scaffold; interfacial coating differs (LiF vs LLZO).</td>
+              <td style="padding:12px 8px">LG Energy Solution</td>
+              <td style="padding:12px 8px;font-family:'Source Code Pro',monospace;font-size:12px">2021-03-18</td>
+              <td style="padding:12px 8px">US</td>
+              <td style="padding:12px 8px">Sulfide electrolyte laminates</td>
+              <td style="padding:12px 8px"><span style="display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px;background:#BBF7D0;color:#052E16;text-transform:capitalize">high&nbsp;<l-i n="trending-up" s="15" c="#052E16"></l-i></span></td>
+            </tr>
+            <tr style="border-bottom:1px solid #F1F5F9;vertical-align:top" style-hover="background:#F8FAFC">
+              <td style="padding:12px 6px;text-align:center"><l-i n="bookmark" s="17" c="#94A3B8"></l-i></td>
+              <td style="padding:12px 8px"><div style="display:flex;gap:10px"><div style="width:56px;height:64px;flex-shrink:0;border:1px solid #E2E8F0;border-radius:4px;background:#F8FAFC;display:flex;align-items:center;justify-content:center"><l-i n="image" s="20" c="#CBD5E1"></l-i></div><div style="min-width:0"><a href="#popout" style="display:inline-flex;align-items:center;gap:5px;font-family:'Source Code Pro',monospace;font-size:12.5px;color:#1D7FB0">US-11719234-B2<l-i n="external-link" s="12" c="#1D7FB0"></l-i></a><div style="font-weight:600;line-height:1.35;margin-top:2px">Solid-state battery separator having ionic-conductive ceramic filler</div></div></div></td>
+              <td style="padding:12px 8px;color:#64748B;line-height:1.4">Ceramic filler in polymer matrix; no laminate structure, conductivity claim below 1 mS/cm.</td>
+              <td style="padding:12px 8px">LG Energy Solution</td>
+              <td style="padding:12px 8px;font-family:'Source Code Pro',monospace;font-size:12px">2020-11-02</td>
+              <td style="padding:12px 8px">US</td>
+              <td style="padding:12px 8px">Ceramic-polymer composites</td>
+              <td style="padding:12px 8px"><span style="display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px;background:#BBF7D0;color:#052E16;text-transform:capitalize">high&nbsp;<l-i n="trending-up" s="15" c="#052E16"></l-i></span></td>
+            </tr>
+            <tr style="border-bottom:1px solid #F1F5F9;vertical-align:top" style-hover="background:#F8FAFC">
+              <td style="padding:12px 6px;text-align:center"><l-i n="bookmark" s="17" c="#94A3B8"></l-i></td>
+              <td style="padding:12px 8px"><div style="display:flex;gap:10px"><div style="width:56px;height:64px;flex-shrink:0;border:1px solid #E2E8F0;border-radius:4px;background:#F8FAFC;display:flex;align-items:center;justify-content:center"><l-i n="image" s="20" c="#CBD5E1"></l-i></div><div style="min-width:0"><a href="#popout" style="display:inline-flex;align-items:center;gap:5px;font-family:'Source Code Pro',monospace;font-size:12.5px;color:#1D7FB0">EP-4187648-A1<l-i n="external-link" s="12" c="#1D7FB0"></l-i></a><div style="font-weight:600;line-height:1.35;margin-top:2px">Sulfide solid electrolyte sheet and laminating method</div></div></div></td>
+              <td style="padding:12px 8px;color:#64748B;line-height:1.4">Lamination process claims overlap; no dendrite-suppression layer disclosed.</td>
+              <td style="padding:12px 8px">Toyota Motor Corp</td>
+              <td style="padding:12px 8px;font-family:'Source Code Pro',monospace;font-size:12px">2022-06-14</td>
+              <td style="padding:12px 8px">EP</td>
+              <td style="padding:12px 8px">Sulfide electrolyte laminates</td>
+              <td style="padding:12px 8px"><span style="display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px;background:#FEF08A;color:#422006;text-transform:capitalize">medium&nbsp;<l-i n="minus" s="15" c="#422006"></l-i></span></td>
+            </tr>
+            <tr style="border-bottom:1px solid #F1F5F9;vertical-align:top" style-hover="background:#F8FAFC">
+              <td style="padding:12px 6px;text-align:center"><l-i n="bookmark" s="17" c="#94A3B8"></l-i></td>
+              <td style="padding:12px 8px"><div style="display:flex;gap:10px"><div style="width:56px;height:64px;flex-shrink:0;border:1px solid #E2E8F0;border-radius:4px;background:#F8FAFC;display:flex;align-items:center;justify-content:center"><l-i n="image" s="20" c="#CBD5E1"></l-i></div><div style="min-width:0"><a href="#popout" style="display:inline-flex;align-items:center;gap:5px;font-family:'Source Code Pro',monospace;font-size:12.5px;color:#1D7FB0">US-2025/0176842-A1<l-i n="external-link" s="12" c="#1D7FB0"></l-i></a><div style="font-weight:600;line-height:1.35;margin-top:2px">Aramid nanofiber scaffold for lithium metal batteries</div></div></div></td>
+              <td style="padding:12px 8px;color:#64748B;line-height:1.4">Same scaffold material family; applied to liquid electrolyte cells, not solid-state.</td>
+              <td style="padding:12px 8px">Samsung SDI</td>
+              <td style="padding:12px 8px;font-family:'Source Code Pro',monospace;font-size:12px">2023-09-27</td>
+              <td style="padding:12px 8px">US</td>
+              <td style="padding:12px 8px">Scaffold &amp; substrate materials</td>
+              <td style="padding:12px 8px"><span style="display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px;background:#FEF08A;color:#422006;text-transform:capitalize">medium&nbsp;<l-i n="minus" s="15" c="#422006"></l-i></span></td>
+            </tr>
+            <tr style="border-bottom:1px solid #F1F5F9;vertical-align:top" style-hover="background:#F8FAFC">
+              <td style="padding:12px 6px;text-align:center"><l-i n="bookmark" s="17" c="#94A3B8"></l-i></td>
+              <td style="padding:12px 8px"><div style="display:flex;gap:10px"><div style="width:56px;height:64px;flex-shrink:0;border:1px solid #E2E8F0;border-radius:4px;background:#F8FAFC;display:flex;align-items:center;justify-content:center"><l-i n="image" s="20" c="#CBD5E1"></l-i></div><div style="min-width:0"><a href="#popout" style="display:inline-flex;align-items:center;gap:5px;font-family:'Source Code Pro',monospace;font-size:12.5px;color:#1D7FB0">WO-2024/183321-A1<l-i n="external-link" s="12" c="#1D7FB0"></l-i></a><div style="font-weight:600;line-height:1.35;margin-top:2px">Anode interface coating comprising lithium fluoride nanolayer</div></div></div></td>
+              <td style="padding:12px 8px;color:#64748B;line-height:1.4">Interfacial coating chemistry close to claim 3; deposited by ALD rather than solution casting.</td>
+              <td style="padding:12px 8px">QuantumScape</td>
+              <td style="padding:12px 8px;font-family:'Source Code Pro',monospace;font-size:12px">2023-02-08</td>
+              <td style="padding:12px 8px">WO</td>
+              <td style="padding:12px 8px">Interface coatings</td>
+              <td style="padding:12px 8px"><span style="display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px;background:#BBF7D0;color:#052E16;text-transform:capitalize">high&nbsp;<l-i n="trending-up" s="15" c="#052E16"></l-i></span></td>
+            </tr>
+            <tr style="border-bottom:1px solid #F1F5F9;vertical-align:top" style-hover="background:#F8FAFC">
+              <td style="padding:12px 6px;text-align:center"><l-i n="bookmark" s="17" c="#94A3B8"></l-i></td>
+              <td style="padding:12px 8px"><div style="display:flex;gap:10px"><div style="width:56px;height:64px;flex-shrink:0;border:1px solid #E2E8F0;border-radius:4px;background:#F8FAFC;display:flex;align-items:center;justify-content:center"><l-i n="image" s="20" c="#CBD5E1"></l-i></div><div style="min-width:0"><a href="#popout" style="display:inline-flex;align-items:center;gap:5px;font-family:'Source Code Pro',monospace;font-size:12.5px;color:#1D7FB0">US-11538102-B1<l-i n="external-link" s="12" c="#1D7FB0"></l-i></a><div style="font-weight:600;line-height:1.35;margin-top:2px">Porous polymer membrane with gradient porosity for battery separators</div></div></div></td>
+              <td style="padding:12px 8px;color:#64748B;line-height:1.4">Gradient porosity concept adjacent; no ceramic or solid-electrolyte component.</td>
+              <td style="padding:12px 8px">Panasonic Holdings</td>
+              <td style="padding:12px 8px;font-family:'Source Code Pro',monospace;font-size:12px">2019-12-11</td>
+              <td style="padding:12px 8px">US</td>
+              <td style="padding:12px 8px">Scaffold &amp; substrate materials</td>
+              <td style="padding:12px 8px"><span style="display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px;background:#FECACA;color:#450A0A;text-transform:capitalize">low&nbsp;<l-i n="trending-down" s="15" c="#450A0A"></l-i></span></td>
+            </tr>
+            <tr style="border-bottom:1px solid #F1F5F9;vertical-align:top" style-hover="background:#F8FAFC">
+              <td style="padding:12px 6px;text-align:center"><l-i n="bookmark" s="17" c="#94A3B8"></l-i></td>
+              <td style="padding:12px 8px"><div style="display:flex;gap:10px"><div style="width:56px;height:64px;flex-shrink:0;border:1px solid #E2E8F0;border-radius:4px;background:#F8FAFC;display:flex;align-items:center;justify-content:center"><l-i n="image" s="20" c="#CBD5E1"></l-i></div><div style="min-width:0"><a href="#popout" style="display:inline-flex;align-items:center;gap:5px;font-family:'Source Code Pro',monospace;font-size:12.5px;color:#1D7FB0">JP-2024-512345-A<l-i n="external-link" s="12" c="#1D7FB0"></l-i></a><div style="font-weight:600;line-height:1.35;margin-top:2px">All-solid-state battery and manufacturing method for electrolyte layer</div></div></div></td>
+              <td style="padding:12px 8px;color:#64748B;line-height:1.4">Manufacturing-method claims only; composition falls outside the description's scope.</td>
+              <td style="padding:12px 8px">Toyota Motor Corp</td>
+              <td style="padding:12px 8px;font-family:'Source Code Pro',monospace;font-size:12px">2022-01-19</td>
+              <td style="padding:12px 8px">JP</td>
+              <td style="padding:12px 8px">Cell manufacturing</td>
+              <td style="padding:12px 8px"><span style="display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px;background:#FECACA;color:#450A0A;text-transform:capitalize">low&nbsp;<l-i n="trending-down" s="15" c="#450A0A"></l-i></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:10px 4px;font-size:13px;color:#64748B">
+        <span>1 to 50 of <b style="color:#42424C">214</b></span>
+        <span style="display:flex;gap:4px"><l-i n="chevron-right" s="16" c="#CBD5E1"></l-i></span>
+        <span>Page 1 of 5</span>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isGroups }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:16px" data-screen-label="Legacy · Classification Groups">
+    <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px 24px;margin-bottom:16px;display:flex;gap:4px;align-items:flex-end">
+      <div style="display:flex;flex-direction:column;align-items:center;font-size:14px;width:22%"><span>46</span><div style="margin:4px 0;height:8px;width:100%;border-radius:999px;background:#4ADE80"></div><span>High</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;font-size:14px;width:47%"><span>102</span><div style="margin:4px 0;height:8px;width:100%;border-radius:999px;background:#FACC15"></div><span>Medium</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;font-size:14px;width:31%"><span>66</span><div style="margin:4px 0;height:8px;width:100%;border-radius:999px;background:#F87171"></div><span>Low</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <a href="#results" style="display:flex;flex-direction:column;justify-content:space-between;color:inherit;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:24px;transition:box-shadow .1s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="display:flex;gap:32px">
+          <div style="flex:1"><div style="font-size:18px;font-weight:600;line-height:1.3">Sulfide electrolyte laminates</div><p style="margin:4px 0 16px 0;font-size:14px;color:#64748B;line-height:1.45">Laminated sulfide sheets and stacking methods for solid-state cells.</p></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><l-i n="notebook-text" s="22" c="#42424C"></l-i><span style="font-size:22px;font-weight:700">38</span><span style="font-size:11px;text-transform:uppercase;color:#64748B">Families</span></div>
+        </div>
+        <div style="display:flex;gap:4px;align-items:flex-end">
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:45%"><span>17</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#4ADE80"></div><span>High</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:35%"><span>13</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#FACC15"></div><span>Medium</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:20%"><span>8</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#F87171"></div><span>Low</span></div>
+        </div>
+      </a>
+      <a href="#results" style="display:flex;flex-direction:column;justify-content:space-between;color:inherit;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:24px;transition:box-shadow .1s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="display:flex;gap:32px">
+          <div style="flex:1"><div style="font-size:18px;font-weight:600;line-height:1.3">Interface coatings</div><p style="margin:4px 0 16px 0;font-size:14px;color:#64748B;line-height:1.45">Anode-interface layers: LiF, LLZO, and alloying films for dendrite control.</p></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><l-i n="notebook-text" s="22" c="#42424C"></l-i><span style="font-size:22px;font-weight:700">29</span><span style="font-size:11px;text-transform:uppercase;color:#64748B">Families</span></div>
+        </div>
+        <div style="display:flex;gap:4px;align-items:flex-end">
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:52%"><span>15</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#4ADE80"></div><span>High</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:31%"><span>9</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#FACC15"></div><span>Medium</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:17%"><span>5</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#F87171"></div><span>Low</span></div>
+        </div>
+      </a>
+      <a href="#results" style="display:flex;flex-direction:column;justify-content:space-between;color:inherit;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:24px;transition:box-shadow .1s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="display:flex;gap:32px">
+          <div style="flex:1"><div style="font-size:18px;font-weight:600;line-height:1.3">Ceramic-polymer composites</div><p style="margin:4px 0 16px 0;font-size:14px;color:#64748B;line-height:1.45">Filler-loaded polymer membranes and hybrid electrolyte compositions.</p></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><l-i n="notebook-text" s="22" c="#42424C"></l-i><span style="font-size:22px;font-weight:700">41</span><span style="font-size:11px;text-transform:uppercase;color:#64748B">Families</span></div>
+        </div>
+        <div style="display:flex;gap:4px;align-items:flex-end">
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:24%"><span>8</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#4ADE80"></div><span>High</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:52%"><span>22</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#FACC15"></div><span>Medium</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:24%"><span>11</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#F87171"></div><span>Low</span></div>
+        </div>
+      </a>
+      <a href="#results" style="display:flex;flex-direction:column;justify-content:space-between;color:inherit;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:24px;transition:box-shadow .1s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="display:flex;gap:32px">
+          <div style="flex:1"><div style="font-size:18px;font-weight:600;line-height:1.3">Scaffold &amp; substrate materials</div><p style="margin:4px 0 16px 0;font-size:14px;color:#64748B;line-height:1.45">Aramid, cellulose, and PI scaffolds; gradient-porosity membranes.</p></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><l-i n="notebook-text" s="22" c="#42424C"></l-i><span style="font-size:22px;font-weight:700">33</span><span style="font-size:11px;text-transform:uppercase;color:#64748B">Families</span></div>
+        </div>
+        <div style="display:flex;gap:4px;align-items:flex-end">
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:15%"><span>4</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#4ADE80"></div><span>High</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:55%"><span>18</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#FACC15"></div><span>Medium</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:30%"><span>11</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#F87171"></div><span>Low</span></div>
+        </div>
+      </a>
+      <a href="#results" style="display:flex;flex-direction:column;justify-content:space-between;color:inherit;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:24px;transition:box-shadow .1s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="display:flex;gap:32px">
+          <div style="flex:1"><div style="font-size:18px;font-weight:600;line-height:1.3">Cell manufacturing</div><p style="margin:4px 0 16px 0;font-size:14px;color:#64748B;line-height:1.45">Pressing, sintering, and roll-to-roll assembly of solid-state stacks.</p></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><l-i n="notebook-text" s="22" c="#42424C"></l-i><span style="font-size:22px;font-weight:700">27</span><span style="font-size:11px;text-transform:uppercase;color:#64748B">Families</span></div>
+        </div>
+        <div style="display:flex;gap:4px;align-items:flex-end">
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:8%"><span>1</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#4ADE80"></div><span>High</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:48%"><span>13</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#FACC15"></div><span>Medium</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:44%"><span>13</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#F87171"></div><span>Low</span></div>
+        </div>
+      </a>
+      <a href="#results" style="display:flex;flex-direction:column;justify-content:space-between;color:inherit;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:24px;transition:box-shadow .1s" style-hover="box-shadow:0 10px 15px -3px rgba(0,0,0,0.1)">
+        <div style="display:flex;gap:32px">
+          <div style="flex:1"><div style="font-size:18px;font-weight:600;line-height:1.3">Electrolyte compositions</div><p style="margin:4px 0 16px 0;font-size:14px;color:#64748B;line-height:1.45">Argyrodite, LGPS and halide electrolyte chemistry claims.</p></div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><l-i n="notebook-text" s="22" c="#42424C"></l-i><span style="font-size:22px;font-weight:700">24</span><span style="font-size:11px;text-transform:uppercase;color:#64748B">Families</span></div>
+        </div>
+        <div style="display:flex;gap:4px;align-items:flex-end">
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:6%"><span>1</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#4ADE80"></div><span>High</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:56%"><span>27</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#FACC15"></div><span>Medium</span></div>
+          <div style="display:flex;flex-direction:column;align-items:center;font-size:12px;width:38%"><span>18</span><div style="margin:3px 0;height:6px;width:100%;border-radius:999px;background:#F87171"></div><span>Low</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isResearch }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:16px" data-screen-label="Legacy · Research">
+    <div style="display:flex;height:calc(100vh - 96px - 32px);gap:0">
+      <div style="display:flex;max-width:288px;flex:1;flex-shrink:0;flex-direction:column;gap:8px;border:1px solid rgba(66,66,76,0.1);border-radius:6px;background:#fff;overflow:hidden">
+        <div style="flex:1;display:flex;flex-direction:column;gap:8px;padding:16px 16px 0 16px;overflow-y:auto">
+          <a href="#research" style="display:flex;flex-direction:column;gap:8px;border:1px solid rgba(100,116,139,0.2);border-radius:8px;background:#F1F5F9;padding:8px;color:inherit">
+            <div style="display:flex;align-items:flex-start;gap:8px"><span style="flex:1;font-size:14px;font-weight:600">Separator coating prior art</span><button style="width:24px;height:24px;border:1px solid #E2E8F0;border-radius:999px;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><l-i n="ellipsis" s="12" c="#42424C" f="#42424C"></l-i></button></div>
+            <div style="display:flex;gap:12px;font-size:12px;color:#64748B"><span style="display:inline-flex;align-items:center;gap:4px"><l-i n="calendar" s="12" c="#64748B"></l-i>Aug 18, 2026</span><span style="display:inline-flex;align-items:center;gap:4px"><l-i n="clock" s="12" c="#64748B"></l-i>2:41 PM</span></div>
+          </a>
+          <div style="display:flex;flex-direction:column;gap:8px;border:1px solid transparent;border-radius:8px;padding:8px;cursor:pointer" style-hover="background:rgba(241,245,249,0.5)">
+            <div style="display:flex;align-items:flex-start;gap:8px"><span style="flex:1;font-size:14px;font-weight:500;font-style:italic;color:rgba(100,116,139,0.75)">Untitled Report</span><button style="width:24px;height:24px;border:1px solid #E2E8F0;border-radius:999px;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><l-i n="ellipsis" s="12" c="#42424C" f="#42424C"></l-i></button></div>
+            <div style="display:flex;gap:12px;font-size:12px;color:#64748B"><span style="display:inline-flex;align-items:center;gap:4px"><l-i n="calendar" s="12" c="#64748B"></l-i>Aug 12, 2026</span><span style="display:inline-flex;align-items:center;gap:4px"><l-i n="clock" s="12" c="#64748B"></l-i>9:03 AM</span></div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;border:1px solid transparent;border-radius:8px;padding:8px;cursor:pointer" style-hover="background:rgba(241,245,249,0.5)">
+            <div style="display:flex;align-items:flex-start;gap:8px"><span style="flex:1;font-size:14px;font-weight:600">Assignee landscape summary</span><button style="width:24px;height:24px;border:1px solid #E2E8F0;border-radius:999px;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><l-i n="ellipsis" s="12" c="#42424C" f="#42424C"></l-i></button></div>
+            <div style="display:flex;gap:12px;font-size:12px;color:#64748B"><span style="display:inline-flex;align-items:center;gap:4px"><l-i n="calendar" s="12" c="#64748B"></l-i>Jul 30, 2026</span><span style="display:inline-flex;align-items:center;gap:4px"><l-i n="clock" s="12" c="#64748B"></l-i>4:17 PM</span></div>
+          </div>
+        </div>
+        <div style="position:sticky;bottom:0;background:#fff;padding:0 16px 16px 16px">
+          <div style="height:1px;background:#E2E8F0;margin-bottom:16px"></div>
+          <button style="width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;border:none;border-radius:999px;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#3FADD4"><l-i n="pencil" s="15" c="#fff"></l-i>New Research Session</button>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;padding:0 24px">
+        <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:20px;padding:8px 0">
+          <div style="align-self:flex-end;max-width:70%;background:#F1F5F9;border-radius:16px 16px 4px 16px;padding:12px 16px;font-size:14.5px;line-height:1.5">Which bookmarked references disclose an interfacial coating on the anode side, and how do they compare to our claim 3?</div>
+          <div style="max-width:85%;font-size:14.5px;line-height:1.65">
+            <p style="margin:0 0 10px 0">Two of your twelve bookmarks disclose an anode-side interfacial coating:</p>
+            <p style="margin:0 0 6px 0"><b>1. Dendrite-suppressing interlayer</b> — <a href="#popout" style="font-family:'Source Code Pro',monospace;font-size:13px">US-11842301-B2</a> claims a LiF-rich interlayer between a sulfide electrolyte sheet and a lithium-metal anode. It overlaps your claim 3's "interfacial coating" limitation but requires vapor deposition, where your disclosure recites solution casting.</p>
+            <p style="margin:0 0 10px 0"><b>2. ALD nanolayer</b> — <a href="#popout" style="font-family:'Source Code Pro',monospace;font-size:13px">WO-2024/183321-A1</a> deposits a conformal LiF nanolayer by ALD. Composition matches; the deposition-method distinction is the same as above and is your clearest point of novelty.</p>
+            <p style="margin:0">Neither reference combines the coating with a porous aramid scaffold, which supports the combination argument for claim 1.</p>
+            <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">
+              <a href="#popout" style="display:inline-flex;align-items:center;gap:5px;border:1px solid #E2E8F0;border-radius:999px;padding:3px 10px;font-family:'Source Code Pro',monospace;font-size:12px;color:#1D7FB0" style-hover="background:#F8FAFC">US-11842301-B2</a>
+              <a href="#popout" style="display:inline-flex;align-items:center;gap:5px;border:1px solid #E2E8F0;border-radius:999px;padding:3px 10px;font-family:'Source Code Pro',monospace;font-size:12px;color:#1D7FB0" style-hover="background:#F8FAFC">WO-2024/183321-A1</a>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px"><button title="Copy" style="width:28px;height:28px;border:none;border-radius:6px;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#64748B" style-hover="background:#F1F5F9"><l-i n="copy" s="14" c="#64748B"></l-i></button><button title="Standalone link" style="width:28px;height:28px;border:none;border-radius:6px;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#64748B" style-hover="background:#F1F5F9"><l-i n="external-link" s="14" c="#64748B"></l-i></button></div>
+          </div>
+        </div>
+        <div style="padding:12px 0 4px 0">
+          <div style="display:flex;align-items:flex-end;gap:8px;border:1px solid #E2E8F0;border-radius:12px;background:#fff;padding:10px 12px">
+            <textarea rows="1" placeholder="Ask the research agent about these results…" style="flex:1;border:none;outline:none;resize:none;font-size:14.5px;line-height:1.4;color:#42424C"></textarea>
+            <button style="width:36px;height:36px;border:none;border-radius:999px;background:#46C0EC;display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#3FADD4"><l-i n="send" s="15" c="#fff"></l-i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isDesign }}" hint-placeholder-val="{{ false }}">
+  <div style="display:flex;gap:16px;padding:16px;height:calc(100vh - 56px);overflow:hidden" data-screen-label="Legacy · Design results">
+    <div style="width:300px;flex-shrink:0;background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:16px;overflow-y:auto">
+      <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;margin-bottom:12px">Search strategy</div>
+      <div style="width:100%;height:180px;border:1px solid #E2E8F0;border-radius:8px;background:#F8FAFC;display:flex;align-items:center;justify-content:center;margin-bottom:12px"><l-i n="image" s="44" c="#CBD5E1"></l-i></div>
+      <p style="margin:0 0 16px 0;font-size:13.5px;color:#64748B;line-height:1.5">Athletic shoe sole with wave-pattern tread lugs and a contrasting midsole sidewall.</p>
+      <div style="height:1px;background:#E2E8F0;margin:12px 0"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:13.5px">
+        <div><div style="font-weight:600;margin-bottom:2px">Filing date</div><div style="color:#64748B">2015-01-01 – </div></div>
+        <div><div style="font-weight:600;margin-bottom:2px">Jurisdictions</div><div style="color:#64748B">US, EM</div></div>
+        <div><div style="font-weight:600;margin-bottom:2px">Locarno</div><div style="color:#64748B">02-04</div></div>
+        <div><div style="font-weight:600;margin-bottom:2px">Legal status</div><div style="color:#94A3B8">—</div></div>
+        <div><div style="font-weight:600;margin-bottom:2px">Emphasis</div><div style="color:#94A3B8">—</div></div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap">
+        <button title="Hide strategy panel" style="width:36px;height:36px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="panel-left-close" s="15" c="#42424C"></l-i></button>
+        <span style="display:inline-flex;border:1px solid #E2E8F0;border-radius:8px;overflow:hidden">
+          <button title="Dense" style="width:34px;height:34px;border:none;background:#F1F5F9;display:inline-flex;align-items:center;justify-content:center;cursor:pointer"><l-i n="grid-3x3" s="15" c="#42424C"></l-i></button>
+          <button title="Comfortable" style="width:34px;height:34px;border:none;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F8FAFC"><l-i n="grid-2x2" s="15" c="#64748B"></l-i></button>
+          <button title="Loose" style="width:34px;height:34px;border:none;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F8FAFC"><l-i n="square" s="15" c="#64748B"></l-i></button>
+        </span>
+        <button style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13.5px;font-weight:500;color:#42424C;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="bookmark" s="14" c="#42424C"></l-i>All<l-i n="chevron-down" s="13" c="#64748B"></l-i></button>
+        <div style="display:flex;align-items:stretch;flex:1;min-width:280px;max-width:460px">
+          <input placeholder="Emphasis (reorder results by similarity to this text)" style="flex:1;height:36px;border:1px solid #E2E8F0;border-right:none;border-radius:8px 0 0 8px;padding:0 12px;font-size:13.5px;color:#42424C">
+          <button style="border:1px solid #E2E8F0;background:#fff;color:#42424C;border-radius:0 8px 8px 0;padding:0 14px;font-size:13.5px;font-weight:500;cursor:pointer" style-hover="background:#F1F5F9">Apply</button>
+        </div>
+        <button style="display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13.5px;font-weight:500;color:#42424C;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="list-filter" s="14" c="#42424C"></l-i>Filters</button>
+        <button style="display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:none;background:linear-gradient(90deg,#46C0EC,#24397A);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:0 2px 6px rgba(36,57,122,0.3)"><l-i n="sparkles" s="14" c="#fff"></l-i>Refine from bookmarks<span style="display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:18px;border-radius:999px;background:rgba(255,255,255,0.25);padding:1px 4px;font-size:10px;font-weight:600">8</span></button>
+        <button title="Export" style="width:36px;height:36px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="download" s="15" c="#42424C"></l-i></button>
+      </div>
+      <div style="flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));grid-auto-rows:max-content;gap:10px;align-content:start">
+        <sc-for list="{{ designCards }}" as="dc" hint-placeholder-count="8">
+          <div style="background:#fff;border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;transition:box-shadow .2s" style-hover="box-shadow:0 8px 16px rgba(0,0,0,0.08)">
+            <div style="height:150px;background:#F8FAFC;display:flex;align-items:center;justify-content:center;border-bottom:1px solid #F1F5F9;position:relative">
+              <l-i n="image" s="34" c="#CBD5E1"></l-i>
+              <span style="position:absolute;top:6px;right:6px;font-family:'Source Code Pro',monospace;font-size:11px;font-weight:600;background:rgba(255,255,255,0.9);border:1px solid #E2E8F0;border-radius:6px;padding:1px 6px;color:#24397A">{{ dc.score }}</span>
+            </div>
+            <div style="padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:6px">
+              <div style="min-width:0"><div style="font-family:'Source Code Pro',monospace;font-size:11.5px;color:#1D7FB0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ dc.id }}</div><div style="font-size:11px;color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ dc.assignee }}</div></div>
+              <div style="display:flex;gap:2px;flex-shrink:0">
+                <button style="width:26px;height:26px;border:none;border-radius:6px;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="bookmark" s="13" c="{{ dc.bmColor }}" f="{{ dc.bmFill }}"></l-i></button>
+                <button style="width:26px;height:26px;border:none;border-radius:6px;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="external-link" s="13" c="#64748B"></l-i></button>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isPopout }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:100vh;background:#fff" data-screen-label="Legacy · Patent popout">
+    <div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid #E2E8F0;padding:10px 16px;position:sticky;top:0;background:#fff;z-index:5">
+      <button disabled style="width:32px;height:32px;border:1px solid #E2E8F0;border-radius:999px;background:#fff;display:inline-flex;align-items:center;justify-content:center;opacity:0.4"><l-i n="arrow-left" s="14" c="#42424C"></l-i></button>
+      <button disabled style="width:32px;height:32px;border:1px solid #E2E8F0;border-radius:999px;background:#fff;display:inline-flex;align-items:center;justify-content:center;opacity:0.4"><l-i n="arrow-right" s="14" c="#42424C"></l-i></button>
+      <span style="font-family:'Source Code Pro',monospace;font-size:14px;font-weight:600;color:#1B3150">US-11842301-B2</span>
+      <span style="display:inline-flex;align-items:center;border-radius:999px;padding:3px 12px;font-weight:600;font-size:12.5px;background:#BBF7D0;color:#052E16;text-transform:capitalize">high&nbsp;<l-i n="trending-up" s="14" c="#052E16"></l-i></span>
+      <div style="flex:1"></div>
+      <button title="Bookmark" style="width:32px;height:32px;border:1px solid #E2E8F0;border-radius:999px;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="bookmark" s="14" c="#24397A" f="#24397A"></l-i></button>
+      <button title="Open on Google Patents" style="width:32px;height:32px;border:1px solid #E2E8F0;border-radius:999px;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="external-link" s="14" c="#42424C"></l-i></button>
+      <a href="#results" title="Close" style="width:32px;height:32px;border:1px solid #E2E8F0;border-radius:999px;background:#fff;display:inline-flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9"><l-i n="x" s="14" c="#42424C"></l-i></a>
+    </div>
+    <div style="display:flex;gap:2px;border-bottom:1px solid #E2E8F0;padding:0 16px;background:#fff">
+      <span style="padding:10px 12px;font-size:13.5px;font-weight:600;color:#1B3150;border-bottom:2px solid #46C0EC">Overview</span>
+      <span style="padding:10px 12px;font-size:13.5px;color:#64748B;border-bottom:2px solid transparent;cursor:pointer" style-hover="color:#1B3150">Classifications</span>
+      <span style="padding:10px 12px;font-size:13.5px;color:#64748B;border-bottom:2px solid transparent;cursor:pointer" style-hover="color:#1B3150">Family</span>
+      <span style="padding:10px 12px;font-size:13.5px;color:#64748B;border-bottom:2px solid transparent;cursor:pointer" style-hover="color:#1B3150">Citations</span>
+      <span style="padding:10px 12px;font-size:13.5px;color:#64748B;border-bottom:2px solid transparent;cursor:pointer" style-hover="color:#1B3150">Claims</span>
+      <span style="padding:10px 12px;font-size:13.5px;color:#64748B;border-bottom:2px solid transparent;cursor:pointer" style-hover="color:#1B3150">Description</span>
+    </div>
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;padding:20px 16px;max-width:1100px">
+      <div>
+        <h2 style="margin:0 0 8px 0;font-size:18px;font-weight:700;line-height:1.35;color:#1B3150">Composite solid electrolyte separator with dendrite-suppressing interlayer</h2>
+        <p style="margin:0 0 16px 0;font-size:14px;color:#64748B;line-height:1.6">A separator for a solid-state electrochemical cell comprising a sulfide-based solid electrolyte layer laminated to a porous polymer scaffold, and an interlayer disposed on the anode-facing surface comprising lithium fluoride, wherein the interlayer suppresses lithium dendrite propagation during cycling…</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:13.5px;margin-bottom:20px">
+          <div><div style="font-weight:600;color:#64748B;font-size:12px;text-transform:uppercase;letter-spacing:0.04em">Assignee</div>LG Energy Solution</div>
+          <div><div style="font-weight:600;color:#64748B;font-size:12px;text-transform:uppercase;letter-spacing:0.04em">Estimated legal status</div>Active</div>
+          <div><div style="font-weight:600;color:#64748B;font-size:12px;text-transform:uppercase;letter-spacing:0.04em">Priority date</div><span style="font-family:'Source Code Pro',monospace;font-size:12.5px">2021-03-18</span></div>
+          <div><div style="font-weight:600;color:#64748B;font-size:12px;text-transform:uppercase;letter-spacing:0.04em">Publication date</div><span style="font-family:'Source Code Pro',monospace;font-size:12.5px">2024-08-27</span></div>
+          <div><div style="font-weight:600;color:#64748B;font-size:12px;text-transform:uppercase;letter-spacing:0.04em">Classification group</div>Sulfide electrolyte laminates</div>
+          <div><div style="font-weight:600;color:#64748B;font-size:12px;text-transform:uppercase;letter-spacing:0.04em">Jurisdiction</div>US</div>
+        </div>
+        <div style="border:1px solid #E2E8F0;border-radius:12px;padding:14px;background:#F8FAFC;margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;margin-bottom:8px"><l-i n="info" s="13" c="#64748B"></l-i>Comparison vs invention description</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.55;color:#42424C">Closest overlap is the laminated sulfide layer on a porous scaffold. The interfacial coating differs: this reference deposits LiF by vapor deposition, while the disclosure recites solution casting — the clearest current point of novelty for claim 3.</p>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;margin-bottom:8px">Claim 1 (element highlighting)</div>
+          <p style="margin:0;font-size:13.5px;line-height:1.7;color:#42424C">A separator comprising: <mark style="background:#BDE9FA;padding:1px 3px;border-radius:3px">a sulfide-based solid electrolyte layer</mark>; <mark style="background:#BDE9FA;padding:1px 3px;border-radius:3px">a porous polymer scaffold laminated thereto</mark>; and <mark style="background:#FEF08A;padding:1px 3px;border-radius:3px">an interlayer comprising lithium fluoride disposed on an anode-facing surface</mark>, wherein the interlayer has a thickness of 5–50 nm.</p>
+        </div>
+      </div>
+      <div>
+        <div style="border:1px solid #E2E8F0;border-radius:12px;height:300px;background:#F8FAFC;display:flex;align-items:center;justify-content:center;margin-bottom:10px"><l-i n="image" s="52" c="#CBD5E1"></l-i></div>
+        <div style="display:flex;gap:8px">
+          <div style="width:64px;height:64px;border:2px solid #46C0EC;border-radius:8px;background:#F8FAFC;display:flex;align-items:center;justify-content:center"><l-i n="image" s="20" c="#CBD5E1"></l-i></div>
+          <div style="width:64px;height:64px;border:1px solid #E2E8F0;border-radius:8px;background:#F8FAFC;display:flex;align-items:center;justify-content:center"><l-i n="image" s="20" c="#CBD5E1"></l-i></div>
+          <div style="width:64px;height:64px;border:1px solid #E2E8F0;border-radius:8px;background:#F8FAFC;display:flex;align-items:center;justify-content:center"><l-i n="image" s="20" c="#CBD5E1"></l-i></div>
+          <div style="width:64px;height:64px;border:1px solid #E2E8F0;border-radius:8px;background:#F8FAFC;display:flex;align-items:center;justify-content:center"><l-i n="image" s="20" c="#CBD5E1"></l-i></div>
+        </div>
+        <div style="margin-top:20px">
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B;margin-bottom:8px">Backward citations</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span style="border:1px solid #E2E8F0;border-radius:999px;padding:3px 10px;font-family:'Source Code Pro',monospace;font-size:11.5px;color:#1D7FB0;cursor:pointer" style-hover="background:#F8FAFC">US-10847761-B2</span>
+            <span style="border:1px solid #E2E8F0;border-radius:999px;padding:3px 10px;font-family:'Source Code Pro',monospace;font-size:11.5px;color:#1D7FB0;cursor:pointer" style-hover="background:#F8FAFC">US-9871240-B2</span>
+            <span style="border:1px solid #E2E8F0;border-radius:999px;padding:3px 10px;font-family:'Source Code Pro',monospace;font-size:11.5px;color:#1D7FB0;cursor:pointer" style-hover="background:#F8FAFC">JP-6394057-B2</span>
+            <span style="border:1px solid #E2E8F0;border-radius:999px;padding:3px 10px;font-family:'Source Code Pro',monospace;font-size:11.5px;color:#1D7FB0;cursor:pointer" style-hover="background:#F8FAFC">KR-102183996-B1</span>
+            <span style="border:1px solid #E2E8F0;border-radius:999px;padding:3px 10px;font-size:11.5px;color:#64748B;cursor:pointer" style-hover="background:#F8FAFC">+14 more</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 960}}">
+class Component extends DCLogic {
+  state = { screen: 'libraries', showArchived: false, anaTab: 'assignee' };
+  componentDidMount() {
+    const read = () => {
+      const h = (window.location.hash || '#libraries').slice(1);
+      const valid = ['libraries','searches','artifacts','newsearch','results','groups','research','design','popout'];
+      this.setState({ screen: valid.indexOf(h) >= 0 ? h : 'libraries' });
+      window.scrollTo(0, 0);
+    };
+    read();
+    window.addEventListener('hashchange', read);
+  }
+  renderVals() {
+    const s = this.state.screen;
+    const tab = (on) => 'display:flex;align-items:center;gap:8px;height:40px;padding:0 8px;color:#fff;font-size:15px;border-bottom:4px solid ' + (on ? '#46C0EC' : 'transparent') + ';transition:border-color .3s';
+    const anaTab = (on) => 'flex:1;border:none;background:transparent;padding:8px 4px;font-size:13.5px;font-weight:600;cursor:pointer;color:' + (on ? '#1B3150' : '#64748B') + ';border-bottom:2px solid ' + (on ? '#46C0EC' : 'transparent') + ';margin-bottom:-1px';
+    const mk = (id, assignee, score, bm) => ({ id, assignee, score, bmColor: bm ? '#24397A' : '#94A3B8', bmFill: bm ? '#24397A' : 'none' });
+    return {
+      hasShell: s !== 'popout',
+      hasSubnav: s !== 'design',
+      shellStyle: 'position:sticky;top:0;z-index:50;display:flex;flex-direction:column;height:' + (s === 'design' ? '56px' : '96px') + ';background:#374050;padding:0 16px;box-shadow:0 4px 6px rgba(0,0,0,0.12)',
+      crumbNone: s === 'libraries',
+      crumbLibrary: s === 'searches' || s === 'artifacts' || s === 'newsearch',
+      crumbSearch: s === 'results' || s === 'groups' || s === 'research',
+      crumbDesign: s === 'design',
+      isLibraries: s === 'libraries', isSearches: s === 'searches', isArtifacts: s === 'artifacts',
+      isNewsearch: s === 'newsearch', isResults: s === 'results', isGroups: s === 'groups',
+      isResearch: s === 'research', isDesign: s === 'design', isPopout: s === 'popout',
+      tabSearchesStyle: tab(s === 'searches' || s === 'newsearch'),
+      tabArtifactsStyle: tab(s === 'artifacts'),
+      tabResultsStyle: tab(s === 'results' || s === 'design'),
+      tabGroupsStyle: tab(s === 'groups'),
+      tabResearchStyle: tab(s === 'research'),
+      showArchived: this.state.showArchived,
+      archChevStyle: 'display:inline-flex;transition:transform .3s;transform:rotate(' + (this.state.showArchived ? '180deg' : '0deg') + ')',
+      toggleArchived: () => this.setState(st => ({ showArchived: !st.showArchived })),
+      anaAssignee: this.state.anaTab === 'assignee',
+      anaOther: this.state.anaTab !== 'assignee',
+      anaTabAssignee: anaTab(this.state.anaTab === 'assignee'),
+      anaTabCountry: anaTab(this.state.anaTab === 'country'),
+      anaTabGroups: anaTab(this.state.anaTab === 'groups'),
+      anaTabIpc: anaTab(this.state.anaTab === 'ipc'),
+      tabAssignee: () => this.setState({ anaTab: 'assignee' }),
+      tabCountry: () => this.setState({ anaTab: 'country' }),
+      tabGroupsA: () => this.setState({ anaTab: 'groups' }),
+      tabIpc: () => this.setState({ anaTab: 'ipc' }),
+      filterLG: () => {},
+      designCards: [
+        mk('USD1023456-S', 'Nike, Inc.', '0.94', true), mk('USD0998321-S', 'Adidas AG', '0.91', true),
+        mk('EM008765432-0001', 'Puma SE', '0.89', false), mk('USD1017890-S', 'New Balance', '0.87', false),
+        mk('USD1005673-S', 'Under Armour', '0.85', true), mk('EM009123001-0002', 'Salomon SAS', '0.83', false),
+        mk('USD0989452-S', 'Brooks Sports', '0.81', false), mk('USD1012208-S', 'ASICS Corp', '0.79', false),
+        mk('EM008554320-0001', 'On AG', '0.77', true), mk('USD0976610-S', 'Skechers USA', '0.75', false),
+        mk('USD1020117-S', 'Hoka One One', '0.73', false), mk('EM009001220-0003', 'Mizuno Corp', '0.71', false)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

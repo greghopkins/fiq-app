@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#F4F7FA}
+a{color:#1D7FB0;text-decoration:none}
+a:hover{color:#14406B}
+*{box-sizing:border-box}
+::selection{background:#BDE9FA}
+
+[data-pin-reveal]{opacity:0;transition:opacity .15s ease}
+[data-pin-row]:hover [data-pin-reveal],[data-pin-reveal][data-pinned="1"],[data-pin-reveal]:focus-visible{opacity:1}
+aside[data-screen-label="Rail"] nav + div{position:relative}
+aside[data-screen-label="Rail"] nav + div::before{content:"";position:absolute;bottom:100%;left:0;right:0;height:30px;background:linear-gradient(to top,#0F1C33 10%,rgba(15,28,51,0));opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+aside[data-screen-label="Rail"] nav[data-scroll-more="1"] + div::before{opacity:1}
+aside[data-screen-label="Rail"] nav[data-scroll-more="1"] + div [data-scroll-btn]{opacity:1 !important;pointer-events:auto !important}
+aside[data-screen-label="Rail"] div:has(+ nav){position:relative}
+aside[data-screen-label="Rail"] div:has(+ nav)::after{content:"";position:absolute;top:100%;left:0;right:0;height:30px;background:linear-gradient(to bottom,#0F1C33 10%,rgba(15,28,51,0));opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+aside[data-screen-label="Rail"] div:has(+ nav[data-scroll-above="1"])::after{opacity:1}
+aside[data-screen-label="Rail"] nav{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.16) transparent}
+[data-tip]{position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:-4px;bottom:calc(100% + 6px);background:#0B1628;color:#DCE8F7;font:600 11px 'Urbanist',system-ui,sans-serif;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:90;border:1px solid rgba(255,255,255,0.14);box-shadow:0 6px 18px rgba(0,0,0,0.4);pointer-events:none}
+</style>
+</helmet>
+<div style="display:flex;height:100vh;overflow:hidden;background:#F4F7FA;font-family:'Urbanist',system-ui,sans-serif;color:#14243D">
+  <div style="{{ railWrapStyle }}">
+    <div style="{{ railCollapsedLayer }}">
+      <dc-import name="RailCollapsed" active="library" hint-size="52px,100%" style="width:52px;height:100%"></dc-import>
+    </div>
+    <div style="{{ railExpandedLayer }}">
+  <aside data-screen-label="Rail" style="height:100%;width:240px;flex-shrink:0;background:#0F1C33;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:10px;padding:18px 18px 14px 18px">
+      <img src="assets/fiq-logo-icon-small.png" alt="FluidityIQ" style="width:26px;height:26px;object-fit:contain">
+      <img src="assets/fiq-logo.png" alt="FluidityIQ" style="height:20px;object-fit:contain">
+    </div>
+    <div style="padding:0 14px 6px 14px">
+      <button data-cmdk-trigger="1" style="display:flex;align-items:center;gap:8px;width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:8px 10px;color:#8FA5C4;font-family:'Urbanist',sans-serif;font-size:13px;cursor:pointer;text-align:left" style-hover="background:rgba(255,255,255,0.1);color:#C9D9EE">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <span style="flex:1">Jump to…</span>
+        <span style="font-family:'Source Code Pro',monospace;font-size:11px;color:#5D7397;border:1px solid rgba(255,255,255,0.14);border-radius:5px;padding:1px 5px">⌘K</span>
+      </button>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:2px">
+      <dc-import name="RailTree" screen="newsearch" hint-size="100%,320px"></dc-import>
+
+    </nav>
+    <div style="padding:0 14px 8px 14px;flex-shrink:0"><dc-import name="RailPinnedToggle" hint-size="100%,32px"></dc-import></div>
+    <div style="padding:8px 14px 6px 14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:1px">
+      <a href="mailto:support@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path></svg>Support</a>
+      <a href="mailto:feedback@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"></path><path d="M6 12h16"></path></svg>Feedback</a>
+    </div>
+    <div style="padding:2px 10px 10px 10px">
+      <dc-import name="AccountMenu" sub="Unlimited plan" hint-size="100%,44px"></dc-import>
+    </div>
+  </aside>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header data-screen-label="Top bar" style="height:56px;flex-shrink:0;background:#FFFFFF;border-bottom:1px solid #E3EAF2;display:flex;align-items:center;gap:12px;padding:0 20px">
+      <button onClick="{{ toggleRail }}" title="Toggle sidebar (⌘B)" style="height:30px;margin-left:-20px;border:none;border-radius:0 999px 999px 0;background:#0F1C33;color:#C9D9EE;display:flex;align-items:center;padding:0 12px 0 10px;cursor:pointer;flex-shrink:0;box-shadow:0 2px 5px rgba(15,28,51,0.28),1px 0 3px rgba(15,28,51,0.16)" style-hover="background:linear-gradient(90deg,#0F1C33 0%,#1B2A44 55%);color:#fff;box-shadow:0 3px 7px rgba(15,28,51,0.4),1px 0 3px rgba(15,28,51,0.2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+      </button>
+      <nav style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:#6B7C95;flex:1;min-width:0">
+        <a href="fiq-01-libraries.dc.html" style="color:#6B7C95" style-hover="color:#14243D">Libraries</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B6C4D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        <a href="fiq-02-library.dc.html" style="color:#6B7C95" style-hover="color:#14243D">Hydrofoil Drive Systems</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#B6C4D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        <span style="font-weight:700;color:#14243D">New search</span>
+      </nav>
+      <a href="fiq-02-library.dc.html" style="font-size:12.5px;font-weight:700;color:#6B7C95" style-hover="color:#14243D">Cancel</a>
+    </header>
+    <main style="flex:1;overflow-y:auto;padding:26px 28px 80px 28px">
+      <div style="max-width:960px;margin:0 auto">
+        <h1 style="margin:0 0 4px 0;font-size:22px;font-weight:800;letter-spacing:-0.01em">New search</h1>
+        <p style="margin:0 0 18px 0;font-size:13.5px;color:#6B7C95">Pick how you want to interrogate the corpus — the strategy is saved to this library and can be re-run any time.</p>
+        <div style="display:flex;gap:10px;margin-bottom:22px">
+          <button onClick="{{ pickUtility }}" style="flex:1;display:flex;align-items:flex-start;gap:11px;text-align:left;border:1.5px solid {{ utilBorder }};background:{{ utilBg }};border-radius:13px;padding:13px 14px;cursor:pointer;font-family:'Urbanist',sans-serif;box-shadow:{{ utilShadow }}">
+            <span style="width:34px;height:34px;border-radius:9px;background:#EFF6FF;border:1px solid #BFDBFE;color:#1D4ED8;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
+            <span><span style="display:block;font-size:14px;font-weight:800;color:#14243D">Utility</span><span style="display:block;margin-top:2px;font-size:12px;color:#6B7C95;line-height:1.45">Semantic search from an invention description</span></span>
+          </button>
+          <button onClick="{{ pickDesign }}" style="flex:1;display:flex;align-items:flex-start;gap:11px;text-align:left;border:1.5px solid {{ desBorder }};background:{{ desBg }};border-radius:13px;padding:13px 14px;cursor:pointer;font-family:'Urbanist',sans-serif;box-shadow:{{ desShadow }}">
+            <span style="width:34px;height:34px;border-radius:9px;background:#F5F3FF;border:1px solid #DDD6FE;color:#6D28D9;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg></span>
+            <span><span style="display:block;font-size:14px;font-weight:800;color:#14243D">Design</span><span style="display:block;margin-top:2px;font-size:12px;color:#6B7C95;line-height:1.45">Visual search from a product image</span></span>
+          </button>
+          <button onClick="{{ pickPortfolio }}" style="flex:1;display:flex;align-items:flex-start;gap:11px;text-align:left;border:1.5px solid {{ porBorder }};background:{{ porBg }};border-radius:13px;padding:13px 14px;cursor:pointer;font-family:'Urbanist',sans-serif;box-shadow:{{ porShadow }}">
+            <span style="width:34px;height:34px;border-radius:9px;background:#ECFDF5;border:1px solid #A7F3D0;color:#047857;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg></span>
+            <span><span style="display:block;font-size:14px;font-weight:800;color:#14243D">Portfolio</span><span style="display:block;margin-top:2px;font-size:12px;color:#6B7C95;line-height:1.45">Map a company's patents by family &amp; theme</span></span>
+          </button>
+        </div>
+        <div style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start">
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <sc-if value="{{ isUtility }}" hint-placeholder-val="{{ true }}">
+              <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:18px">
+                <label style="display:block;margin-bottom:14px">
+                  <span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Search name</span>
+                  <input value="Cavitation mitigation surfaces" style="width:100%;border:1px solid #DCE4EE;border-radius:9px;padding:9px 12px;font-family:'Urbanist',sans-serif;font-size:13.5px;outline:none" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)">
+                </label>
+                <label style="display:block">
+                  <span style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                    <span style="font-size:12.5px;font-weight:700">Invention description</span>
+                    <button style="display:flex;align-items:center;gap:6px;border:1px solid #C9E8F6;background:#F0FAFE;color:#157FAC;border-radius:8px;padding:4px 10px;font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer" style-hover="background:#E3F5FC">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"></path><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"></path></svg>
+                      Draft from artifacts
+                    </button>
+                  </span>
+                  <textarea rows="7" style="width:100%;border:1px solid #DCE4EE;border-radius:9px;padding:10px 12px;font-family:'Urbanist',sans-serif;font-size:13.5px;line-height:1.55;outline:none;resize:vertical" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)">A hydrofoil surface treatment comprising micro-textured riblets and passive ventilation channels along the suction face, delaying cavitation onset at high foil loading. The texture geometry varies chordwise with local pressure gradient, and sacrificial polymer inserts allow field replacement without re-fairing the foil.</textarea>
+                  <span style="display:block;margin-top:6px;font-size:12px;color:#8296AE">Write it like a claim summary — the engine matches meaning, not keywords. More specifics → sharper ranking.</span>
+                </label>
+              </div>
+              <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:18px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                  <span style="font-size:13.5px;font-weight:800">Ground with artifacts <span style="font-weight:600;color:#8296AE">(optional)</span></span>
+                  <span style="font-size:12px;color:#8296AE">2 of 3 attached</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:8px">
+                  <label style="display:flex;align-items:center;gap:10px;border:1px solid #C9E8F6;background:#F7FCFE;border-radius:10px;padding:9px 12px;cursor:pointer">
+                    <input type="checkbox" checked style="width:15px;height:15px;accent-color:#14406B">
+                    <span style="flex:1;font-size:13px;font-weight:600">HF-3 propulsion whitepaper.pdf</span>
+                    <span style="font-size:11.5px;color:#8296AE">PDF · 2.1 MB</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:10px;border:1px solid #C9E8F6;background:#F7FCFE;border-radius:10px;padding:9px 12px;cursor:pointer">
+                    <input type="checkbox" checked style="width:15px;height:15px;accent-color:#14406B">
+                    <span style="flex:1;font-size:13px;font-weight:600">Competitor teardown — AquaDyne pod.pdf</span>
+                    <span style="font-size:11.5px;color:#8296AE">PDF · 8.7 MB</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:10px;border:1px solid #E3EAF2;border-radius:10px;padding:9px 12px;cursor:pointer" style-hover="border-color:#BFD3E6">
+                    <input type="checkbox" style="width:15px;height:15px;accent-color:#14406B">
+                    <span style="flex:1;font-size:13px;font-weight:600;color:#6B7C95">Foil actuator CAD notes.docx</span>
+                    <span style="display:inline-flex;align-items:center;gap:5px;color:#8A6D1F;background:#FDF6E3;border:1px solid #F1DFA4;border-radius:7px;padding:1px 7px;font-size:10.5px;font-weight:600">Processing</span>
+                  </label>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ isDesign }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:18px">
+                <label style="display:block;margin-bottom:14px">
+                  <span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Search name</span>
+                  <input value="Foil pod housing — ornamental" style="width:100%;border:1px solid #DCE4EE;border-radius:9px;padding:9px 12px;font-family:'Urbanist',sans-serif;font-size:13.5px;outline:none" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)">
+                </label>
+                <div style="display:grid;grid-template-columns:180px minmax(0,1fr);gap:14px">
+                  <div style="border:2px dashed #BFD3E6;border-radius:12px;background:#F8FBFD;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#46A5D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"></path></svg>
+                    <span style="font-size:12px;font-weight:700;color:#14406B">Drop product image<br>or <u>browse</u></span>
+                    <span style="font-size:10.5px;color:#8296AE">PNG · JPG · line art works best</span>
+                  </div>
+                  <div>
+                    <span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Emphasis <span style="font-weight:600;color:#8296AE">(optional)</span></span>
+                    <textarea rows="4" placeholder="e.g. faired leading edge, recessed hub, no visible fasteners" style="width:100%;border:1px solid #DCE4EE;border-radius:9px;padding:10px 12px;font-family:'Urbanist',sans-serif;font-size:13px;outline:none;resize:vertical" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)"></textarea>
+                    <span style="display:block;margin-top:6px;font-size:12px;color:#8296AE">Steers the visual ranking toward the features that matter. You can re-emphasize on the results page without a new task.</span>
+                  </div>
+                </div>
+                <div style="margin-top:14px">
+                  <span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Locarno classes</span>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px">
+                    <span style="display:inline-flex;align-items:center;gap:6px;border:1px solid #DDD6FE;background:#F5F3FF;color:#6D28D9;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:700">12-06 <span style="font-weight:500;color:#8B7BC9">Ships &amp; boats</span> ×</span>
+                    <span style="display:inline-flex;align-items:center;gap:6px;border:1px solid #DDD6FE;background:#F5F3FF;color:#6D28D9;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:700">15-01 <span style="font-weight:500;color:#8B7BC9">Engines</span> ×</span>
+                    <button style="border:1px dashed #C9D6E4;background:transparent;color:#6B7C95;border-radius:7px;padding:3px 10px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:600;cursor:pointer" style-hover="border-color:#8FB8D8;color:#14406B">+ Add class</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ isPortfolio }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:18px">
+                <label style="display:block;margin-bottom:14px">
+                  <span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Analysis name</span>
+                  <input value="AquaDyne Marine — granted fleet" style="width:100%;border:1px solid #DCE4EE;border-radius:9px;padding:9px 12px;font-family:'Urbanist',sans-serif;font-size:13.5px;outline:none" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)">
+                </label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                  <label style="display:block">
+                    <span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Assignees</span>
+                    <div style="border:1px solid #DCE4EE;border-radius:9px;padding:7px 9px;display:flex;flex-wrap:wrap;gap:6px;min-height:70px;align-content:flex-start">
+                      <span style="display:inline-flex;align-items:center;gap:6px;border:1px solid #A7F3D0;background:#ECFDF5;color:#047857;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:700">AquaDyne Marine ×</span>
+                      <span style="display:inline-flex;align-items:center;gap:6px;border:1px solid #A7F3D0;background:#ECFDF5;color:#047857;border-radius:7px;padding:3px 9px;font-size:12px;font-weight:700">AquaDyne Propulsion GmbH ×</span>
+                      <input placeholder="Add assignee…" style="border:none;outline:none;font-family:'Urbanist',sans-serif;font-size:12.5px;flex:1;min-width:110px">
+                    </div>
+                  </label>
+                  <label style="display:block">
+                    <span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Or paste patent IDs</span>
+                    <textarea rows="3" placeholder="US11842301B2, EP4188220A1, …" style="width:100%;border:1px solid #DCE4EE;border-radius:9px;padding:9px 12px;font-family:'Source Code Pro',monospace;font-size:12px;outline:none;resize:vertical" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)"></textarea>
+                    <span style="display:block;margin-top:5px;font-size:11.5px;color:#8296AE">IDs are validated before the run — unresolved ones are reported, not silently dropped.</span>
+                  </label>
+                </div>
+                <div style="margin-top:12px;display:flex;align-items:center;gap:12px;border:1px solid #D9F0E4;background:#F4FCF8;border-radius:10px;padding:10px 14px">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#047857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.801 10A10 10 0 1 1 17 3.335"></path><path d="m9 11 3 3L22 4"></path></svg>
+                  <span style="flex:1;font-size:12.5px;color:#065F46"><b style="font-family:'Source Code Pro',monospace">638</b> resolved · <b style="font-family:'Source Code Pro',monospace">2</b> unresolved IDs (view) · grouped into <b style="font-family:'Source Code Pro',monospace">214</b> families</span>
+                  <span style="font-size:11.5px;color:#047857;font-weight:700">Within the 2,000-patent cap</span>
+                </div>
+              </div>
+            </sc-if>
+            <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:18px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                <span style="font-size:13.5px;font-weight:800">Filters</span>
+                <button onClick="{{ toggleFilters }}" style="border:none;background:transparent;color:#1D7FB0;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer">{{ filtersLabel }}</button>
+              </div>
+              <sc-if value="{{ filtersOpen }}" hint-placeholder-val="{{ true }}">
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px">
+                  <label style="display:block">
+                    <span style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#3A4A63">Filing date</span>
+                    <div style="display:flex;gap:6px">
+                      <input placeholder="From" value="2015-01-01" style="width:50%;border:1px solid #DCE4EE;border-radius:8px;padding:7px 9px;font-family:'Source Code Pro',monospace;font-size:11.5px;outline:none">
+                      <input placeholder="To" style="width:50%;border:1px solid #DCE4EE;border-radius:8px;padding:7px 9px;font-family:'Source Code Pro',monospace;font-size:11.5px;outline:none">
+                    </div>
+                  </label>
+                  <label style="display:block">
+                    <span style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#3A4A63">Priority date</span>
+                    <div style="display:flex;gap:6px">
+                      <input placeholder="From" style="width:50%;border:1px solid #DCE4EE;border-radius:8px;padding:7px 9px;font-family:'Source Code Pro',monospace;font-size:11.5px;outline:none">
+                      <input placeholder="To" style="width:50%;border:1px solid #DCE4EE;border-radius:8px;padding:7px 9px;font-family:'Source Code Pro',monospace;font-size:11.5px;outline:none">
+                    </div>
+                  </label>
+                  <label style="display:block">
+                    <span style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#3A4A63">Publication date</span>
+                    <div style="display:flex;gap:6px">
+                      <input placeholder="From" style="width:50%;border:1px solid #DCE4EE;border-radius:8px;padding:7px 9px;font-family:'Source Code Pro',monospace;font-size:11.5px;outline:none">
+                      <input placeholder="To" style="width:50%;border:1px solid #DCE4EE;border-radius:8px;padding:7px 9px;font-family:'Source Code Pro',monospace;font-size:11.5px;outline:none">
+                    </div>
+                  </label>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px">
+                  <div>
+                    <span style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#3A4A63">Publication type</span>
+                    <div style="display:inline-flex;border:1px solid #DCE4EE;border-radius:8px;overflow:hidden">
+                      <button style="border:none;background:#14406B;color:#fff;padding:6px 12px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer">All</button>
+                      <button style="border:none;background:#fff;color:#3A4A63;padding:6px 12px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:600;cursor:pointer;border-left:1px solid #DCE4EE" style-hover="background:#F5F8FB">Application</button>
+                      <button style="border:none;background:#fff;color:#3A4A63;padding:6px 12px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:600;cursor:pointer;border-left:1px solid #DCE4EE" style-hover="background:#F5F8FB">Grant</button>
+                    </div>
+                  </div>
+                  <div>
+                    <span style="display:block;font-size:12px;font-weight:700;margin-bottom:5px;color:#3A4A63">Jurisdictions</span>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px">
+                      <span style="border:1px solid #C9E8F6;background:#F0FAFE;color:#157FAC;border-radius:7px;padding:2px 8px;font-size:11.5px;font-weight:700">US ×</span>
+                      <span style="border:1px solid #C9E8F6;background:#F0FAFE;color:#157FAC;border-radius:7px;padding:2px 8px;font-size:11.5px;font-weight:700">EP ×</span>
+                      <span style="border:1px solid #C9E8F6;background:#F0FAFE;color:#157FAC;border-radius:7px;padding:2px 8px;font-size:11.5px;font-weight:700">WO ×</span>
+                      <button style="border:1px dashed #C9D6E4;background:transparent;color:#6B7C95;border-radius:7px;padding:2px 9px;font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:600;cursor:pointer">+ 12 more</button>
+                    </div>
+                  </div>
+                  <div>
+                    <span style="display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:5px;color:#3A4A63">Assignees <label style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:#6B7C95;cursor:pointer"><input type="checkbox" style="width:13px;height:13px;accent-color:#14406B">Exclude listed</label></span>
+                    <div style="display:flex;flex-wrap:wrap;gap:5px">
+                      <span style="border:1px solid #E3EAF2;background:#F8FAFD;color:#3A4A63;border-radius:7px;padding:2px 8px;font-size:11.5px;font-weight:600">AquaDyne Marine ×</span>
+                      <button style="border:1px dashed #C9D6E4;background:transparent;color:#6B7C95;border-radius:7px;padding:2px 9px;font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:600;cursor:pointer">+ Add</button>
+                    </div>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:14px;position:sticky;top:0">
+            <div style="background:linear-gradient(160deg,#14406B,#0F1C33);border-radius:14px;padding:18px;color:#DCE8F7">
+              <div style="font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:0.15em;text-transform:uppercase;color:#8FA5C4;margin-bottom:10px">How this run works</div>
+              <p style="margin:0;font-size:12.5px;line-height:1.6;color:#C9D9EE">{{ explainer }}</p>
+              <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px;font-size:12px;color:#9FB2CC">
+                <span>· Results land on the search's workspace</span>
+                <span>· Grouping runs automatically in the background</span>
+                <span>· Bookmarks feed refine &amp; research</span>
+              </div>
+            </div>
+            <button style="display:flex;align-items:center;justify-content:center;gap:9px;border:none;background:#14406B;color:#fff;border-radius:11px;padding:13px 16px;font-family:'Urbanist',sans-serif;font-size:14.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(20,64,107,0.3)" style-hover="background:#1B5488">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+              Run {{ taskLabel }} search
+            </button>
+            <span style="text-align:center;font-size:11.5px;color:#8296AE">Uses 1 task · saved as a re-runnable strategy</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+<dc-import name="CommandK" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    try { this.setState({ railCollapsed: localStorage.getItem('fiq-rail-collapsed') === '1' }); } catch (e) {}
+    this._onKey = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); this._toggleRail(); } };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); }
+  _toggleRail() {
+    this.setState((s) => {
+      const next = !s.railCollapsed;
+      try { localStorage.setItem('fiq-rail-collapsed', next ? '1' : '0'); } catch (e) {}
+      return { railCollapsed: next };
+    });
+  }
+  _railVals() {
+    const c = !!this.state.railCollapsed;
+    const layer = (w, on) => 'position:absolute;left:0;top:0;bottom:0;width:' + w + 'px;opacity:' + (on ? '1' : '0') + ';pointer-events:' + (on ? 'auto' : 'none') + ';transition:opacity .16s linear' + (on ? ' .06s' : '');
+    return {
+      railOpen: !c, railClosed: c,
+      railWrapStyle: 'position:relative;z-index:40;height:100%;flex-shrink:0;background:#0F1C33;width:' + (c ? 52 : 240) + 'px;transition:width .2s linear',
+      railExpandedLayer: layer(240, !c),
+      railCollapsedLayer: layer(52, c),
+      toggleRail: () => this._toggleRail(),
+      expandRail: () => this._toggleRail()
+    };
+  }
+  state = { type: "utility", filtersOpen: true };
+  renderVals() {
+    const { type, filtersOpen } = this.state;
+    const sel = (on, color) => ({
+      border: on ? color : "#E3EAF2",
+      bg: on ? "#fff" : "#FBFCFE",
+      shadow: on ? "0 4px 14px rgba(16,35,61,0.1)" : "none"
+    });
+    const u = sel(type === "utility", "#93C5FD"), d = sel(type === "design", "#C4B5FD"), p = sel(type === "portfolio", "#6EE7B7");
+    const explainers = {
+      utility: "Your description is embedded and matched semantically against 160M+ patent records, then ranked into high / medium / low relevance buckets. Attached artifacts sharpen the embedding.",
+      design: "The image is embedded visually and matched against design registrations worldwide. Emphasis text and Locarno classes steer and scope the ranking.",
+      portfolio: "Resolved patents are grouped by family, clustered by theme, and laid out for assignee and jurisdiction analytics — a map of the whole portfolio."
+    };
+    return { ...this._railVals(),
+      isUtility: type === "utility", isDesign: type === "design", isPortfolio: type === "portfolio",
+      utilBorder: u.border, utilBg: u.bg, utilShadow: u.shadow,
+      desBorder: d.border, desBg: d.bg, desShadow: d.shadow,
+      porBorder: p.border, porBg: p.bg, porShadow: p.shadow,
+      taskLabel: type === "portfolio" ? "portfolio" : type,
+      explainer: explainers[type],
+      filtersOpen, filtersLabel: filtersOpen ? "Hide" : "Show",
+      pickUtility: () => this.setState({ type: "utility" }),
+      pickDesign: () => this.setState({ type: "design" }),
+      pickPortfolio: () => this.setState({ type: "portfolio" }),
+      toggleFilters: () => this.setState((s) => ({ filtersOpen: !s.filtersOpen }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="position:relative;width:100%" data-screen-label="Account menu">
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ close }}" style="position:fixed;inset:0;z-index:70"></div>
+    <div style="position:absolute;bottom:0;left:calc(100% + 14px);width:224px;z-index:80;background:#132036;border:1px solid rgba(255,255,255,0.12);border-radius:12px;box-shadow:0 18px 50px rgba(0,0,0,0.5);padding:6px">
+      <div style="display:flex;align-items:center;gap:10px;padding:7px 8px 9px 8px">
+        <span style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#46C0EC,#24397A);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0">SH</span>
+        <span style="min-width:0"><span style="display:block;font-size:13px;font-weight:700;color:#EAF1FA;line-height:1.2">Sam Hopkins</span><span style="display:block;font-size:11px;color:#8FA5C4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">sam@hopkins.house</span></span>
+      </div>
+      <div style="height:1px;background:rgba(255,255,255,0.1);margin:0 4px 4px 4px"></div>
+      <a href="fiq-07-account.dc.html" style="display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;color:#C9D9EE;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.07)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FA5C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Settings</a>
+      <a href="fiq-07-account.dc.html" style="display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;color:#C9D9EE;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.07)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FA5C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect width="20" height="14" x="2" y="5" rx="2"></rect><path d="M2 10h20"></path></svg>Subscription</a>
+      <a href="fiq-07-account.dc.html" style="display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;color:#C9D9EE;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.07)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FA5C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>Current Usage</a>
+      <a href="fiq-07-account.dc.html" style="display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;color:#C9D9EE;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.07)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FA5C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path><path d="M12 18V6"></path></svg>Library Spending</a>
+      <a href="fiq-07-account.dc.html" style="display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;color:#C9D9EE;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.07)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FA5C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Team</a>
+      <a href="fiq-07-account.dc.html" style="display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;color:#C9D9EE;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.07)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FA5C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path><path d="M16.5 7.5h.01"></path></svg>API Keys</a>
+      <div style="height:1px;background:rgba(255,255,255,0.1);margin:4px 4px"></div>
+      <span style="display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;color:#C9D9EE;font-size:13px;font-weight:500;cursor:pointer" style-hover="background:rgba(255,255,255,0.07)"><span style="position:relative;display:inline-flex;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FA5C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg><span style="position:absolute;top:-1px;right:-1px;width:5px;height:5px;border-radius:999px;background:#46C0EC"></span></span>Notifications</span>
+      <a href="fiq-08-admin.dc.html" style="display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;background:rgba(70,192,236,0.08);color:#9CD9F2;font-size:13px;font-weight:600;margin-top:2px" style-hover="background:rgba(70,192,236,0.16)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg>Platform admin</a>
+      <div style="height:1px;background:rgba(255,255,255,0.1);margin:4px 4px"></div>
+      <span style="display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:8px;color:#F1969B;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:rgba(229,72,77,0.14)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>Log out</span>
+    </div>
+  </sc-if>
+  <button onClick="{{ toggle }}" style="display:flex;align-items:center;gap:10px;width:100%;border:none;background:{{ triggerBg }};border-radius:9px;padding:6px;cursor:pointer;text-align:left;font-family:'Urbanist',sans-serif" style-hover="background:rgba(255,255,255,0.07)">
+    <span style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#46C0EC,#24397A);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0">SH</span>
+    <span style="flex:1;min-width:0">
+      <span style="display:block;font-size:13px;font-weight:600;color:#C9D9EE;line-height:1.2">Sam Hopkins</span>
+      <span style="display:block;font-size:11px;color:#8FA5C4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ subText }}</span>
+    </span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8FA5C4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 240, &quot;height&quot;: 480}, &quot;sub&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;sam@hopkins.house&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Subtitle under the name (email, plan, role)&quot;}}">
+class Component extends DCLogic {
+  state = { open: false };
+  renderVals() {
+    return {
+      open: this.state.open,
+      subText: this.props.sub || 'sam@hopkins.house',
+      triggerBg: this.state.open ? 'rgba(255,255,255,0.07)' : 'transparent',
+      toggle: (e) => { e.stopPropagation(); this.setState(s => ({ open: !s.open })); },
+      close: () => this.setState({ open: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

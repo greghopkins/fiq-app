@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#F4F7FA}
+a{color:#1D7FB0;text-decoration:none}
+a:hover{color:#14406B}
+*{box-sizing:border-box}
+::selection{background:#BDE9FA}
+
+[data-pin-reveal]{opacity:0;transition:opacity .15s ease}
+[data-pin-row]:hover [data-pin-reveal],[data-pin-reveal][data-pinned="1"],[data-pin-reveal]:focus-visible{opacity:1}
+aside[data-screen-label="Rail"] nav + div{position:relative}
+aside[data-screen-label="Rail"] nav + div::before{content:"";position:absolute;bottom:100%;left:0;right:0;height:30px;background:linear-gradient(to top,#0F1C33 10%,rgba(15,28,51,0));opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+aside[data-screen-label="Rail"] nav[data-scroll-more="1"] + div::before{opacity:1}
+aside[data-screen-label="Rail"] nav[data-scroll-more="1"] + div [data-scroll-btn]{opacity:1 !important;pointer-events:auto !important}
+aside[data-screen-label="Rail"] div:has(+ nav){position:relative}
+aside[data-screen-label="Rail"] div:has(+ nav)::after{content:"";position:absolute;top:100%;left:0;right:0;height:30px;background:linear-gradient(to bottom,#0F1C33 10%,rgba(15,28,51,0));opacity:0;transition:opacity .2s;pointer-events:none;z-index:5}
+aside[data-screen-label="Rail"] div:has(+ nav[data-scroll-above="1"])::after{opacity:1}
+aside[data-screen-label="Rail"] nav{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.16) transparent}
+[data-tip]{position:relative}
+[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:-4px;bottom:calc(100% + 6px);background:#0B1628;color:#DCE8F7;font:600 11px 'Urbanist',system-ui,sans-serif;padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:90;border:1px solid rgba(255,255,255,0.14);box-shadow:0 6px 18px rgba(0,0,0,0.4);pointer-events:none}
+</style>
+</helmet>
+<div style="display:flex;height:100vh;overflow:hidden;background:#F4F7FA;font-family:'Urbanist',system-ui,sans-serif;color:#14243D" onClick="{{ closeMenus }}">
+  <div style="{{ railWrapStyle }}">
+    <div style="{{ railCollapsedLayer }}">
+      <dc-import name="RailCollapsed" active="research" hint-size="52px,100%" style="width:52px;height:100%"></dc-import>
+    </div>
+    <div style="{{ railExpandedLayer }}">
+  <aside data-screen-label="Rail" style="height:100%;width:240px;flex-shrink:0;background:#0F1C33;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:10px;padding:16px 16px 12px 16px">
+      <img src="assets/fiq-logo-icon-small.png" alt="FluidityIQ" style="width:24px;height:24px;object-fit:contain">
+      <img src="assets/fiq-logo.png" alt="FluidityIQ" style="height:18px;object-fit:contain">
+    </div>
+    <div style="padding:0 12px 2px 12px">
+      <button data-cmdk-trigger="1" style="display:flex;align-items:center;gap:8px;width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:7px 10px;color:#8FA5C4;font-family:'Urbanist',sans-serif;font-size:12.5px;cursor:pointer;text-align:left" style-hover="background:rgba(255,255,255,0.1);color:#C9D9EE">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <span style="flex:1">Jump to…</span>
+        <span style="font-family:'Source Code Pro',monospace;font-size:10.5px;color:#5D7397;border:1px solid rgba(255,255,255,0.14);border-radius:5px;padding:1px 5px">⌘K</span>
+      </button>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:8px 12px;display:flex;flex-direction:column;gap:2px">
+      <dc-import name="RailTree" screen="research" hint-size="100%,340px"></dc-import>
+      
+      <div style="margin-top:14px;padding:10px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)">
+        <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8FA5C4;margin-bottom:6px">Agent grounding</div>
+        <div style="font-size:11px;color:#9FB2CC;line-height:1.6">Answers cite this search's 412 results, your 12 bookmarks, and 2 attached artifacts. Each session is an auditable trail.</div>
+      </div>
+    </nav>
+    <div style="padding:0 14px 8px 14px;flex-shrink:0"><dc-import name="RailPinnedToggle" hint-size="100%,32px"></dc-import></div>
+    <div style="padding:8px 14px 6px 14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:1px">
+      <a href="mailto:support@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path></svg>Support</a>
+      <a href="mailto:feedback@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"></path><path d="M6 12h16"></path></svg>Feedback</a>
+    </div>
+    <div style="padding:2px 10px 10px 10px">
+      <dc-import name="AccountMenu" sub="sam@hopkins.house" hint-size="100%,44px"></dc-import>
+    </div>
+  </aside>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header data-screen-label="Top bar" style="height:52px;flex-shrink:0;background:#FFFFFF;border-bottom:1px solid #E3EAF2;display:flex;align-items:center;gap:10px;padding:0 16px">
+      <button onClick="{{ toggleRail }}" title="Toggle sidebar (⌘B)" style="height:30px;margin-left:-16px;border:none;border-radius:0 999px 999px 0;background:#0F1C33;color:#C9D9EE;display:flex;align-items:center;padding:0 12px 0 10px;cursor:pointer;flex-shrink:0;box-shadow:0 2px 5px rgba(15,28,51,0.28),1px 0 3px rgba(15,28,51,0.16)" style-hover="background:linear-gradient(90deg,#0F1C33 0%,#1B2A44 55%);color:#fff;box-shadow:0 3px 7px rgba(15,28,51,0.4),1px 0 3px rgba(15,28,51,0.2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+      </button>
+      <nav style="display:flex;align-items:center;gap:7px;font-size:13px;color:#6B7C95;flex:1;min-width:0">
+        <a href="fiq-02-library.dc.html" style="color:#6B7C95" style-hover="color:#14243D">Hydrofoil Drive Systems</a>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#B6C4D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        <a href="fiq-04-results-utility.dc.html" style="color:#6B7C95" style-hover="color:#14243D">Compact hydrofoil propulsion</a>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#B6C4D6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+        <span style="font-weight:700;color:#14243D">Research</span>
+      </nav>
+      <span style="font-size:11.5px;color:#8296AE">Research tasks metered · 1 per report</span>
+    </header>
+    <div style="flex:1;display:flex;min-height:0">
+      <aside data-screen-label="Sessions" style="width:264px;flex-shrink:0;border-right:1px solid #E3EAF2;background:#fff;display:flex;flex-direction:column">
+        <div style="padding:12px 14px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #EDF2F8">
+          <span style="font-size:13px;font-weight:800;flex:1">Sessions</span>
+          <button onClick="{{ newSession }}" style="display:flex;align-items:center;gap:6px;border:none;background:#14406B;color:#fff;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#1B5488">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            New
+          </button>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:8px">
+          <sc-if value="{{ noGrounding }}" hint-placeholder-val="{{ false }}">
+            <div style="border:1px dashed #C9D6E4;border-radius:10px;padding:14px 12px;text-align:center">
+              <span style="display:block;font-size:12.5px;font-weight:700;color:#3A4A63">No sessions yet</span>
+              <span style="display:block;margin-top:4px;font-size:11px;color:#8296AE;line-height:1.5">Sessions appear here once the agent has something to read</span>
+            </div>
+          </sc-if>
+          <sc-if value="{{ grounded }}" hint-placeholder-val="{{ true }}">
+          <sc-for list="{{ threads }}" as="t" hint-placeholder-count="3">
+            <div style="position:relative">
+              <button onClick="{{ t.select }}" style="display:block;width:100%;text-align:left;border:1px solid {{ t.border }};background:{{ t.bg }};border-radius:10px;padding:10px 12px;margin-bottom:6px;cursor:pointer;font-family:'Urbanist',sans-serif" style-hover="border-color:#BFD3E6">
+                <span style="display:block;font-size:12.5px;font-weight:700;color:#14243D;line-height:1.35;padding-right:20px">{{ t.title }}</span>
+                <span style="display:block;margin-top:4px;font-size:11px;color:#8296AE">{{ t.meta }}</span>
+              </button>
+              <button onClick="{{ t.toggleMenu }}" style="position:absolute;top:8px;right:8px;width:24px;height:24px;border:none;border-radius:6px;background:transparent;color:#8296AE;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#EDF2F8;color:#14243D">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+              </button>
+              <sc-if value="{{ t.menuOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;top:32px;right:8px;z-index:30;background:#fff;border:1px solid #E3EAF2;border-radius:10px;box-shadow:0 10px 30px rgba(16,35,61,0.16);padding:5px;min-width:150px;display:flex;flex-direction:column">
+                  <button style="display:flex;align-items:center;gap:8px;width:100%;border:none;background:transparent;border-radius:6px;padding:6px 9px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:500;color:#14243D;cursor:pointer;text-align:left" style-hover="background:#F1F5F9"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7C95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>Rename session</button>
+                  <button style="display:flex;align-items:center;gap:8px;width:100%;border:none;background:transparent;border-radius:6px;padding:6px 9px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:500;color:#14243D;cursor:pointer;text-align:left" style-hover="background:#F1F5F9"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7C95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M9 17H7A5 5 0 0 1 7 7h2"></path><path d="M15 7h2a5 5 0 1 1 0 10h-2"></path><path d="M8 12h8"></path></svg>Copy share link</button>
+                  <button style="display:flex;align-items:center;gap:8px;width:100%;border:none;background:transparent;border-radius:6px;padding:6px 9px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:600;color:#E5484D;cursor:pointer;text-align:left" style-hover="background:#FEF1F1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>Delete session</button>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+          </sc-if>
+        </div>
+      </aside>
+      <main style="flex:1;min-width:0;display:flex;flex-direction:column;background:#F8FAFC">
+        <sc-if value="{{ noGrounding }}" hint-placeholder-val="{{ false }}">
+          <div data-screen-label="Research — nothing to ground on" style="flex:1;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:30px">
+            <div style="max-width:520px;text-align:center">
+              <div style="width:52px;height:52px;border-radius:14px;background:#EDF2F8;display:inline-flex;align-items:center;justify-content:center;color:#6B7C95;margin-bottom:14px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+              </div>
+              <h2 style="margin:0;font-size:18px;font-weight:800">The agent needs something to read</h2>
+              <p style="margin:8px 0 0 0;font-size:13.5px;color:#6B7C95;line-height:1.6">Research grounds every answer in this search's results, your bookmarks, and uploaded artifacts. Run the search or add material, and this page becomes a cited analyst.</p>
+              <div style="display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap">
+                <a href="fiq-04-results-utility.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:9px;background:#14406B;color:#fff;font-size:13.5px;font-weight:700" style-hover="background:#1B5488">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                  Open results &amp; bookmark
+                </a>
+                <a href="fiq-02-library.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:9px;border:1px solid #DCE4EE;background:#fff;color:#14243D;font-size:13.5px;font-weight:600" style-hover="background:#F5F8FB">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m17 8-5-5-5 5"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>
+                  Add artifacts
+                </a>
+              </div>
+              <div style="display:flex;gap:6px;justify-content:center;margin-top:18px">
+                <span style="border:1px solid #E3EAF2;background:#fff;border-radius:7px;padding:3px 9px;font-size:11px;font-weight:700;color:#B9C6D6">Search results · 0</span>
+                <span style="border:1px solid #E3EAF2;background:#fff;border-radius:7px;padding:3px 9px;font-size:11px;font-weight:700;color:#B9C6D6">Bookmarks · 0</span>
+                <span style="border:1px solid #E3EAF2;background:#fff;border-radius:7px;padding:3px 9px;font-size:11px;font-weight:700;color:#B9C6D6">Artifacts · 0</span>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isEmptyThread }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:30px">
+            <div style="max-width:560px;text-align:center">
+              <div style="width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#46C0EC,#24397A);display:inline-flex;align-items:center;justify-content:center;color:#fff;margin-bottom:14px">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg>
+              </div>
+              <h2 style="margin:0;font-size:18px;font-weight:800">Ask the research agent</h2>
+              <p style="margin:8px 0 18px 0;font-size:13.5px;color:#6B7C95;line-height:1.6">It reads this search's full result set, your bookmarks, and attached artifacts — then writes cited analysis you can hand to counsel.</p>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left">
+                <button onClick="{{ useStarter }}" style="border:1px solid #E3EAF2;background:#fff;border-radius:11px;padding:11px 13px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:600;color:#3A4A63;cursor:pointer;line-height:1.45" style-hover="border-color:#9FCFE8;background:#F7FCFE">Draft a novelty assessment for my invention against the top 10 results</button>
+                <button onClick="{{ useStarter }}" style="border:1px solid #E3EAF2;background:#fff;border-radius:11px;padding:11px 13px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:600;color:#3A4A63;cursor:pointer;line-height:1.45" style-hover="border-color:#9FCFE8;background:#F7FCFE">Which assignees are accelerating in this space, and where?</button>
+                <button onClick="{{ useStarter }}" style="border:1px solid #E3EAF2;background:#fff;border-radius:11px;padding:11px 13px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:600;color:#3A4A63;cursor:pointer;line-height:1.45" style-hover="border-color:#9FCFE8;background:#F7FCFE">Build a claim chart of my bookmarks vs. claim 1 language</button>
+                <button onClick="{{ useStarter }}" style="border:1px solid #E3EAF2;background:#fff;border-radius:11px;padding:11px 13px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:600;color:#3A4A63;cursor:pointer;line-height:1.45" style-hover="border-color:#9FCFE8;background:#F7FCFE">Summarize white space the result set suggests we could claim</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ isChat }}" hint-placeholder-val="{{ true }}">
+          <div style="flex:1;overflow-y:auto;padding:22px 26px">
+            <div style="max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+              <div style="align-self:flex-end;max-width:78%;background:#14406B;color:#fff;border-radius:14px 14px 4px 14px;padding:11px 14px;font-size:13.5px;line-height:1.55">Draft a novelty assessment for our sealed coolant raceway claim against the strongest results in this search.</div>
+              <div style="align-self:flex-start;max-width:92%;background:#fff;border:1px solid #E3EAF2;border-radius:14px 14px 14px 4px;padding:15px 17px">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px">
+                  <span style="width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#46C0EC,#24397A);display:inline-flex;align-items:center;justify-content:center;color:#fff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span>
+                  <span style="font-size:12px;font-weight:800;color:#14406B">Research agent</span>
+                  <span style="font-size:11px;color:#8296AE">· grounded in 412 results + 2 artifacts</span>
+                </div>
+                <div style="font-size:13.5px;line-height:1.7;color:#2B3A52">
+                  <p style="margin:0 0 10px 0"><b>Novelty assessment — sealed coolant raceway (draft)</b></p>
+                  <p style="margin:0 0 10px 0">Your distinguishing combination is <i>(a)</i> a fully sealed coolant loop inside a <i>(b)</i> retractable strut raceway that also carries power conduits, with <i>(c)</i> no flexible service loops. The closest art splits this combination:</p>
+                  <ul style="margin:0 0 10px 0;padding-left:20px">
+                    <li style="margin-bottom:7px"><span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#157FAC">US 11,842,301 B2</span> (AquaDyne) claims the sealed loop and the shared raceway — but its claim 1 requires contra-rotating propulsors, and the raceway carries coolant only, not power. <b>Strongest single reference.</b></li>
+                    <li style="margin-bottom:7px"><span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#157FAC">US 11,701,922 B1</span> (AquaDyne) anticipates the water-coupled thermal path via a conformal jacket, but is silent on retraction — the manifold assumes a fixed pod.</li>
+                    <li><span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#157FAC">US 11,318,997 B2</span> teaches blind-mate coolant couplings at the strut interface, which an examiner could combine with the above under §103.</li>
+                  </ul>
+                  <p style="margin:0">Recommended claim language: tie the seal boundary to the <i>retraction envelope</i> ("maintained across all strut positions") — none of the 412 results claims sealing as a function of strut position.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid #EDF2F8">
+                  <span style="font-size:11px;color:#8296AE">Cited:</span>
+                  <button style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:6px;padding:2px 7px;font-family:'Source Code Pro',monospace;font-size:10.5px;color:#157FAC;cursor:pointer" style-hover="border-color:#9FCFE8">US 11,842,301</button>
+                  <button style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:6px;padding:2px 7px;font-family:'Source Code Pro',monospace;font-size:10.5px;color:#157FAC;cursor:pointer" style-hover="border-color:#9FCFE8">US 11,701,922</button>
+                  <button style="border:1px solid #E3EAF2;background:#F8FAFD;border-radius:6px;padding:2px 7px;font-family:'Source Code Pro',monospace;font-size:10.5px;color:#157FAC;cursor:pointer" style-hover="border-color:#9FCFE8">US 11,318,997</button>
+                  <span style="flex:1"></span>
+                  <button title="Copy" style="width:26px;height:26px;border:none;border-radius:6px;background:transparent;color:#8296AE;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9;color:#14243D"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button>
+                  <button title="Open as standalone document" style="width:26px;height:26px;border:none;border-radius:6px;background:transparent;color:#8296AE;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9;color:#14243D"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></button>
+                </div>
+              </div>
+              <div style="align-self:flex-end;max-width:78%;background:#14406B;color:#fff;border-radius:14px 14px 4px 14px;padding:11px 14px;font-size:13.5px;line-height:1.55">How does US 11,701,922 differ on the manifold specifically?</div>
+              <div style="align-self:flex-start;max-width:92%;background:#fff;border:1px solid #E3EAF2;border-radius:14px 14px 14px 4px;padding:15px 17px">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px">
+                  <span style="width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#46C0EC,#24397A);display:inline-flex;align-items:center;justify-content:center;color:#fff"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></span>
+                  <span style="font-size:12px;font-weight:800;color:#14406B">Research agent</span>
+                </div>
+                <div style="font-size:13.5px;line-height:1.7;color:#2B3A52">
+                  <p style="margin:0 0 8px 0">Its manifold is a <b>single-penetration</b> design: one bulkhead fitting feeds a conformal jacket around the stator (col. 6, ll. 42–58). Yours distributes coolant through the strut raceway with <b>two rotating-seal penetrations</b> at the pod interface.</p>
+                  <p style="margin:0">Practical consequence: their jacket cannot survive strut articulation — the fitting is rigid — which is exactly the gap your "maintained across all strut positions" limitation exploits.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ grounded }}" hint-placeholder-val="{{ true }}">
+        <div style="flex-shrink:0;border-top:1px solid #E3EAF2;background:#fff;padding:12px 26px 14px 26px">
+          <div style="max-width:760px;margin:0 auto">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">
+              <span style="font-size:11px;color:#8296AE;margin-right:2px">Context:</span>
+              <button onClick="{{ toggleCtxResults }}" style="border:1px solid {{ ctxResultsBorder }};background:{{ ctxResultsBg }};color:{{ ctxResultsColor }};border-radius:7px;padding:3px 9px;font-family:'Urbanist',sans-serif;font-size:11px;font-weight:700;cursor:pointer">Search results</button>
+              <button onClick="{{ toggleCtxBookmarks }}" style="border:1px solid {{ ctxBmBorder }};background:{{ ctxBmBg }};color:{{ ctxBmColor }};border-radius:7px;padding:3px 9px;font-family:'Urbanist',sans-serif;font-size:11px;font-weight:700;cursor:pointer">Bookmarks · 12</button>
+              <button onClick="{{ toggleCtxArtifacts }}" style="border:1px solid {{ ctxArtBorder }};background:{{ ctxArtBg }};color:{{ ctxArtColor }};border-radius:7px;padding:3px 9px;font-family:'Urbanist',sans-serif;font-size:11px;font-weight:700;cursor:pointer">Artifacts · 2</button>
+              <button title="Attach a file" style="margin-left:auto;display:flex;align-items:center;gap:5px;border:1px dashed #C9D6E4;background:transparent;color:#6B7C95;border-radius:7px;padding:3px 9px;font-family:'Urbanist',sans-serif;font-size:11px;font-weight:600;cursor:pointer" style-hover="border-color:#8FB8D8;color:#14406B">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
+                Attach
+              </button>
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:9px">
+              <textarea value="{{ draft }}" onInput="{{ setDraft }}" rows="2" placeholder="Ask about this search's results, bookmarks, or artifacts…" style="flex:1;border:1px solid #DCE4EE;border-radius:12px;padding:11px 13px;font-family:'Urbanist',sans-serif;font-size:13.5px;line-height:1.5;outline:none;resize:none" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)"></textarea>
+              <button title="Send" style="width:42px;height:42px;border:none;border-radius:11px;background:#14406B;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0" style-hover="background:#1B5488">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"></path><path d="M6 12h16"></path></svg>
+              </button>
+            </div>
+            <p style="margin:7px 0 0 0;font-size:11px;color:#9AA9BD">Answers cite specific patents and artifact passages. Verify before filing — the agent drafts, counsel decides.</p>
+          </div>
+        </div>
+        </sc-if>
+      </main>
+    </div>
+  </div>
+<dc-import name="CommandK" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}, &quot;grounded&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Preview state&quot;, &quot;description&quot;: &quot;Off = the library has no results/bookmarks/artifacts yet — shows the grounding gate&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    try { this.setState({ railCollapsed: localStorage.getItem('fiq-rail-collapsed') === '1' }); } catch (e) {}
+    this._onKey = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); this._toggleRail(); } };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); }
+  _toggleRail() {
+    this.setState((s) => {
+      const next = !s.railCollapsed;
+      try { localStorage.setItem('fiq-rail-collapsed', next ? '1' : '0'); } catch (e) {}
+      return { railCollapsed: next };
+    });
+  }
+  _railVals() {
+    const c = !!this.state.railCollapsed;
+    const layer = (w, on) => 'position:absolute;left:0;top:0;bottom:0;width:' + w + 'px;opacity:' + (on ? '1' : '0') + ';pointer-events:' + (on ? 'auto' : 'none') + ';transition:opacity .16s linear' + (on ? ' .06s' : '');
+    return {
+      railOpen: !c, railClosed: c,
+      railWrapStyle: 'position:relative;z-index:40;height:100%;flex-shrink:0;background:#0F1C33;width:' + (c ? 52 : 240) + 'px;transition:width .2s linear',
+      railExpandedLayer: layer(240, !c),
+      railCollapsedLayer: layer(52, c),
+      toggleRail: () => this._toggleRail(),
+      expandRail: () => this._toggleRail()
+    };
+  }
+  state = { activeThread: 1, menuFor: null, draft: "", ctx: { results: true, bookmarks: true, artifacts: true } };
+  threadList = [
+    { id: 1, title: "Novelty memo — coolant raceway", meta: "Aug 12 · 6 messages" },
+    { id: 2, title: "Claim chart vs AquaDyne bookmarks", meta: "Aug 6 · 11 messages" },
+    { id: 3, title: "Landscape brief for IP committee", meta: "Jul 29 · 4 messages" }
+  ];
+  renderVals() {
+    const st = this.state;
+    const grounded = this.props.grounded === false ? false : !new URLSearchParams(window.location.search).has('ungrounded');
+    const isEmptyThread = grounded && st.activeThread === 0;
+    const ctxChip = (on) => ({
+      bg: on ? "#EAF3FA" : "#fff", border: on ? "#9FCFE8" : "#DCE4EE", color: on ? "#14406B" : "#8296AE"
+    });
+    const cr = ctxChip(st.ctx.results), cb = ctxChip(st.ctx.bookmarks), ca = ctxChip(st.ctx.artifacts);
+    return { ...this._railVals(),
+      grounded, noGrounding: !grounded,
+      isEmptyThread, isChat: grounded && !isEmptyThread, draft: st.draft,
+      threads: this.threadList.map((t) => ({
+        ...t,
+        bg: st.activeThread === t.id ? "#F0FAFE" : "#fff",
+        border: st.activeThread === t.id ? "#9FCFE8" : "#EDF2F8",
+        menuOpen: st.menuFor === t.id,
+        select: () => this.setState({ activeThread: t.id }),
+        toggleMenu: (e) => { e.stopPropagation(); this.setState((s) => ({ menuFor: s.menuFor === t.id ? null : t.id })); }
+      })),
+      ctxResultsBg: cr.bg, ctxResultsBorder: cr.border, ctxResultsColor: cr.color,
+      ctxBmBg: cb.bg, ctxBmBorder: cb.border, ctxBmColor: cb.color,
+      ctxArtBg: ca.bg, ctxArtBorder: ca.border, ctxArtColor: ca.color,
+      newSession: () => this.setState({ activeThread: 0 }),
+      useStarter: () => this.setState({ activeThread: 1 }),
+      setDraft: (e) => this.setState({ draft: e.target.value }),
+      toggleCtxResults: () => this.setState((s) => ({ ctx: { ...s.ctx, results: !s.ctx.results } })),
+      toggleCtxBookmarks: () => this.setState((s) => ({ ctx: { ...s.ctx, bookmarks: !s.ctx.bookmarks } })),
+      toggleCtxArtifacts: () => this.setState((s) => ({ ctx: { ...s.ctx, artifacts: !s.ctx.artifacts } })),
+      closeMenus: () => { if (this.state.menuFor !== null) this.setState({ menuFor: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

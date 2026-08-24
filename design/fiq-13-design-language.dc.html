@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#F4F7FA}
+a{color:#1D7FB0;text-decoration:none}
+a:hover{color:#14406B}
+*{box-sizing:border-box}
+::selection{background:#BDE9FA}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F4F7FA;font-family:'Urbanist',system-ui,sans-serif;color:#14243D">
+  <div style="background:#0F1C33;color:#DCE8F7;padding:40px 40px 36px 40px">
+    <div style="max-width:1080px;margin:0 auto">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <img src="assets/fiq-logo-icon-small.png" alt="FluidityIQ" style="width:30px;height:30px;object-fit:contain">
+        <img src="assets/fiq-logo.png" alt="FluidityIQ" style="height:21px;object-fit:contain">
+        <span style="margin-left:8px;border:1px solid rgba(150,245,241,0.35);background:rgba(150,245,241,0.1);color:#96F5F1;border-radius:8px;padding:3px 11px;font-size:12px;font-weight:800;letter-spacing:0.06em">13 · DESIGN LANGUAGE</span>
+        <span style="flex:1"></span>
+        <a href="fiq-00-overview.dc.html" style="color:#8FA5C4;font-size:13px" style-hover="color:#fff">← All screens</a>
+      </div>
+      <h1 style="margin:20px 0 0 0;font-size:30px;font-weight:800;color:#fff;letter-spacing:-0.01em;max-width:760px">Type, color, and spacing — what changes, and why.</h1>
+      <p style="margin:10px 0 0 0;font-size:14.5px;color:#9FB2CC;line-height:1.65;max-width:760px">Every value below is old → new, read from <span style="font-family:'Source Code Pro',monospace;font-size:12.5px;color:#C9D9EE">globals.css</span>, <span style="font-family:'Source Code Pro',monospace;font-size:12.5px;color:#C9D9EE">tailwind.config.ts</span> and the component classes. Nothing here invents a brand — it redeploys the existing FIQ token set with a density and contrast discipline. The Tailwind/ShadCN mapping at the bottom is copy-pasteable for Claude Code.</p>
+    </div>
+  </div>
+  <div style="max-width:1080px;margin:0 auto;padding:36px 40px 90px 40px;display:flex;flex-direction:column;gap:44px">
+
+    <section>
+      <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#1D7FB0;margin-bottom:8px">01 · The three problems this fixes</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+        <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:18px">
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px">Chrome eats the work area</div>
+          <p style="margin:0;font-size:13.5px;color:#6B7C95;line-height:1.6">The 96px two-row header + per-page toolbars leave a 1080p screen ~810px for a 10-column patent table. The 56px bar + rail returns ~150px of vertical space to every results view.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:18px">
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px">One weight of everything</div>
+          <p style="margin:0;font-size:13.5px;color:#6B7C95;line-height:1.6">Today's UI sets nearly all text at 14–16px medium. Titles, labels, metadata and values compete. The new scale separates roles: Oswald micro-labels, Urbanist content, mono data.</p>
+        </div>
+        <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:18px">
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px">Brand blue fails on white</div>
+          <p style="margin:0;font-size:13.5px;color:#6B7C95;line-height:1.6">#46C0EC on white is 2.1:1 — every primary button and filled badge fails WCAG AA today. Navy becomes the action color; the blue becomes state: focus, selection, active.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#1D7FB0;margin-bottom:8px">02 · Typography</div>
+      <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:20px;align-items:start">
+        <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead><tr style="background:#F8FAFD;border-bottom:1px solid #E3EAF2;text-align:left;color:#6B7C95">
+              <th style="padding:10px 14px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.06em">Role</th>
+              <th style="padding:10px 14px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.06em">Today</th>
+              <th style="padding:10px 14px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.06em">Redesign</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Page title</td><td style="padding:10px 14px;color:#6B7C95">20px / 600</td><td style="padding:10px 14px"><b>21–24px / 800</b>, tracking −1%</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Card / row title</td><td style="padding:10px 14px;color:#6B7C95">16px / 500, +1.5% tracking</td><td style="padding:10px 14px"><b>14.5–15px / 700</b>, normal tracking</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Body / cell text</td><td style="padding:10px 14px;color:#6B7C95">14–16px / 400</td><td style="padding:10px 14px"><b>13–13.5px / 400–500</b>, 1.5–1.65 leading</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Section label</td><td style="padding:10px 14px;color:#6B7C95">14px UPPERCASE Urbanist, navy</td><td style="padding:10px 14px"><b>Oswald 10–11px</b>, +14–16% tracking, slate</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Patent IDs, dates, scores</td><td style="padding:10px 14px;color:#6B7C95">mono only in the grid id column</td><td style="padding:10px 14px"><b>Source Code Pro everywhere data appears</b> — ids, dates, counts, %</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Stat numerals</td><td style="padding:10px 14px;color:#6B7C95">22–30px Urbanist 700</td><td style="padding:10px 14px"><b>Oswald 500</b> or mono, tabular</td></tr>
+              <tr><td style="padding:10px 14px;font-weight:600">Floors</td><td style="padding:10px 14px;color:#6B7C95">9px seed-thumb ids exist</td><td style="padding:10px 14px"><b>11px minimum</b> anywhere; 12px for interactive text</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:16px">
+          <div>
+            <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#8296AE;margin-bottom:6px">Specimen — the working trio</div>
+            <div style="font-size:22px;font-weight:800;letter-spacing:-0.01em;line-height:1.2">Urbanist carries the interface</div>
+            <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6B7C95;margin-top:8px">Oswald marks structure — labels &amp; numerals</div>
+            <div style="font-family:'Source Code Pro',monospace;font-size:13px;color:#14243D;margin-top:8px">US-11296550-B2 · 2021-09-03 · <b>92%</b> — Source Code Pro is data</div>
+          </div>
+          <div style="border-top:1px solid #F0F4F9;padding-top:14px">
+            <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#8296AE;margin-bottom:8px">Why</div>
+            <p style="margin:0;font-size:13px;color:#6B7C95;line-height:1.65">All three families already ship in <span style="font-family:'Source Code Pro',monospace;font-size:12px">fonts.ts</span> — Oswald is loaded today and used almost nowhere. Giving each family one job creates hierarchy without adding a single font download. Mono for data makes ids scannable and aligns digits in columns.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#1D7FB0;margin-bottom:8px">03 · Color</div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px">
+        <div style="border:1px solid #E3EAF2;border-radius:10px;overflow:hidden;background:#fff"><div style="height:56px;background:#0F1C33"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700">Rail navy <span style="color:#2E9E63">new</span></div><div style="font-family:'Source Code Pro',monospace;font-size:11px;color:#6B7C95">#0F1C33</div></div></div>
+        <div style="border:1px solid #E3EAF2;border-radius:10px;overflow:hidden;background:#fff"><div style="height:56px;background:#1B3150"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700">Ink / action</div><div style="font-family:'Source Code Pro',monospace;font-size:11px;color:#6B7C95">#1B3150 · primary-6</div></div></div>
+        <div style="border:1px solid #E3EAF2;border-radius:10px;overflow:hidden;background:#fff"><div style="height:56px;background:#24397A"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700">Navy</div><div style="font-family:'Source Code Pro',monospace;font-size:11px;color:#6B7C95">#24397A · primary-5</div></div></div>
+        <div style="border:1px solid #E3EAF2;border-radius:10px;overflow:hidden;background:#fff"><div style="height:56px;background:#46C0EC"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700">Brand blue</div><div style="font-family:'Source Code Pro',monospace;font-size:11px;color:#6B7C95">#46C0EC · primary-4</div></div></div>
+        <div style="border:1px solid #E3EAF2;border-radius:10px;overflow:hidden;background:#fff"><div style="height:56px;background:#96F5F1"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700">Aqua</div><div style="font-family:'Source Code Pro',monospace;font-size:11px;color:#6B7C95">#96F5F1 · secondary-1</div></div></div>
+        <div style="border:1px solid #E3EAF2;border-radius:10px;overflow:hidden;background:#fff"><div style="height:56px;background:#F4F7FA;border-bottom:1px solid #E3EAF2"></div><div style="padding:8px 10px"><div style="font-size:12px;font-weight:700">Canvas</div><div style="font-family:'Source Code Pro',monospace;font-size:11px;color:#6B7C95">#F4F7FA</div></div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+        <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead><tr style="background:#F8FAFD;border-bottom:1px solid #E3EAF2;text-align:left;color:#6B7C95">
+              <th style="padding:10px 14px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.06em">Surface / role</th>
+              <th style="padding:10px 14px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.06em">Today</th>
+              <th style="padding:10px 14px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.06em">Redesign</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">App chrome</td><td style="padding:10px 14px;color:#6B7C95">96px header #374050 (tertiary-1)</td><td style="padding:10px 14px"><b>White 56px bar + #0F1C33 rail</b>; tertiary-1 retired</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Primary button</td><td style="padding:10px 14px;color:#6B7C95">#46C0EC fill, white text (2.1:1 ✗)</td><td style="padding:10px 14px"><b>#1B3150 fill, white text (12.6:1 ✓)</b></td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Brand blue #46C0EC</td><td style="padding:10px 14px;color:#6B7C95">buttons, badges, links, fills</td><td style="padding:10px 14px"><b>State only</b>: focus rings, active tab, selection, progress</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Links / interactive text</td><td style="padding:10px 14px;color:#6B7C95">#46C0EC (2.1:1 ✗)</td><td style="padding:10px 14px"><b>#1D7FB0</b> (4.6:1 ✓) — darkened blue, same hue</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Canvas</td><td style="padding:10px 14px;color:#6B7C95">bg-slate-50 #F8FAFC</td><td style="padding:10px 14px"><b>#F4F7FA</b> — one step cooler, cards separate without shadows</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Hairlines</td><td style="padding:10px 14px;color:#6B7C95">#E2E8F0 + drop shadows</td><td style="padding:10px 14px"><b>#E3EAF2 borders</b>; shadows only on overlays</td></tr>
+              <tr><td style="padding:10px 14px;font-weight:600">Aqua #96F5F1</td><td style="padding:10px 14px;color:#6B7C95">unused in app UI</td><td style="padding:10px 14px"><b>Dark-surface accent only</b> (rail highlights, overview chrome)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:18px">
+            <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#8296AE;margin-bottom:10px">Similarity — from traffic lights to buckets</div>
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
+              <span style="display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px;background:#BBF7D0;color:#052E16">high ↗</span>
+              <span style="color:#8296AE">→</span>
+              <span style="display:inline-flex;align-items:center;gap:7px"><span style="font-family:'Source Code Pro',monospace;font-size:13px;font-weight:600">92%</span><span style="display:inline-flex;gap:2px;align-items:flex-end"><span style="width:5px;height:6px;border-radius:2px;background:#1D7FB0"></span><span style="width:5px;height:9px;border-radius:2px;background:#1D7FB0"></span><span style="width:5px;height:12px;border-radius:2px;background:#1D7FB0"></span><span style="width:5px;height:15px;border-radius:2px;background:#1D7FB0"></span></span><span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7C95">High</span></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+              <span style="display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-weight:600;font-size:13px;background:#FEF08A;color:#422006">medium —</span>
+              <span style="color:#8296AE">→</span>
+              <span style="display:inline-flex;align-items:center;gap:7px"><span style="font-family:'Source Code Pro',monospace;font-size:13px;font-weight:600">61%</span><span style="display:inline-flex;gap:2px;align-items:flex-end"><span style="width:5px;height:6px;border-radius:2px;background:#1D7FB0"></span><span style="width:5px;height:9px;border-radius:2px;background:#1D7FB0"></span><span style="width:5px;height:12px;border-radius:2px;background:#D7E1EC"></span><span style="width:5px;height:15px;border-radius:2px;background:#D7E1EC"></span></span><span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7C95">Med</span></span>
+            </div>
+            <p style="margin:0;font-size:12.5px;color:#6B7C95;line-height:1.6">The exact score was always in the payload — surfacing it adds precision; the 4-step bar keeps glanceability; a single hue ramp survives color-blindness and print. Red/green pills stay ONLY for legal status, where they mean something.</p>
+          </div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:18px">
+            <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#8296AE;margin-bottom:10px">Search-type colors — kept</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span style="display:inline-flex;align-items:center;gap:4px;border-radius:999px;border:1px solid #BFDBFE;background:#EFF6FF;color:#1D4ED8;padding:2px 10px;font-size:12px;font-weight:600">Utility</span>
+              <span style="display:inline-flex;align-items:center;gap:4px;border-radius:999px;border:1px solid #DDD6FE;background:#F5F3FF;color:#6D28D9;padding:2px 10px;font-size:12px;font-weight:600">Design</span>
+              <span style="display:inline-flex;align-items:center;gap:4px;border-radius:999px;border:1px solid #A7F3D0;background:#ECFDF5;color:#047857;padding:2px 10px;font-size:12px;font-weight:600">Portfolio</span>
+            </div>
+            <p style="margin:10px 0 0 0;font-size:12.5px;color:#6B7C95;line-height:1.6">Blue/violet/emerald type badges are learned vocabulary — unchanged, reused as the rail's search-type icons.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#1D7FB0;margin-bottom:8px">04 · Shape, depth &amp; spacing</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+        <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead><tr style="background:#F8FAFD;border-bottom:1px solid #E3EAF2;text-align:left;color:#6B7C95">
+              <th style="padding:10px 14px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.06em">Property</th>
+              <th style="padding:10px 14px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.06em">Today</th>
+              <th style="padding:10px 14px;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:0.06em">Redesign</th>
+            </tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Buttons</td><td style="padding:10px 14px;color:#6B7C95">fully round (999px), h-40</td><td style="padding:10px 14px"><b>8–10px radius</b>, h-34 (dense) / h-38 / h-42 (hero)</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Cards</td><td style="padding:10px 14px;color:#6B7C95">16px radius (rounded-2xl) + shadow-sm + tinted header band</td><td style="padding:10px 14px"><b>10–12px radius, border only</b>, no header band</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">--radius token</td><td style="padding:10px 14px;color:#6B7C95">0.825rem (13.2px)</td><td style="padding:10px 14px"><b>0.625rem (10px)</b>; chips/pills keep 999px</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Shadows</td><td style="padding:10px 14px;color:#6B7C95">drop-shadow on header, hover shadow-lg on every card</td><td style="padding:10px 14px"><b>Overlays only</b> (menus, drawers, dialogs); rows highlight by bg tint</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">Page padding</td><td style="padding:10px 14px;color:#6B7C95">16px everywhere (p-4)</td><td style="padding:10px 14px"><b>20px workspace gutter</b>, 8px grid throughout</td></tr>
+              <tr style="border-bottom:1px solid #F0F4F9"><td style="padding:10px 14px;font-weight:600">List density</td><td style="padding:10px 14px;color:#6B7C95">2-col cards, ~190px per library</td><td style="padding:10px 14px"><b>48–56px rows</b> — 4× more items per screen</td></tr>
+              <tr><td style="padding:10px 14px;font-weight:600">Table rows</td><td style="padding:10px 14px;color:#6B7C95">~88px (thumbnail-driven)</td><td style="padding:10px 14px"><b>44px default</b>, 88px with thumbnails toggled on</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:18px">
+            <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#8296AE;margin-bottom:12px">Button — before / after</div>
+            <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+              <div style="text-align:center"><button style="height:40px;padding:0 20px;border-radius:999px;border:none;background:#46C0EC;color:#fff;font-family:'Urbanist',sans-serif;font-size:14px;font-weight:500">New Search</button><div style="font-size:11px;color:#8296AE;margin-top:6px">today · 2.1:1 ✗</div></div>
+              <span style="color:#8296AE">→</span>
+              <div style="text-align:center"><button style="height:38px;padding:0 16px;border-radius:9px;border:none;background:#1B3150;color:#fff;font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:7px">New search<span style="font-family:'Source Code Pro',monospace;font-size:11px;background:rgba(255,255,255,0.16);border-radius:5px;padding:1px 6px">N</span></button><div style="font-size:11px;color:#8296AE;margin-top:6px">redesign · 12.6:1 ✓</div></div>
+              <div style="text-align:center"><button style="height:38px;padding:0 16px;border-radius:9px;border:1px solid #D7E1EC;background:#fff;color:#14243D;font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:600">Secondary</button><div style="font-size:11px;color:#8296AE;margin-top:6px">outline</div></div>
+            </div>
+            <p style="margin:12px 0 0 0;font-size:12.5px;color:#6B7C95;line-height:1.6">Pill buttons read as marketing chrome and waste horizontal space beside 10-column tables. Rectangular buttons pack into toolbars; the full round stays for chips, filters and avatars, where it means "token, not action".</p>
+          </div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:18px">
+            <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#8296AE;margin-bottom:12px">Card — before / after</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div>
+                <div style="border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);overflow:hidden;background:#fff"><div style="background:rgba(226,232,240,0.5);padding:6px 12px;font-size:13px;font-weight:500">Library name</div><div style="padding:12px;font-size:12px;color:#6B7C95">Header band + shadow + 16px radius</div></div>
+                <div style="font-size:11px;color:#8296AE;margin-top:6px">today</div>
+              </div>
+              <div>
+                <div style="border:1px solid #E3EAF2;border-radius:10px;background:#fff;padding:12px"><div style="font-size:13px;font-weight:700">Library name</div><div style="font-size:12px;color:#6B7C95;margin-top:2px">Flat, border-delimited, 10px radius</div></div>
+                <div style="font-size:11px;color:#8296AE;margin-top:6px">redesign</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#1D7FB0;margin-bottom:8px">05 · Tailwind / ShadCN token mapping — paste into globals.css</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start">
+        <div style="background:#0F1C33;border-radius:12px;padding:20px;overflow-x:auto">
+          <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#5D7397;margin-bottom:10px">Changed CSS variables (:root)</div>
+          <pre style="margin:0;font-family:'Source Code Pro',monospace;font-size:12px;line-height:1.75;color:#C9D9EE">--primary:        <span style="color:#8FA5C4">/* was 197 82% 60% */</span> <span style="color:#96F5F1">217 50% 21%</span>;
+--primary-foreground: 210 40% 98%;
+--accent:         <span style="color:#8FA5C4">/* NEW: brand blue as state */</span> <span style="color:#96F5F1">197 82% 60%</span>;
+--ring:           <span style="color:#8FA5C4">/* was 222 84% 5% */</span> <span style="color:#96F5F1">197 82% 60%</span>;
+--link:           <span style="color:#8FA5C4">/* NEW */</span> <span style="color:#96F5F1">200 72% 40%</span>; <span style="color:#8FA5C4">/* #1D7FB0 */</span>
+--background:     <span style="color:#8FA5C4">/* canvas */</span> <span style="color:#96F5F1">210 33% 97%</span>; <span style="color:#8FA5C4">/* #F4F7FA */</span>
+--border:         <span style="color:#96F5F1">213 33% 92%</span>; <span style="color:#8FA5C4">/* #E3EAF2 */</span>
+--radius:         <span style="color:#8FA5C4">/* was .825rem */</span> <span style="color:#96F5F1">0.625rem</span>;
+--sidebar-background: <span style="color:#96F5F1">217 55% 13%</span>; <span style="color:#8FA5C4">/* #0F1C33 */</span>
+--header-height:  <span style="color:#8FA5C4">/* was 6rem */</span> <span style="color:#96F5F1">3.5rem</span>;
+<span style="color:#8FA5C4">/* retired: --fiq-tertiary-1 as header bg */</span></pre>
+        </div>
+        <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:20px">
+          <div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:#8296AE;margin-bottom:10px">Component-class deltas (for Claude Code)</div>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:#3D4F66;line-height:2">
+            <li><span style="font-family:'Source Code Pro',monospace;font-size:12px">button.tsx</span> — <span style="font-family:'Source Code Pro',monospace;font-size:12px">rounded-full → rounded-lg</span>; sizes h-9/h-10/h-11 → h-8.5/h-9.5/h-10.5</li>
+            <li><span style="font-family:'Source Code Pro',monospace;font-size:12px">card.tsx</span> — <span style="font-family:'Source Code Pro',monospace;font-size:12px">rounded-2xl shadow-sm → rounded-[10px] shadow-none</span></li>
+            <li><span style="font-family:'Source Code Pro',monospace;font-size:12px">info-card.tsx</span> — retire the slate header band; title moves inline</li>
+            <li><span style="font-family:'Source Code Pro',monospace;font-size:12px">badge.tsx</span> — default variant fill <span style="font-family:'Source Code Pro',monospace;font-size:12px">bg-primary → bg-slate-100 text-slate-700</span>; add <span style="font-family:'Source Code Pro',monospace;font-size:12px">mono</span> variant for counts</li>
+            <li><span style="font-family:'Source Code Pro',monospace;font-size:12px">status-pill.tsx</span> — similarity variants replaced by <span style="font-family:'Source Code Pro',monospace;font-size:12px">&lt;ScoreBucket score /&gt;</span> (mono % + 4-bar); keep for legal status</li>
+            <li><span style="font-family:'Source Code Pro',monospace;font-size:12px">top-bar.tsx + sub-nav*</span> — replaced by <span style="font-family:'Source Code Pro',monospace;font-size:12px">app-rail.tsx</span> + 56px <span style="font-family:'Source Code Pro',monospace;font-size:12px">top-bar.tsx</span></li>
+            <li>AG Grid theme — <span style="font-family:'Source Code Pro',monospace;font-size:12px">themeQuartz.withParams</span>: rowHeight 44, headerHeight 36, fontFamily Urbanist, headers stay uppercase</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#1D7FB0;margin-bottom:8px">06 · Rules of thumb</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+        <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:18px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#2E9E63;margin-bottom:8px">Do</div>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:#3D4F66;line-height:1.95">
+            <li>Navy for actions, blue for state, aqua only on dark</li>
+            <li>Mono for every id, date, count and percentage</li>
+            <li>Oswald caps for section labels — 10–11px, wide tracking</li>
+            <li>Borders to separate; shadows to float (menus, drawers)</li>
+            <li>One accent moment per view (the gradient Refine CTA earns it)</li>
+          </ul>
+        </div>
+        <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:18px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:#B4232A;margin-bottom:8px">Don't</div>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:#3D4F66;line-height:1.95">
+            <li>White text on #46C0EC — anywhere, ever (2.1:1)</li>
+            <li>Pill-shaped action buttons in toolbars</li>
+            <li>Tinted card header bands (the old InfoCard pattern)</li>
+            <li>Red/green for anything that isn't legal status or destructive</li>
+            <li>Uppercase 14px Urbanist labels — that job moved to Oswald</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;border-top:1px solid #E3EAF2;padding-top:24px">
+      <a href="fiq-00-overview.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:9px;background:#1B3150;color:#fff;font-size:13.5px;font-weight:700" style-hover="background:#24397A">← Before / after overview</a>
+      <a href="fiq-01-libraries.dc.html" style="display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:9px;border:1px solid #D7E1EC;background:#fff;color:#14243D;font-size:13.5px;font-weight:600" style-hover="background:#F8FAFD">Open the clickable prototype</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 1000}}"></script>
+</body>
+</html>

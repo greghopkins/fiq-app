@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="assets/licons.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#F5F6F8}
+a{color:#1D7FB0;text-decoration:none}
+a:hover{color:#14406B}
+*{box-sizing:border-box}
+input,select,button{font-family:'Urbanist',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F5F6F8;font-family:'Urbanist',system-ui,sans-serif;color:#42424C;font-size:16px">
+  <div style="position:sticky;top:0;z-index:50;display:flex;flex-direction:column;height:96px;background:#374050;padding:0 16px;box-shadow:0 4px 6px rgba(0,0,0,0.12)" data-screen-label="Legacy admin shell">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:52px">
+      <div style="display:flex;flex:1;align-items:center;gap:12px">
+        <img src="assets/fiq-logo-icon-small.png" alt="Fiq Logo" style="width:30px;height:30px;object-fit:contain">
+        <img src="assets/fiq-logo.png" alt="FluidityIQ" style="height:26px;margin-top:6px;object-fit:contain">
+      </div>
+      <div style="width:40px;height:40px;border-radius:999px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#42424C;cursor:pointer">GH</div>
+    </div>
+    <div style="display:flex;flex:1;align-items:flex-end;gap:12px;overflow:hidden">
+      <a href="legacy-app.dc.html" style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:rgba(255,255,255,0.7);margin-bottom:10px" style-hover="color:#fff"><l-i n="arrow-left" s="14" c="rgba(255,255,255,0.7)"></l-i>Back to app</a>
+      <div style="width:1px;height:20px;background:rgba(255,255,255,0.2);margin-bottom:10px"></div>
+      <div style="display:flex;gap:16px">
+        <a href="#customers" style="{{ tCustomers }}"><l-i n="building-2" s="20" c="#fff"></l-i>Customers</a>
+        <a href="#overutilization" style="{{ tOver }}"><l-i n="users-round" s="20" c="#fff"></l-i>Overutilization</a>
+        <a href="#activity" style="{{ tActivity }}"><l-i n="bar-chart-3" s="20" c="#fff"></l-i>Activity</a>
+        <a href="#invoices" style="{{ tInvoices }}"><l-i n="receipt-text" s="20" c="#fff"></l-i>Unpaid Invoices</a>
+        <a href="#drafts" style="{{ tDrafts }}"><l-i n="file-pen" s="20" c="#fff"></l-i>Draft Invoices</a>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ isCustomers }}" hint-placeholder-val="{{ true }}">
+  <div style="padding:32px;display:flex;justify-content:center" data-screen-label="Legacy admin · Customers">
+    <div style="width:100%;max-width:1280px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:24px;font-weight:600">Customers</div>
+        <div style="display:flex;gap:8px">
+          <input placeholder="Filter organizations…" style="width:240px;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 12px;font-size:14px;background:#fff">
+          <button style="display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13.5px;font-weight:500;cursor:pointer" style-hover="background:#F1F5F9">Needs follow-up<l-i n="chevron-down" s="13" c="#64748B"></l-i></button>
+          <button style="height:40px;padding:0 16px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#3FADD4">Add customer</button>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:8px 16px 16px 16px;overflow-x:auto">
+        <table style="width:100%;min-width:1100px;border-collapse:collapse;font-size:13.5px">
+          <thead><tr style="border-bottom:1px solid #E2E8F0;color:#64748B;text-align:left">
+            <th style="padding:10px 8px;font-weight:600">Organization</th><th style="padding:10px 8px;font-weight:600">Plan</th><th style="padding:10px 8px;font-weight:600">Trial</th><th style="padding:10px 8px;font-weight:600">Billing</th><th style="padding:10px 8px;font-weight:600">Onboarding</th><th style="padding:10px 8px;font-weight:600">Invites</th><th style="padding:10px 8px;font-weight:600">Follow-up</th><th></th>
+          </tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #F1F5F9;background:rgba(70,192,236,0.1)"><td style="padding:10px 8px;font-weight:600">Hopkins IP Group</td><td style="padding:10px 8px">Unlimited (annual)</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#FEF3C7;color:#92400E">9 days left</span></td><td style="padding:10px 8px">Card on file</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#BBF7D0;color:#052E16">Complete</span></td><td style="padding:10px 8px">1 pending</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#FEF08A;color:#422006">Trial ending</span></td><td style="padding:10px 8px;text-align:right"><button style="width:32px;height:32px;border:none;border-radius:999px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="15" c="#42424C" f="#42424C"></l-i></button></td></tr>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Meridian Medical</td><td style="padding:10px 8px">Pay as you go</td><td style="padding:10px 8px;color:#94A3B8">—</td><td style="padding:10px 8px">Invoiced</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#BBF7D0;color:#052E16">Complete</span></td><td style="padding:10px 8px;color:#94A3B8">—</td><td style="padding:10px 8px;color:#94A3B8">—</td><td style="padding:10px 8px;text-align:right"><button style="width:32px;height:32px;border:none;border-radius:999px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="15" c="#42424C" f="#42424C"></l-i></button></td></tr>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Northstar Robotics</td><td style="padding:10px 8px">Unlimited (annual)</td><td style="padding:10px 8px;color:#94A3B8">—</td><td style="padding:10px 8px">Card on file</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#FEF08A;color:#422006">Step 3 of 4</span></td><td style="padding:10px 8px">4 pending</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#FECACA;color:#450A0A">Stalled onboarding</span></td><td style="padding:10px 8px;text-align:right"><button style="width:32px;height:32px;border:none;border-radius:999px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="15" c="#42424C" f="#42424C"></l-i></button></td></tr>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Verdant Ag Systems</td><td style="padding:10px 8px">Connected Apps</td><td style="padding:10px 8px;color:#94A3B8">—</td><td style="padding:10px 8px">Invoiced</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#BBF7D0;color:#052E16">Complete</span></td><td style="padding:10px 8px;color:#94A3B8">—</td><td style="padding:10px 8px;color:#94A3B8">—</td><td style="padding:10px 8px;text-align:right"><button style="width:32px;height:32px;border:none;border-radius:999px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="15" c="#42424C" f="#42424C"></l-i></button></td></tr>
+            <tr><td style="padding:10px 8px;font-weight:600;color:#94A3B8">Atlas Freight (hidden)</td><td style="padding:10px 8px;color:#94A3B8">Suspended</td><td style="padding:10px 8px;color:#94A3B8">—</td><td style="padding:10px 8px;color:#94A3B8">Past due</td><td style="padding:10px 8px;color:#94A3B8">Complete</td><td style="padding:10px 8px;color:#94A3B8">—</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#FECACA;color:#450A0A">Unpaid invoice</span></td><td style="padding:10px 8px;text-align:right"><button style="width:32px;height:32px;border:none;border-radius:999px;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center" style-hover="background:#F1F5F9"><l-i n="ellipsis" s="15" c="#42424C" f="#42424C"></l-i></button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isOver }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:32px;display:flex;justify-content:center" data-screen-label="Legacy admin · Overutilization">
+    <div style="width:100%;max-width:1280px;display:flex;flex-direction:column;gap:16px">
+      <div style="font-size:24px;font-weight:600">Overutilization</div>
+      <p style="margin:0;font-size:14px;color:#64748B">Organizations exceeding their plan's member limit.</p>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:8px 16px 16px 16px">
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+          <thead><tr style="border-bottom:1px solid #E2E8F0;color:#64748B;text-align:left"><th style="padding:10px 8px;font-weight:600">Organization</th><th style="padding:10px 8px;font-weight:600">Plan</th><th style="padding:10px 8px;font-weight:600">Seat limit</th><th style="padding:10px 8px;font-weight:600">Members</th><th style="padding:10px 8px;font-weight:600">Over by</th><th></th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Northstar Robotics</td><td style="padding:10px 8px">Unlimited (annual)</td><td style="padding:10px 8px">10</td><td style="padding:10px 8px">13</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#FECACA;color:#450A0A">+3</span></td><td style="padding:10px 8px;text-align:right"><button style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13px;cursor:pointer" style-hover="background:#F1F5F9">Adjust limit</button></td></tr>
+            <tr><td style="padding:10px 8px;font-weight:600">Meridian Medical</td><td style="padding:10px 8px">Pay as you go</td><td style="padding:10px 8px">5</td><td style="padding:10px 8px">6</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#FEF08A;color:#422006">+1</span></td><td style="padding:10px 8px;text-align:right"><button style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13px;cursor:pointer" style-hover="background:#F1F5F9">Adjust limit</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isActivity }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:32px;display:flex;justify-content:center" data-screen-label="Legacy admin · Activity">
+    <div style="width:100%;max-width:1280px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div style="font-size:24px;font-weight:600">Activity</div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 12px;font-size:14px;background:#fff">Last 30 days<l-i n="chevron-down" s="14" c="#64748B"></l-i></div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13.5px;color:#64748B"><span style="width:14px;height:14px;border-radius:4px;border:1px solid #CBD5E1;display:inline-block"></span>Connected apps</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13.5px;color:#64748B"><span style="width:14px;height:14px;border-radius:4px;border:1px solid #CBD5E1;display:inline-block"></span>Hidden orgs</label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:13.5px;color:#64748B"><span style="width:14px;height:14px;border-radius:4px;background:#46C0EC;display:inline-flex;align-items:center;justify-content:center"><l-i n="check" s="10" c="#fff"></l-i></span>Skip no-usage</label>
+          <button style="display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13.5px;font-weight:500;cursor:pointer" style-hover="background:#F1F5F9"><l-i n="download" s="14" c="#42424C"></l-i>Export CSV</button>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:8px 16px 16px 16px;overflow-x:auto">
+        <table style="width:100%;min-width:1100px;border-collapse:collapse;font-size:13.5px">
+          <thead><tr style="border-bottom:1px solid #E2E8F0;color:#64748B;text-align:left"><th style="padding:10px 8px;font-weight:600">Organization</th><th style="padding:10px 8px;font-weight:600">Active users</th><th style="padding:10px 8px;font-weight:600">Utility</th><th style="padding:10px 8px;font-weight:600">Design</th><th style="padding:10px 8px;font-weight:600">Portfolio</th><th style="padding:10px 8px;font-weight:600">Research</th><th style="padding:10px 8px;font-weight:600">Libraries</th><th style="padding:10px 8px;font-weight:600">Bookmarks</th><th style="padding:10px 8px;font-weight:600">Artifacts</th><th style="padding:10px 8px;font-weight:600;text-align:right">Est. spend</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Hopkins IP Group</td><td style="padding:10px 8px">4</td><td style="padding:10px 8px">14</td><td style="padding:10px 8px">6</td><td style="padding:10px 8px">2</td><td style="padding:10px 8px">9</td><td style="padding:10px 8px">4</td><td style="padding:10px 8px">45</td><td style="padding:10px 8px">7</td><td style="padding:10px 8px;text-align:right;font-family:'Source Code Pro',monospace">$2,755</td></tr>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Meridian Medical</td><td style="padding:10px 8px">6</td><td style="padding:10px 8px">22</td><td style="padding:10px 8px">0</td><td style="padding:10px 8px">4</td><td style="padding:10px 8px">11</td><td style="padding:10px 8px">7</td><td style="padding:10px 8px">88</td><td style="padding:10px 8px">19</td><td style="padding:10px 8px;text-align:right;font-family:'Source Code Pro',monospace">$3,485</td></tr>
+            <tr><td style="padding:10px 8px;font-weight:600">Northstar Robotics</td><td style="padding:10px 8px">9</td><td style="padding:10px 8px">31</td><td style="padding:10px 8px">12</td><td style="padding:10px 8px">1</td><td style="padding:10px 8px">17</td><td style="padding:10px 8px">6</td><td style="padding:10px 8px">134</td><td style="padding:10px 8px">23</td><td style="padding:10px 8px;text-align:right;font-family:'Source Code Pro',monospace">flat fee</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isInvoices }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:32px;display:flex;justify-content:center" data-screen-label="Legacy admin · Unpaid Invoices">
+    <div style="width:100%;max-width:1280px;display:flex;flex-direction:column;gap:16px">
+      <div style="font-size:24px;font-weight:600">Unpaid Invoices</div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:8px 16px 16px 16px">
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+          <thead><tr style="border-bottom:1px solid #E2E8F0;color:#64748B;text-align:left"><th style="padding:10px 8px;font-weight:600">Organization</th><th style="padding:10px 8px;font-weight:600">Invoice</th><th style="padding:10px 8px;font-weight:600">Issued</th><th style="padding:10px 8px;font-weight:600">Due</th><th style="padding:10px 8px;font-weight:600">Amount</th><th style="padding:10px 8px;font-weight:600">Status</th><th></th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Atlas Freight</td><td style="padding:10px 8px;font-family:'Source Code Pro',monospace;font-size:12.5px">FIQ-2026-0644</td><td style="padding:10px 8px">Jun 1, 2026</td><td style="padding:10px 8px">Jul 1, 2026</td><td style="padding:10px 8px;font-family:'Source Code Pro',monospace">$4,120.00</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#FECACA;color:#450A0A">50 days overdue</span></td><td style="padding:10px 8px;text-align:right"><button style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13px;cursor:pointer" style-hover="background:#F1F5F9">Update status</button></td></tr>
+            <tr><td style="padding:10px 8px;font-weight:600">Meridian Medical</td><td style="padding:10px 8px;font-family:'Source Code Pro',monospace;font-size:12.5px">FIQ-2026-0781</td><td style="padding:10px 8px">Aug 1, 2026</td><td style="padding:10px 8px">Aug 31, 2026</td><td style="padding:10px 8px;font-family:'Source Code Pro',monospace">$3,485.00</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#FEF08A;color:#422006">Open</span></td><td style="padding:10px 8px;text-align:right"><button style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13px;cursor:pointer" style-hover="background:#F1F5F9">Update status</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isDrafts }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:32px;display:flex;justify-content:center" data-screen-label="Legacy admin · Draft Invoices">
+    <div style="width:100%;max-width:1280px;display:flex;flex-direction:column;gap:16px">
+      <div style="font-size:24px;font-weight:600">Draft Invoices</div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:8px 16px 16px 16px">
+        <table style="width:100%;border-collapse:collapse;font-size:13.5px">
+          <thead><tr style="border-bottom:1px solid #E2E8F0;color:#64748B;text-align:left"><th style="padding:10px 8px;font-weight:600">Organization</th><th style="padding:10px 8px;font-weight:600">Period</th><th style="padding:10px 8px;font-weight:600">Line items</th><th style="padding:10px 8px;font-weight:600">Amount</th><th style="padding:10px 8px;font-weight:600">Finalizes</th><th></th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Hopkins IP Group</td><td style="padding:10px 8px">Aug 2026</td><td style="padding:10px 8px">20 searches · 2 portfolio · 9 research</td><td style="padding:10px 8px;font-family:'Source Code Pro',monospace">$2,755.00</td><td style="padding:10px 8px">Sep 1, 2026</td><td style="padding:10px 8px;text-align:right"><button style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13px;cursor:pointer" style-hover="background:#F1F5F9">Review</button></td></tr>
+            <tr><td style="padding:10px 8px;font-weight:600">Meridian Medical</td><td style="padding:10px 8px">Aug 2026</td><td style="padding:10px 8px">26 searches · 4 portfolio · 11 research</td><td style="padding:10px 8px;font-family:'Source Code Pro',monospace">$4,910.00</td><td style="padding:10px 8px">Sep 1, 2026</td><td style="padding:10px 8px;text-align:right"><button style="height:32px;padding:0 12px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:13px;cursor:pointer" style-hover="background:#F1F5F9">Review</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  state = { screen: 'customers' };
+  componentDidMount() {
+    const read = () => {
+      const h = (window.location.hash || '#customers').slice(1);
+      const valid = ['customers','overutilization','activity','invoices','drafts'];
+      this.setState({ screen: valid.indexOf(h) >= 0 ? h : 'customers' });
+      window.scrollTo(0, 0);
+    };
+    read();
+    window.addEventListener('hashchange', read);
+  }
+  renderVals() {
+    const s = this.state.screen;
+    const tab = (on) => 'display:flex;align-items:center;gap:8px;height:40px;padding:0 8px;color:#fff;font-size:15px;border-bottom:4px solid ' + (on ? '#46C0EC' : 'transparent') + ';transition:border-color .3s';
+    return {
+      isCustomers: s === 'customers', isOver: s === 'overutilization', isActivity: s === 'activity',
+      isInvoices: s === 'invoices', isDrafts: s === 'drafts',
+      tCustomers: tab(s === 'customers'), tOver: tab(s === 'overutilization'), tActivity: tab(s === 'activity'),
+      tInvoices: tab(s === 'invoices'), tDrafts: tab(s === 'drafts')
+    };
+  }
+}
+</script>
+</body>
+</html>

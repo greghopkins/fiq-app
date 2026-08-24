@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="assets/licons.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#F4F7FA}
+a{color:#1D7FB0;text-decoration:none}
+a:hover{color:#14406B}
+*{box-sizing:border-box}
+button,input{font-family:'Urbanist',system-ui,sans-serif}
+::selection{background:#BDE9FA}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F4F7FA;font-family:'Urbanist',system-ui,sans-serif;color:#14243D">
+
+  <div style="position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;background:#0F1C33;color:#C9D9EE;padding:8px 16px;font-size:12.5px">
+    <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#96F5F1">12 · Edge pages</span>
+    <a href="#noaccess" style="{{ pillNoaccess }}">No access</a>
+    <a href="#suspended" style="{{ pillSuspended }}">Suspended</a>
+    <a href="#popout" style="{{ pillPopout }}">Patent popout</a>
+    <span style="flex:1"></span>
+    <a href="fiq-00-overview.dc.html" style="color:#8FA5C4;font-size:12px" style-hover="color:#fff">← All screens</a>
+  </div>
+
+  <sc-if value="{{ isNoaccess }}" hint-placeholder-val="{{ true }}">
+  <div style="min-height:calc(100vh - 37px);display:flex;flex-direction:column" data-screen-label="Redesign · No access">
+    <header style="height:56px;flex-shrink:0;background:#fff;border-bottom:1px solid #E3EAF2;display:flex;align-items:center;gap:12px;padding:0 20px">
+      <img src="assets/fiq-logo-icon-small.png" alt="FluidityIQ" style="width:26px;height:26px;object-fit:contain">
+      <img src="assets/fiq-logo-black.png" alt="FluidityIQ" style="height:18px;object-fit:contain;opacity:0.85">
+      <span style="flex:1"></span>
+      <span style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#46C0EC,#24397A);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">SH</span>
+    </header>
+    <main style="flex:1;display:flex;align-items:center;justify-content:center;padding:24px">
+      <div style="width:100%;max-width:460px;background:#fff;border:1px solid #E3EAF2;border-radius:16px;box-shadow:0 10px 30px rgba(20,36,61,0.06);padding:36px;text-align:center">
+        <div style="width:56px;height:56px;border-radius:14px;background:rgba(70,192,236,0.12);display:flex;align-items:center;justify-content:center;margin:0 auto 18px auto"><l-i n="credit-card" s="26" c="#1D7FB0"></l-i></div>
+        <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6B7C95;margin-bottom:8px">Subscription required</div>
+        <h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-0.01em;color:#14243D">No active subscription</h1>
+        <p style="margin:10px 0 0 0;font-size:14.5px;color:#6B7C95;line-height:1.6">Your team's plan is inactive. Reactivate it to restore access for everyone — your libraries, searches, and bookmarks are safe and waiting.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:22px">
+          <button onClick="{{ recheck }}" style="height:42px;border:none;border-radius:10px;background:#1B3150;color:#fff;font-size:14px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#24397A"><span style="{{ recheckSpin }}"><l-i n="refresh-ccw" s="14" c="#fff"></l-i></span>{{ recheckLabel }}</button>
+          <a href="fiq-07-account.dc.html" style="height:42px;border:1px solid #D7E1EC;border-radius:10px;background:#fff;color:#14243D;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#F4F7FA">Manage subscription</a>
+        </div>
+        <sc-if value="{{ rechecked }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:14px;font-size:13px;color:#B4232A;background:#FDF1F1;border:1px solid #F2CBCD;border-radius:8px;padding:8px 12px">Still no active plan on this account. Ask your admin, or manage the subscription above.</div>
+        </sc-if>
+        <p style="margin:18px 0 0 0;font-size:12.5px;color:#8296AE">Member of a team? Your admin controls the plan — this page updates the moment they reactivate.</p>
+      </div>
+    </main>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isSuspended }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:calc(100vh - 37px);display:flex;flex-direction:column" data-screen-label="Redesign · Suspended">
+    <header style="height:56px;flex-shrink:0;background:#fff;border-bottom:1px solid #E3EAF2;display:flex;align-items:center;gap:12px;padding:0 20px">
+      <img src="assets/fiq-logo-icon-small.png" alt="FluidityIQ" style="width:26px;height:26px;object-fit:contain">
+      <img src="assets/fiq-logo-black.png" alt="FluidityIQ" style="height:18px;object-fit:contain;opacity:0.85">
+      <span style="flex:1"></span>
+      <span style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#46C0EC,#24397A);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">SH</span>
+    </header>
+    <main style="flex:1;display:flex;align-items:center;justify-content:center;padding:24px">
+      <div style="width:100%;max-width:460px;background:#fff;border:1px solid #E3EAF2;border-radius:16px;box-shadow:0 10px 30px rgba(20,36,61,0.06);padding:36px;text-align:center">
+        <div style="width:56px;height:56px;border-radius:14px;background:#FDF1F1;display:flex;align-items:center;justify-content:center;margin:0 auto 18px auto"><l-i n="pause" s="26" c="#B4232A"></l-i></div>
+        <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6B7C95;margin-bottom:8px">Account on hold</div>
+        <h1 style="margin:0;font-size:24px;font-weight:800;letter-spacing:-0.01em;color:#14243D">This workspace is suspended</h1>
+        <p style="margin:10px 0 0 0;font-size:14.5px;color:#6B7C95;line-height:1.6">Access was paused by FluidityIQ, usually over an unresolved invoice. Nothing has been deleted — settle up and everything comes right back.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:22px">
+          <a href="mailto:support@fluidityiq.com" style="height:42px;border:none;border-radius:10px;background:#1B3150;color:#fff;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#24397A">Contact support@fluidityiq.com</a>
+          <button onClick="{{ recheck }}" style="height:42px;border:1px solid #D7E1EC;border-radius:10px;background:#fff;color:#14243D;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px" style-hover="background:#F4F7FA"><span style="{{ recheckSpin }}"><l-i n="refresh-ccw" s="14" c="#14243D"></l-i></span>{{ recheckLabel }}</button>
+        </div>
+        <sc-if value="{{ rechecked }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:14px;font-size:13px;color:#B4232A;background:#FDF1F1;border:1px solid #F2CBCD;border-radius:8px;padding:8px 12px">Suspension is still in place. Support replies within one business day.</div>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isPopout }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:calc(100vh - 37px);background:#F4F7FA;display:flex;flex-direction:column" data-screen-label="Redesign · Patent popout window">
+    <div style="height:56px;flex-shrink:0;background:#fff;border-bottom:1px solid #E3EAF2;display:flex;align-items:center;gap:12px;padding:0 16px">
+      <button onClick="{{ navBack }}" style="{{ navBackStyle }}" title="Back through viewed patents"><l-i n="arrow-left" s="14" c="#14243D"></l-i></button>
+      <button onClick="{{ navFwd }}" style="{{ navFwdStyle }}" title="Forward"><l-i n="arrow-right" s="14" c="#14243D"></l-i></button>
+      <span style="font-family:'Source Code Pro',monospace;font-size:14px;font-weight:600;color:#14243D">{{ pat.id }}</span>
+      <span style="display:inline-flex;align-items:center;gap:7px">
+        <span style="font-family:'Source Code Pro',monospace;font-size:13px;font-weight:600;color:#14243D">{{ pat.score }}%</span>
+        <span style="display:inline-flex;gap:2px">
+          <span style="{{ pat.b1 }}"></span><span style="{{ pat.b2 }}"></span><span style="{{ pat.b3 }}"></span><span style="{{ pat.b4 }}"></span>
+        </span>
+        <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#6B7C95">{{ pat.bucket }}</span>
+      </span>
+      <sc-if value="{{ pat.arrived }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size:12px;color:#6B7C95;background:#EDF2F8;border-radius:6px;padding:3px 8px">via citation of <span style="font-family:'Source Code Pro',monospace;font-size:11px">{{ pat.arrivedFrom }}</span></span>
+      </sc-if>
+      <span style="flex:1"></span>
+      <button onClick="{{ toggleBookmark }}" style="width:34px;height:34px;border:1px solid #D7E1EC;border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer" title="Bookmark" style-hover="background:#F4F7FA"><l-i n="bookmark" s="15" c="#1B3150" f="{{ bmFill }}"></l-i></button>
+      <a href="https://patents.google.com" target="_blank" style="width:34px;height:34px;border:1px solid #D7E1EC;border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center" title="Open on Google Patents" style-hover="background:#F4F7FA"><l-i n="external-link" s="15" c="#14243D"></l-i></a>
+      <a href="fiq-04-results-utility.dc.html" style="width:34px;height:34px;border:1px solid #D7E1EC;border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center" title="Close popout — return to workspace" style-hover="background:#F4F7FA"><l-i n="x" s="15" c="#14243D"></l-i></a>
+    </div>
+    <div style="display:flex;gap:2px;background:#fff;border-bottom:1px solid #E3EAF2;padding:0 16px">
+      <button onClick="{{ secOverview }}" style="{{ tabOverview }}">Overview</button>
+      <button onClick="{{ secClaims }}" style="{{ tabClaims }}">Claims</button>
+      <button onClick="{{ secCitations }}" style="{{ tabCitations }}">Citations &amp; family</button>
+    </div>
+    <div style="flex:1;overflow-y:auto">
+      <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;padding:24px 20px;max-width:1160px">
+        <div>
+          <h2 style="margin:0 0 10px 0;font-size:19px;font-weight:800;line-height:1.35;letter-spacing:-0.01em;color:#14243D">{{ pat.title }}</h2>
+          <p style="margin:0 0 18px 0;font-size:14px;color:#6B7C95;line-height:1.65">{{ pat.abstract }}</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;margin-bottom:20px">
+            <div><div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8296AE;margin-bottom:2px">Assignee</div><span style="font-size:14px;font-weight:600">{{ pat.assignee }}</span></div>
+            <div><div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8296AE;margin-bottom:2px">Legal status</div><span style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600"><span style="width:7px;height:7px;border-radius:50%;background:#2E9E63"></span>Active</span></div>
+            <div><div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8296AE;margin-bottom:2px">Priority date</div><span style="font-family:'Source Code Pro',monospace;font-size:13px">{{ pat.priority }}</span></div>
+            <div><div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8296AE;margin-bottom:2px">Published</div><span style="font-family:'Source Code Pro',monospace;font-size:13px">{{ pat.published }}</span></div>
+            <div><div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8296AE;margin-bottom:2px">Group</div><span style="font-size:14px;font-weight:600">{{ pat.cluster }}</span></div>
+            <div><div style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#8296AE;margin-bottom:2px">Jurisdiction</div><span style="font-size:14px;font-weight:600">{{ pat.country }}</span></div>
+          </div>
+          <div style="border:1px solid #D9EDF8;background:#F2FAFE;border-radius:12px;padding:14px 16px">
+            <div style="display:flex;align-items:center;gap:6px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#1D7FB0;margin-bottom:6px"><l-i n="sparkles" s="12" c="#1D7FB0"></l-i>Comparison vs invention description</div>
+            <p style="margin:0;font-size:13.5px;line-height:1.6;color:#14243D">{{ pat.comparison }}</p>
+          </div>
+        </div>
+        <div>
+          <div style="border:1px solid #E3EAF2;border-radius:12px;height:290px;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:10px"><l-i n="image" s="48" c="#C6D3E2"></l-i></div>
+          <div style="display:flex;gap:8px">
+            <button style="width:60px;height:60px;border:2px solid #46C0EC;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><l-i n="image" s="18" c="#C6D3E2"></l-i></button>
+            <button style="width:60px;height:60px;border:1px solid #E3EAF2;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="border-color:#46C0EC"><l-i n="image" s="18" c="#C6D3E2"></l-i></button>
+            <button style="width:60px;height:60px;border:1px solid #E3EAF2;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="border-color:#46C0EC"><l-i n="image" s="18" c="#C6D3E2"></l-i></button>
+            <button style="width:60px;height:60px;border:1px solid #E3EAF2;border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer" style-hover="border-color:#46C0EC"><l-i n="image" s="18" c="#C6D3E2"></l-i></button>
+          </div>
+          <div style="margin-top:8px;font-size:12px;color:#8296AE">4 drawings · click to zoom</div>
+        </div>
+      </div>
+      </sc-if>
+      <sc-if value="{{ isClaims }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:24px 20px;max-width:820px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <span style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7C95">Independent claim 1</span>
+          <span style="font-size:12px;color:#8296AE">elements matched against your invention description are highlighted</span>
+        </div>
+        <p style="margin:0 0 20px 0;font-size:14.5px;line-height:1.8;color:#14243D;background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:18px 20px">A hydrofoil propulsion unit comprising: <mark style="background:#BDE9FA;padding:1px 4px;border-radius:4px">a strut-mounted pod housing an electric motor</mark>; <mark style="background:#BDE9FA;padding:1px 4px;border-radius:4px">a folding propeller coupled to the motor shaft</mark>; and <mark style="background:#FFE9A8;padding:1px 4px;border-radius:4px">a torque-vectoring controller configured to trim pitch via differential thrust</mark>, wherein the pod is detachable from the strut without tools.</p>
+        <div style="display:flex;align-items:center;gap:16px;font-size:12.5px;color:#6B7C95;margin-bottom:20px">
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:4px;background:#BDE9FA"></span>Matches your description</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:12px;height:12px;border-radius:4px;background:#FFE9A8"></span>Partially matches — review</span>
+        </div>
+        <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7C95;margin-bottom:10px">Dependent claims</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:10px;padding:12px 16px;font-size:13.5px;line-height:1.6;color:#3D4F66"><b>2.</b> The unit of claim 1, wherein the folding propeller comprises three blades of carbon-fiber composite.</div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:10px;padding:12px 16px;font-size:13.5px;line-height:1.6;color:#3D4F66"><b>3.</b> The unit of claim 1, wherein the controller limits thrust asymmetry to 12% at speeds above 18 knots.</div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:10px;padding:12px 16px;font-size:13.5px;line-height:1.6;color:#3D4F66"><b>4.</b> The unit of claim 1, further comprising a quick-release collar with a cam lock.</div>
+        </div>
+      </div>
+      </sc-if>
+      <sc-if value="{{ isCitations }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:24px 20px;max-width:1000px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+          <div>
+            <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7C95;margin-bottom:10px">Backward citations · 18</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <button onClick="{{ pushCitation }}" style="border:1px solid #D7E1EC;border-radius:8px;background:#fff;padding:4px 10px;font-family:'Source Code Pro',monospace;font-size:12px;color:#1D7FB0;cursor:pointer" style-hover="border-color:#46C0EC;background:#F2FAFE">US-10597123-B2</button>
+              <button onClick="{{ pushCitation }}" style="border:1px solid #D7E1EC;border-radius:8px;background:#fff;padding:4px 10px;font-family:'Source Code Pro',monospace;font-size:12px;color:#1D7FB0;cursor:pointer" style-hover="border-color:#46C0EC;background:#F2FAFE">US-9821846-B2</button>
+              <button onClick="{{ pushCitation }}" style="border:1px solid #D7E1EC;border-radius:8px;background:#fff;padding:4px 10px;font-family:'Source Code Pro',monospace;font-size:12px;color:#1D7FB0;cursor:pointer" style-hover="border-color:#46C0EC;background:#F2FAFE">EP-3421355-B1</button>
+              <button onClick="{{ pushCitation }}" style="border:1px solid #D7E1EC;border-radius:8px;background:#fff;padding:4px 10px;font-family:'Source Code Pro',monospace;font-size:12px;color:#1D7FB0;cursor:pointer" style-hover="border-color:#46C0EC;background:#F2FAFE">WO-2019/140276-A1</button>
+              <button onClick="{{ pushCitation }}" style="border:1px solid #D7E1EC;border-radius:8px;background:#fff;padding:4px 10px;font-family:'Source Code Pro',monospace;font-size:12px;color:#1D7FB0;cursor:pointer" style-hover="border-color:#46C0EC;background:#F2FAFE">US-10336412-B2</button>
+              <button style="border:1px dashed #D7E1EC;border-radius:8px;background:transparent;padding:4px 10px;font-size:12px;color:#6B7C95;cursor:pointer" style-hover="background:#EDF2F8">+13 more</button>
+            </div>
+            <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7C95;margin:20px 0 10px 0">Forward citations · 7</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <button onClick="{{ pushCitation }}" style="border:1px solid #D7E1EC;border-radius:8px;background:#fff;padding:4px 10px;font-family:'Source Code Pro',monospace;font-size:12px;color:#1D7FB0;cursor:pointer" style-hover="border-color:#46C0EC;background:#F2FAFE">US-2026/0041233-A1</button>
+              <button onClick="{{ pushCitation }}" style="border:1px solid #D7E1EC;border-radius:8px;background:#fff;padding:4px 10px;font-family:'Source Code Pro',monospace;font-size:12px;color:#1D7FB0;cursor:pointer" style-hover="border-color:#46C0EC;background:#F2FAFE">EP-4498221-A1</button>
+              <button style="border:1px dashed #D7E1EC;border-radius:8px;background:transparent;padding:4px 10px;font-size:12px;color:#6B7C95;cursor:pointer" style-hover="background:#EDF2F8">+5 more</button>
+            </div>
+            <p style="margin:16px 0 0 0;font-size:12.5px;color:#8296AE;line-height:1.5">Clicking a citation opens it in this window and pushes the current patent onto the back stack — the ← button walks you home.</p>
+          </div>
+          <div>
+            <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#6B7C95;margin-bottom:10px">Family</div>
+            <div style="background:#fff;border:1px solid #E3EAF2;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:0">
+              <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#6B7C95">WO-2021/044518-A1</span><span style="font-size:11.5px;color:#8296AE">priority filing</span></div>
+              <div style="width:1px;height:14px;background:#D7E1EC;margin-left:8px"></div>
+              <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Source Code Pro',monospace;font-size:12px;font-weight:700;color:#14243D;background:rgba(70,192,236,0.14);border-radius:6px;padding:2px 8px">US-11296550-B2</span><span style="font-size:11.5px;color:#8296AE">this patent</span></div>
+              <div style="width:1px;height:14px;background:#D7E1EC;margin-left:8px"></div>
+              <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#6B7C95">EP-4028316-B1</span><span style="font-size:11.5px;color:#8296AE">granted · EPO</span></div>
+              <div style="width:1px;height:14px;background:#D7E1EC;margin-left:8px"></div>
+              <div style="display:flex;align-items:center;gap:10px"><span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#6B7C95">JP-7412480-B2</span><span style="font-size:11.5px;color:#8296AE">granted · JPO</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1280, &quot;height&quot;: 860}}">
+class Component extends DCLogic {
+  state = { screen: 'noaccess', rechecked: false, checking: false, section: 'overview', bookmarked: true, navDepth: 0 };
+  componentDidMount() {
+    const read = () => {
+      const h = (window.location.hash || '#noaccess').slice(1);
+      const valid = ['noaccess', 'suspended', 'popout'];
+      this.setState({ screen: valid.indexOf(h) >= 0 ? h : 'noaccess', rechecked: false, checking: false });
+      window.scrollTo(0, 0);
+    };
+    read();
+    window.addEventListener('hashchange', read);
+  }
+  renderVals() {
+    const st = this.state;
+    const pill = (on) => 'padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;color:' + (on ? '#0F1C33' : '#C9D9EE') + ';background:' + (on ? '#96F5F1' : 'rgba(255,255,255,0.08)');
+    const secTab = (on) => 'border:none;background:transparent;padding:11px 12px;font-size:13.5px;font-weight:' + (on ? '700' : '500') + ';color:' + (on ? '#14243D' : '#6B7C95') + ';border-bottom:2px solid ' + (on ? '#46C0EC' : 'transparent') + ';cursor:pointer;margin-bottom:-1px';
+    const bucket = (i, active) => 'width:5px;height:' + (6 + i * 3) + 'px;border-radius:2px;background:' + (active ? '#1D7FB0' : '#D7E1EC') + ';align-self:flex-end';
+    const home = { id: 'US-11296550-B2', score: 92, bucket: 'High', title: 'Strut-mounted electric hydrofoil pod with folding propeller and torque-vectoring control', abstract: 'A propulsion unit for hydrofoil watercraft in which an electric motor pod mounts to the lifting strut via a tool-free quick-release collar. A folding three-blade propeller reduces drag when unpowered, and a torque-vectoring controller trims pitch through differential thrust between paired pods.', assignee: 'AquaDyne Marine', priority: '2021-09-03', published: '2024-04-16', cluster: 'Pod & strut integration', country: 'US', comparison: 'Strong overlap on the pod-on-strut architecture and folding propeller. Your disclosure\u2019s planetary reduction stage and sealed swap cartridge are NOT taught here \u2014 the torque-vectoring claim is only a partial match to your differential-trim logic.', arrived: st.navDepth > 0, arrivedFrom: 'US-11296550-B2' };
+    const cited = { id: 'US-10597123-B2', score: 61, bucket: 'Medium', title: 'Marine propulsion pod with quick-release strut interface', abstract: 'A propulsion pod for small watercraft having a strut interface with a cam-actuated release collar, permitting removal of the pod for transport and service without tools.', assignee: 'Torqeedo GmbH', priority: '2017-05-22', published: '2020-03-24', cluster: 'Pod & strut integration', country: 'US', comparison: 'Teaches the tool-free collar alone \u2014 no folding propeller, no torque vectoring. Relevant as secondary art against claim 4 only.', arrived: true, arrivedFrom: 'US-11296550-B2' };
+    const p = st.navDepth > 0 ? cited : home;
+    const scoreN = p.score;
+    const pat = Object.assign({}, p, {
+      b1: bucket(0, scoreN > 20), b2: bucket(1, scoreN > 45), b3: bucket(2, scoreN > 70), b4: bucket(3, scoreN > 88)
+    });
+    const navBtn = (en) => 'width:30px;height:30px;border:1px solid #D7E1EC;border-radius:8px;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:' + (en ? 'pointer' : 'default') + ';opacity:' + (en ? '1' : '0.35');
+    return {
+      isNoaccess: st.screen === 'noaccess', isSuspended: st.screen === 'suspended', isPopout: st.screen === 'popout',
+      pillNoaccess: pill(st.screen === 'noaccess'), pillSuspended: pill(st.screen === 'suspended'), pillPopout: pill(st.screen === 'popout'),
+      rechecked: st.rechecked,
+      recheckLabel: st.checking ? 'Checking access…' : 'Re-check access',
+      recheckSpin: st.checking ? 'display:inline-flex;animation:spin 1s linear infinite' : 'display:inline-flex',
+      recheck: () => {
+        this.setState({ checking: true, rechecked: false });
+        setTimeout(() => this.setState({ checking: false, rechecked: true }), 900);
+      },
+      isOverview: st.section === 'overview', isClaims: st.section === 'claims', isCitations: st.section === 'citations',
+      tabOverview: secTab(st.section === 'overview'), tabClaims: secTab(st.section === 'claims'), tabCitations: secTab(st.section === 'citations'),
+      secOverview: () => this.setState({ section: 'overview' }),
+      secClaims: () => this.setState({ section: 'claims' }),
+      secCitations: () => this.setState({ section: 'citations' }),
+      pat,
+      bmFill: st.bookmarked ? '#1B3150' : 'none',
+      toggleBookmark: () => this.setState(s => ({ bookmarked: !s.bookmarked })),
+      navBackStyle: navBtn(st.navDepth > 0), navFwdStyle: navBtn(false),
+      navBack: () => { if (this.state.navDepth > 0) this.setState({ navDepth: 0, section: 'overview' }); },
+      navFwd: () => {},
+      pushCitation: () => this.setState({ navDepth: 1, section: 'overview' })
+    };
+  }
+}
+</script>
+</body>
+</html>

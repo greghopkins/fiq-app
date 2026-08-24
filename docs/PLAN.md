@@ -6,7 +6,7 @@ screens → hardening), each gated on pixel parity with the `.dc.html` prototype
 
 ## Progress
 
-- [ ] M0 — Scaffold + spec vault
+- [x] M0 — Scaffold + spec vault
 - [ ] M1 — DAL + mock engine
 - [ ] M2 — Shell (rail, top bar, ⌘K, account menu)
 - [ ] M3 — Libraries home (fiq-01)

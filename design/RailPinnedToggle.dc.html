@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div style="position:relative">
+  <button onClick="{{ scrollDown }}" data-scroll-btn="1" data-tip="Scroll to bottom" style="position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:999px;background:rgba(11,22,40,0.92);border:1px solid rgba(255,255,255,0.16);color:#C9D9EE;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:7;padding:0" style-hover="background:#1B2A44;color:#fff">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>
+  </button>
+  <button onClick="{{ toggle }}" data-tip="Show only pinned libraries and searches" style="display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;border-radius:8px;border:none;background:transparent;color:#8FA5C4;font-family:'Urbanist',system-ui,sans-serif;font-size:12px;font-weight:600;cursor:pointer;text-align:left" style-hover="background:rgba(255,255,255,0.06);color:#C9D9EE">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M12 17v5"></path><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7h1a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v1a2 2 0 0 0 2 2h1z"></path></svg>
+    <span style="flex:1">Only show pinned</span>
+    <span style="{{ track }}"><span style="{{ knob }}"></span></span>
+  </button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 240, &quot;height&quot;: 60}}">
+class Component extends DCLogic {
+  on() {
+    try { return localStorage.getItem('fiq-rail-pinned-only') !== '0'; } catch (e) { return true; }
+  }
+  componentDidMount() {
+    this._sync = () => this.forceUpdate();
+    window.addEventListener('fiq-pins-changed', this._sync);
+    window.addEventListener('storage', this._sync);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('fiq-pins-changed', this._sync);
+    window.removeEventListener('storage', this._sync);
+  }
+  renderVals() {
+    const on = this.on();
+    return {
+      toggle: () => {
+        try { localStorage.setItem('fiq-rail-pinned-only', on ? '0' : '1'); } catch (e) {}
+        window.dispatchEvent(new CustomEvent('fiq-pins-changed'));
+      },
+      scrollDown: () => {
+        const nav = document.querySelector('aside[data-screen-label="Rail"] nav');
+        if (nav) nav.scrollTo({ top: nav.scrollHeight, behavior: 'smooth' });
+      },
+      track: 'position:relative;width:26px;height:14px;border-radius:999px;flex-shrink:0;transition:background 0.2s;background:' + (on ? '#46C0EC' : 'rgba(255,255,255,0.16)'),
+      knob: 'position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:999px;background:#fff;transition:transform 0.2s;transform:translateX(' + (on ? '12px' : '0px') + ')'
+    };
+  }
+}
+</script>
+</body>
+</html>

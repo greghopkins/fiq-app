@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#F4F7FA}
+a{color:#1D7FB0;text-decoration:none}
+a:hover{color:#14406B}
+*{box-sizing:border-box}
+::selection{background:#BDE9FA}
+</style>
+</helmet>
+<div style="display:flex;height:100vh;overflow:hidden;background:#F4F7FA;font-family:'Urbanist',system-ui,sans-serif;color:#14243D">
+  <div style="{{ railWrapStyle }}">
+    <div style="{{ railCollapsedLayer }}">
+      <dc-import name="RailCollapsed" active="account" hint-size="52px,100%" style="width:52px;height:100%"></dc-import>
+    </div>
+    <div style="{{ railExpandedLayer }}">
+  <aside data-screen-label="Rail" style="height:100%;width:236px;flex-shrink:0;background:#0F1C33;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:10px;padding:18px 18px 14px 18px">
+      <img src="assets/fiq-logo-icon-small.png" alt="FluidityIQ" style="width:26px;height:26px;object-fit:contain">
+      <img src="assets/fiq-logo.png" alt="FluidityIQ" style="height:20px;object-fit:contain">
+    </div>
+    <div style="padding:0 14px 6px 14px">
+      <button data-cmdk-trigger="1" style="display:flex;align-items:center;gap:8px;width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:8px 10px;color:#8FA5C4;font-family:'Urbanist',sans-serif;font-size:13px;cursor:pointer;text-align:left" style-hover="background:rgba(255,255,255,0.1);color:#C9D9EE">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <span style="flex:1">Jump to…</span>
+        <span style="font-family:'Source Code Pro',monospace;font-size:11px;color:#5D7397;border:1px solid rgba(255,255,255,0.14);border-radius:5px;padding:1px 5px">⌘K</span>
+      </button>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:8px 14px;display:flex;flex-direction:column;gap:2px">
+      <a href="fiq-01-libraries.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;color:#8FA5C4;font-size:12.5px;font-weight:600" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+        Back to libraries
+      </a>
+      <div style="font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#5D7397;padding:14px 10px 6px 10px">Account</div>
+      <button onClick="{{ goSettings }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:{{ nSettingsBg }};border:none;color:{{ nSettingsColor }};font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;box-shadow:{{ nSettingsShadow }}">Settings</button>
+      <div style="font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#5D7397;padding:14px 10px 6px 10px">Organization <span style="margin-left:4px;border:1px solid rgba(255,255,255,0.2);border-radius:5px;padding:0 5px;font-size:9px;letter-spacing:0.08em;color:#9CD9F2">Admin</span></div>
+      <button onClick="{{ goSubscription }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:{{ nSubBg }};border:none;color:{{ nSubColor }};font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;box-shadow:{{ nSubShadow }}">Subscription</button>
+      <button onClick="{{ goUsage }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:{{ nUsageBg }};border:none;color:{{ nUsageColor }};font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;box-shadow:{{ nUsageShadow }}">Current usage</button>
+      <button onClick="{{ goSpending }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:{{ nSpendBg }};border:none;color:{{ nSpendColor }};font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;box-shadow:{{ nSpendShadow }}">Library spending</button>
+      <button onClick="{{ goTeam }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:{{ nTeamBg }};border:none;color:{{ nTeamColor }};font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;box-shadow:{{ nTeamShadow }}">Team</button>
+      <button onClick="{{ goKeys }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:{{ nKeysBg }};border:none;color:{{ nKeysColor }};font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;box-shadow:{{ nKeysShadow }}">API keys</button>
+      <div style="font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#5D7397;padding:14px 10px 6px 10px">FluidityIQ staff</div>
+      <a href="fiq-08-admin.dc.html" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(150,245,241,0.07);border:1px solid rgba(150,245,241,0.16);color:#96F5F1;font-size:13px;font-weight:700">
+        Platform admin
+        <svg style="margin-left:auto" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+      </a>
+    </nav>
+    <div style="padding:8px 14px 6px 14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:1px">
+      <a href="mailto:support@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path></svg>Support</a>
+      <a href="mailto:feedback@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"></path><path d="M6 12h16"></path></svg>Feedback</a>
+    </div>
+    <div style="padding:2px 10px 10px 10px">
+      <dc-import name="AccountMenu" sub="Hopkins House · Admin" hint-size="100%,44px"></dc-import>
+    </div>
+  </aside>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header data-screen-label="Top bar" style="height:56px;flex-shrink:0;background:#FFFFFF;border-bottom:1px solid #E3EAF2;display:flex;align-items:center;gap:12px;padding:0 24px">
+      <button onClick="{{ toggleRail }}" title="Toggle sidebar (⌘B)" style="height:30px;margin-left:-24px;border:none;border-radius:0 999px 999px 0;background:#0F1C33;color:#C9D9EE;display:flex;align-items:center;padding:0 12px 0 10px;cursor:pointer;flex-shrink:0;box-shadow:0 2px 5px rgba(15,28,51,0.28),1px 0 3px rgba(15,28,51,0.16)" style-hover="background:linear-gradient(90deg,#0F1C33 0%,#1B2A44 55%);color:#fff;box-shadow:0 3px 7px rgba(15,28,51,0.4),1px 0 3px rgba(15,28,51,0.2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+      </button>
+      <span style="font-size:13.5px;font-weight:700">{{ sectionTitle }}</span>
+      <span style="display:inline-flex;align-items:center;gap:6px;border:1px solid #F1DFA4;background:#FDF6E3;color:#8A6D1F;border-radius:8px;padding:3px 10px;font-size:11.5px;font-weight:700;margin-left:auto">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        Trial · 9 days left
+      </span>
+      <button style="border:none;background:#14406B;color:#fff;border-radius:8px;padding:7px 14px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="background:#1B5488">Subscribe now</button>
+    </header>
+    <main style="flex:1;overflow-y:auto;padding:26px 30px 70px 30px">
+      <div style="max-width:880px;margin:0 auto">
+        <sc-if value="{{ onSettings }}" hint-placeholder-val="{{ true }}">
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:20px;margin-bottom:14px">
+            <div style="font-size:15px;font-weight:800;margin-bottom:14px">Profile</div>
+            <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
+              <span style="width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#46C0EC,#24397A);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff">SH</span>
+              <button style="border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:7px 12px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">Change photo</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+              <label style="display:block"><span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Full name</span><input value="Sam Hopkins" style="width:100%;border:1px solid #DCE4EE;border-radius:9px;padding:9px 12px;font-family:'Urbanist',sans-serif;font-size:13.5px;outline:none" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)"></label>
+              <label style="display:block"><span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Email</span><input value="sam@hopkins.house" disabled style="width:100%;border:1px solid #E9EEF5;border-radius:9px;padding:9px 12px;font-family:'Urbanist',sans-serif;font-size:13.5px;background:#F8FAFD;color:#6B7C95"></label>
+            </div>
+            <p style="margin:10px 0 0 0;font-size:12px;color:#8296AE">Sign-in and email verification are managed by your identity provider (WorkOS AuthKit).</p>
+          </div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:20px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <div>
+                <div style="font-size:15px;font-weight:800">Access &amp; entitlements</div>
+                <p style="margin:6px 0 0 0;font-size:12.5px;color:#6B7C95">Utility search · Design search · Portfolio · Research agent — granted by your organization's plan.</p>
+              </div>
+              <button style="border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:7px 12px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap" style-hover="background:#F5F8FB">Re-sync access</button>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onSubscription }}" hint-placeholder-val="{{ false }}">
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-bottom:14px">
+            <div style="background:linear-gradient(160deg,#14406B,#0F1C33);border-radius:14px;padding:20px;color:#fff">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#8FA5C4">Current plan</span>
+                <span style="border:1px solid rgba(150,245,241,0.4);background:rgba(150,245,241,0.12);color:#96F5F1;border-radius:6px;padding:1px 7px;font-size:10.5px;font-weight:700">Trialing</span>
+              </div>
+              <div style="margin-top:8px;font-size:22px;font-weight:800">Platform · Pay as you go</div>
+              <p style="margin:6px 0 0 0;font-size:12.5px;color:#C9D9EE;line-height:1.6">Metered per task. Trial converts to paid on <b style="font-family:'Source Code Pro',monospace">Aug 23, 2026</b> unless canceled.</p>
+              <div style="margin-top:14px;display:flex;gap:16px">
+                <span><span style="display:block;font-family:'Oswald',sans-serif;font-size:20px;color:#96F5F1">124</span><span style="font-size:11px;color:#8FA5C4">tasks this cycle</span></span>
+                <span><span style="display:block;font-family:'Oswald',sans-serif;font-size:20px;color:#96F5F1">$742</span><span style="font-size:11px;color:#8FA5C4">est. current invoice</span></span>
+                <span><span style="display:block;font-family:'Oswald',sans-serif;font-size:20px;color:#96F5F1">5</span><span style="font-size:11px;color:#8FA5C4">seats in use</span></span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:16px">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <span style="font-size:13px;font-weight:800">Payment method</span>
+                  <button style="border:none;background:transparent;color:#1D7FB0;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer">Update</button>
+                </div>
+                <div style="margin-top:10px;display:flex;align-items:center;gap:10px">
+                  <span style="border:1px solid #E3EAF2;border-radius:6px;padding:4px 8px;font-family:'Oswald',sans-serif;font-size:11px;color:#24397A">VISA</span>
+                  <span style="font-family:'Source Code Pro',monospace;font-size:12.5px;color:#3A4A63">•••• 4242 · exp 08/28</span>
+                </div>
+              </div>
+              <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:16px">
+                <div style="display:flex;align-items:center;justify-content:space-between">
+                  <span style="font-size:13px;font-weight:800">Billing email</span>
+                  <button style="border:none;background:transparent;color:#1D7FB0;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer">Edit</button>
+                </div>
+                <div style="margin-top:8px;font-size:12.5px;color:#3A4A63">finance@hopkins.house</div>
+              </div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:20px;margin-bottom:14px">
+            <div style="font-size:15px;font-weight:800;margin-bottom:4px">Plans</div>
+            <p style="margin:0 0 14px 0;font-size:12.5px;color:#6B7C95">Switch any time — changes prorate on the next invoice.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+              <div style="border:1.5px solid #46C0EC;border-radius:12px;padding:15px;background:#F7FCFE;position:relative">
+                <span style="position:absolute;top:-9px;left:14px;background:#46C0EC;color:#0F1C33;border-radius:6px;padding:1px 8px;font-size:10px;font-weight:800">CURRENT</span>
+                <div style="font-size:14px;font-weight:800">Platform</div>
+                <div style="margin-top:4px;font-size:12px;color:#6B7C95">Pay per task, no minimum</div>
+                <div style="margin-top:10px;font-family:'Oswald',sans-serif;font-size:20px">$4–12 <span style="font-family:Urbanist;font-size:11px;color:#8296AE">/ task by type</span></div>
+                <ul style="margin:10px 0 0 0;padding-left:16px;font-size:12px;color:#3A4A63;line-height:1.8"><li>All search types</li><li>Research agent</li><li>Unlimited libraries &amp; seats</li></ul>
+              </div>
+              <div style="border:1px solid #E3EAF2;border-radius:12px;padding:15px">
+                <div style="font-size:14px;font-weight:800">Unlimited</div>
+                <div style="margin-top:4px;font-size:12px;color:#6B7C95">Flat fee, all you can run</div>
+                <div style="margin-top:10px;font-family:'Oswald',sans-serif;font-size:20px">$1,950 <span style="font-family:Urbanist;font-size:11px;color:#8296AE">/ month</span></div>
+                <ul style="margin:10px 0 0 0;padding-left:16px;font-size:12px;color:#3A4A63;line-height:1.8"><li>Everything in Platform</li><li>No per-task metering</li><li>Priority queue</li></ul>
+                <button style="margin-top:12px;width:100%;border:1px solid #DCE4EE;background:#fff;color:#14406B;border-radius:8px;padding:7px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">Switch to Unlimited</button>
+              </div>
+              <div style="border:1px solid #E3EAF2;border-radius:12px;padding:15px">
+                <div style="font-size:14px;font-weight:800">Enterprise</div>
+                <div style="margin-top:4px;font-size:12px;color:#6B7C95">SSO, API, custom terms</div>
+                <div style="margin-top:10px;font-family:'Oswald',sans-serif;font-size:20px">Custom</div>
+                <ul style="margin:10px 0 0 0;padding-left:16px;font-size:12px;color:#3A4A63;line-height:1.8"><li>Connected Apps API</li><li>Invoice billing</li><li>Dedicated support</li></ul>
+                <button style="margin-top:12px;width:100%;border:1px solid #DCE4EE;background:#fff;color:#14406B;border-radius:8px;padding:7px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">Talk to sales</button>
+              </div>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:20px">
+            <div style="font-size:15px;font-weight:800;margin-bottom:10px">Invoices</div>
+            <sc-for list="{{ invoices }}" as="inv" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #EDF2F8">
+                <span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#3A4A63;width:90px">{{ inv.date }}</span>
+                <span style="font-size:12.5px;color:#6B7C95;flex:1">{{ inv.desc }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12.5px;font-weight:600;color:#14243D">{{ inv.amount }}</span>
+                <span style="border:1px solid {{ inv.pillBorder }};background:{{ inv.pillBg }};color:{{ inv.pillColor }};border-radius:6px;padding:1px 8px;font-size:10.5px;font-weight:700">{{ inv.status }}</span>
+                <a href="#" style="font-size:12px;font-weight:700">PDF</a>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onUsage }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <p style="margin:0;font-size:13px;color:#6B7C95;flex:1">Cycle <b style="font-family:'Source Code Pro',monospace;color:#14243D">Jul 23 – Aug 23</b> · metered per task on the Platform plan</p>
+            <span style="font-size:12.5px;color:#6B7C95">Est. invoice <b style="font-family:'Source Code Pro',monospace;color:#14243D">$742.00</b></span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px">
+            <sc-for list="{{ usageTiles }}" as="u" hint-placeholder-count="6">
+              <div style="background:#fff;border:1px solid #E3EAF2;border-radius:13px;padding:15px">
+                <div style="display:flex;align-items:center;gap:8px">
+                  <span style="width:30px;height:30px;border-radius:8px;background:{{ u.tileBg }};color:{{ u.tileColor }};display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:12px;font-weight:600">{{ u.glyph }}</span>
+                  <span style="font-size:13px;font-weight:800;flex:1">{{ u.name }}</span>
+                </div>
+                <div style="margin-top:10px;display:flex;align-items:baseline;gap:6px">
+                  <span style="font-family:'Oswald',sans-serif;font-size:24px;font-weight:500">{{ u.count }}</span>
+                  <span style="font-size:11.5px;color:#8296AE">{{ u.unit }}</span>
+                </div>
+                <div style="margin-top:6px;font-size:11.5px;color:#6B7C95">{{ u.price }} → <b style="font-family:'Source Code Pro',monospace;color:#14243D">{{ u.spend }}</b></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:20px">
+            <div style="font-size:15px;font-weight:800;margin-bottom:10px">Invoice preview</div>
+            <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:#3A4A63">
+              <span style="display:flex;justify-content:space-between"><span>Utility searches · 41 × $8.00</span><span style="font-family:'Source Code Pro',monospace">$328.00</span></span>
+              <span style="display:flex;justify-content:space-between"><span>Design searches · 22 × $6.00</span><span style="font-family:'Source Code Pro',monospace">$132.00</span></span>
+              <span style="display:flex;justify-content:space-between"><span>Research reports · 15 × $12.00</span><span style="font-family:'Source Code Pro',monospace">$180.00</span></span>
+              <span style="display:flex;justify-content:space-between"><span>Portfolio analyses · 8 × $9.00</span><span style="font-family:'Source Code Pro',monospace">$72.00</span></span>
+              <span style="display:flex;justify-content:space-between"><span>Novelty checks · 6 × $5.00</span><span style="font-family:'Source Code Pro',monospace">$30.00</span></span>
+              <span style="display:flex;justify-content:space-between;border-top:1px solid #EDF2F8;padding-top:8px;font-weight:800;color:#14243D"><span>Estimated total</span><span style="font-family:'Source Code Pro',monospace">$742.00</span></span>
+            </div>
+            <p style="margin:10px 0 0 0;font-size:11.5px;color:#8296AE">Trial usage is not billed if you cancel before Aug 23.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onSpending }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+            <p style="margin:0;font-size:13px;color:#6B7C95;flex:1">Where tasks were spent, by library. Admin &amp; finance roles only.</p>
+            <button style="display:flex;align-items:center;gap:6px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 12px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">Jul 23 – Aug 23 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <button style="border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 12px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">Export CSV</button>
+          </div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;overflow:hidden">
+            <div style="display:grid;grid-template-columns:1fr 110px 110px 130px;padding:10px 18px;background:#FBFCFE;border-bottom:1px solid #E3EAF2">
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Library</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">Tasks</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">Spend</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">Share</span>
+            </div>
+            <sc-for list="{{ spendRows }}" as="r" hint-placeholder-count="4">
+              <div style="display:grid;grid-template-columns:1fr 110px 110px 130px;padding:11px 18px;border-bottom:1px solid #EDF2F8;align-items:center">
+                <span style="font-size:13px;font-weight:700">{{ r.name }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12.5px;text-align:right">{{ r.tasks }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12.5px;text-align:right">{{ r.spend }}</span>
+                <span style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><span style="width:64px;height:5px;border-radius:3px;background:#EDF2F8;overflow:hidden"><span style="display:block;height:100%;width:{{ r.pct }};background:linear-gradient(90deg,#46C0EC,#24397A)"></span></span><span style="font-family:'Source Code Pro',monospace;font-size:11px;color:#6B7C95">{{ r.pct }}</span></span>
+              </div>
+            </sc-for>
+            <div style="display:grid;grid-template-columns:1fr 110px 110px 130px;padding:11px 18px;background:#FBFCFE">
+              <span style="font-size:13px;font-weight:800">Total</span>
+              <span style="font-family:'Source Code Pro',monospace;font-size:12.5px;font-weight:600;text-align:right">124</span>
+              <span style="font-family:'Source Code Pro',monospace;font-size:12.5px;font-weight:600;text-align:right">$742.00</span>
+              <span></span>
+            </div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onTeam }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:20px;margin-bottom:14px">
+            <div style="font-size:15px;font-weight:800;margin-bottom:12px">Organization</div>
+            <label style="display:block;max-width:360px"><span style="display:block;font-size:12.5px;font-weight:700;margin-bottom:6px">Team name</span><input value="Hopkins House IP" style="width:100%;border:1px solid #DCE4EE;border-radius:9px;padding:9px 12px;font-family:'Urbanist',sans-serif;font-size:13.5px;outline:none" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)"></label>
+          </div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:20px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+              <span style="font-size:15px;font-weight:800;flex:1">Members · 5</span>
+              <input placeholder="colleague@hopkins.house" style="width:230px;border:1px solid #DCE4EE;border-radius:9px;padding:8px 11px;font-family:'Urbanist',sans-serif;font-size:12.5px;outline:none" style-focus="border-color:#46C0EC;box-shadow:0 0 0 3px rgba(70,192,236,0.18)">
+              <button style="border:none;background:#14406B;color:#fff;border-radius:9px;padding:8px 14px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="background:#1B5488">Invite</button>
+            </div>
+            <sc-for list="{{ members }}" as="m" hint-placeholder-count="5">
+              <div style="display:grid;grid-template-columns:1fr 130px 110px 70px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #EDF2F8">
+                <span style="display:flex;align-items:center;gap:10px;min-width:0">
+                  <span style="width:30px;height:30px;border-radius:50%;background:{{ m.avatarBg }};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;flex-shrink:0">{{ m.initials }}</span>
+                  <span style="min-width:0"><span style="display:block;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.name }}</span><span style="display:block;font-size:11.5px;color:#8296AE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ m.email }}</span></span>
+                </span>
+                <button style="display:flex;align-items:center;justify-content:space-between;gap:6px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:5px 10px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:600;cursor:pointer" style-hover="background:#F5F8FB">{{ m.role }} <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+                <span style="border:1px solid {{ m.pillBorder }};background:{{ m.pillBg }};color:{{ m.pillColor }};border-radius:6px;padding:2px 8px;font-size:10.5px;font-weight:700;text-align:center">{{ m.status }}</span>
+                <button style="border:none;background:transparent;color:#8296AE;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer;text-align:right" style-hover="color:#E5484D">Remove</button>
+              </div>
+            </sc-for>
+            <p style="margin:12px 0 0 0;font-size:11.5px;color:#8296AE">Seats are free — you pay per task. Members can run searches; admins also manage billing and the team; finance sees spending.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onKeys }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;padding:20px">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+              <span style="font-size:15px;font-weight:800;flex:1">API keys · Connected Apps</span>
+              <button style="border:none;background:#14406B;color:#fff;border-radius:9px;padding:8px 14px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="background:#1B5488">Create key</button>
+            </div>
+            <p style="margin:0 0 14px 0;font-size:12.5px;color:#6B7C95">Server-to-server access for your own tools. Connected Apps usage is metered separately and never touches a library.</p>
+            <sc-for list="{{ apiKeys }}" as="k" hint-placeholder-count="2">
+              <div style="display:grid;grid-template-columns:1fr 220px 110px 70px;gap:10px;align-items:center;padding:11px 0;border-top:1px solid #EDF2F8">
+                <span><span style="display:block;font-size:13px;font-weight:700">{{ k.name }}</span><span style="display:block;font-size:11.5px;color:#8296AE">Created {{ k.created }}</span></span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#3A4A63">{{ k.masked }}</span>
+                <span style="font-size:11.5px;color:#6B7C95">Last used {{ k.lastUsed }}</span>
+                <button style="border:none;background:transparent;color:#8296AE;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer;text-align:right" style-hover="color:#E5484D">Revoke</button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+<dc-import name="CommandK" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}, &quot;section&quot;: {&quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;settings&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;options&quot;: [&quot;settings&quot;, &quot;subscription&quot;, &quot;usage&quot;, &quot;spending&quot;, &quot;team&quot;, &quot;keys&quot;], &quot;section&quot;: &quot;View&quot;}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    try { this.setState({ railCollapsed: localStorage.getItem('fiq-rail-collapsed') === '1' }); } catch (e) {}
+    this._onKey = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); this._toggleRail(); } };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); }
+  _toggleRail() {
+    this.setState((s) => {
+      const next = !s.railCollapsed;
+      try { localStorage.setItem('fiq-rail-collapsed', next ? '1' : '0'); } catch (e) {}
+      return { railCollapsed: next };
+    });
+  }
+  _railVals() {
+    const c = !!this.state.railCollapsed;
+    const layer = (w, on) => 'position:absolute;left:0;top:0;bottom:0;width:' + w + 'px;opacity:' + (on ? '1' : '0') + ';pointer-events:' + (on ? 'auto' : 'none') + ';transition:opacity .16s linear' + (on ? ' .06s' : '');
+    return {
+      railOpen: !c, railClosed: c,
+      railWrapStyle: 'position:relative;z-index:40;height:100%;flex-shrink:0;background:#0F1C33;width:' + (c ? 52 : 236) + 'px;transition:width .2s linear',
+      railExpandedLayer: layer(236, !c),
+      railCollapsedLayer: layer(52, c),
+      toggleRail: () => this._toggleRail(),
+      expandRail: () => this._toggleRail()
+    };
+  }
+  state = { section: null };
+  renderVals() {
+    const s = this.state.section ?? this.props.section ?? "settings";
+    const titles = { settings: "Settings", subscription: "Subscription", usage: "Current usage", spending: "Library spending", team: "Team", keys: "API keys" };
+    const nav = (on) => ({
+      bg: on ? "rgba(70,192,236,0.14)" : "transparent",
+      color: on ? "#EAF7FD" : "#9FB2CC",
+      shadow: on ? "inset 2px 0 0 #46C0EC" : "none"
+    });
+    const nSet = nav(s === "settings"), nSub = nav(s === "subscription"), nUse = nav(s === "usage"), nSpd = nav(s === "spending"), nTm = nav(s === "team"), nKey = nav(s === "keys");
+    const paid = { pillBg: "#EFFAF1", pillBorder: "#BCE5C5", pillColor: "#2E7D3A", status: "Paid" };
+    return { ...this._railVals(),
+      sectionTitle: "Account · " + titles[s],
+      onSettings: s === "settings", onSubscription: s === "subscription", onUsage: s === "usage", onSpending: s === "spending", onTeam: s === "team", onKeys: s === "keys",
+      nSettingsBg: nSet.bg, nSettingsColor: nSet.color, nSettingsShadow: nSet.shadow,
+      nSubBg: nSub.bg, nSubColor: nSub.color, nSubShadow: nSub.shadow,
+      nUsageBg: nUse.bg, nUsageColor: nUse.color, nUsageShadow: nUse.shadow,
+      nSpendBg: nSpd.bg, nSpendColor: nSpd.color, nSpendShadow: nSpd.shadow,
+      nTeamBg: nTm.bg, nTeamColor: nTm.color, nTeamShadow: nTm.shadow,
+      nKeysBg: nKey.bg, nKeysColor: nKey.color, nKeysShadow: nKey.shadow,
+      goSettings: () => this.setState({ section: "settings" }),
+      goSubscription: () => this.setState({ section: "subscription" }),
+      goUsage: () => this.setState({ section: "usage" }),
+      goSpending: () => this.setState({ section: "spending" }),
+      goTeam: () => this.setState({ section: "team" }),
+      goKeys: () => this.setState({ section: "keys" }),
+      invoices: [
+        { date: "Jul 23", desc: "Platform usage · Jun 23 – Jul 23 · 96 tasks", amount: "$588.00", ...paid },
+        { date: "Jun 23", desc: "Platform usage · May 23 – Jun 23 · 71 tasks", amount: "$433.00", ...paid },
+        { date: "May 23", desc: "Platform usage · Apr 23 – May 23 · 38 tasks", amount: "$226.00", ...paid }
+      ],
+      usageTiles: [
+        { name: "Utility searches", glyph: "UT", tileBg: "#EFF6FF", tileColor: "#1D4ED8", count: "41", unit: "runs", price: "$8.00 / run", spend: "$328.00" },
+        { name: "Design searches", glyph: "DS", tileBg: "#F5F3FF", tileColor: "#6D28D9", count: "22", unit: "runs", price: "$6.00 / run", spend: "$132.00" },
+        { name: "Research reports", glyph: "RA", tileBg: "#E3F5FC", tileColor: "#157FAC", count: "15", unit: "reports", price: "$12.00 / report", spend: "$180.00" },
+        { name: "Portfolio analyses", glyph: "PF", tileBg: "#ECFDF5", tileColor: "#047857", count: "8", unit: "runs", price: "$9.00 / run", spend: "$72.00" },
+        { name: "Novelty checks", glyph: "NV", tileBg: "#FDF6E3", tileColor: "#9A7B18", count: "6", unit: "checks", price: "$5.00 / check", spend: "$30.00" },
+        { name: "Connected Apps", glyph: "API", tileBg: "#F4F6F9", tileColor: "#3A4A63", count: "312", unit: "calls", price: "$0.00 · not enabled", spend: "$0.00" }
+      ],
+      spendRows: [
+        { name: "Hydrofoil Drive Systems", tasks: "58", spend: "$356.00", pct: "48%" },
+        { name: "AquaDyne Competitive Watch", tasks: "34", spend: "$202.00", pct: "27%" },
+        { name: "Bottle & Closure Designs", tasks: "19", spend: "$114.00", pct: "15%" },
+        { name: "Marine Sensor Arrays", tasks: "13", spend: "$70.00", pct: "10%" }
+      ],
+      members: [
+        { name: "Sam Hopkins", email: "sam@hopkins.house", initials: "SH", avatarBg: "linear-gradient(135deg,#46C0EC,#24397A)", role: "Admin", pillBg: "#EFFAF1", pillBorder: "#BCE5C5", pillColor: "#2E7D3A", status: "Active" },
+        { name: "Priya Natarajan", email: "priya@hopkins.house", initials: "PN", avatarBg: "#24397A", role: "Admin", pillBg: "#EFFAF1", pillBorder: "#BCE5C5", pillColor: "#2E7D3A", status: "Active" },
+        { name: "Diego Reyes", email: "diego@hopkins.house", initials: "DR", avatarBg: "#3699BE", role: "Member", pillBg: "#EFFAF1", pillBorder: "#BCE5C5", pillColor: "#2E7D3A", status: "Active" },
+        { name: "Mia Okafor", email: "mia@hopkins.house", initials: "MO", avatarBg: "#6D28D9", role: "Finance", pillBg: "#EFFAF1", pillBorder: "#BCE5C5", pillColor: "#2E7D3A", status: "Active" },
+        { name: "jordan@hopkins.house", email: "Invited Aug 9 · resend", initials: "J?", avatarBg: "#94A3B8", role: "Member", pillBg: "#FDF6E3", pillBorder: "#F1DFA4", pillColor: "#9A7B18", status: "Invited" }
+      ],
+      apiKeys: [
+        { name: "Docketing sync", created: "May 2026", masked: "fiq_live_••••••••3kR9", lastUsed: "2 h ago" },
+        { name: "BI warehouse pull", created: "Feb 2026", masked: "fiq_live_••••••••8mQ2", lastUsed: "Aug 11" }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#F4F7FA}
+a{color:#1D7FB0;text-decoration:none}
+a:hover{color:#14406B}
+*{box-sizing:border-box}
+::selection{background:#BDE9FA}
+</style>
+</helmet>
+<div style="display:flex;height:100vh;overflow:hidden;background:#F4F7FA;font-family:'Urbanist',system-ui,sans-serif;color:#14243D" onClick="{{ closeMenus }}">
+  <div style="{{ railWrapStyle }}">
+    <div style="{{ railCollapsedLayer }}">
+      <dc-import name="RailCollapsed" active="account" hint-size="52px,100%" style="width:52px;height:100%"></dc-import>
+    </div>
+    <div style="{{ railExpandedLayer }}">
+  <aside data-screen-label="Rail" style="height:100%;width:236px;flex-shrink:0;background:#101828;display:flex;flex-direction:column;border-right:1px solid rgba(150,245,241,0.1)">
+    <div style="display:flex;align-items:center;gap:10px;padding:18px 18px 10px 18px">
+      <img src="assets/fiq-logo-icon-small.png" alt="FluidityIQ" style="width:26px;height:26px;object-fit:contain">
+      <img src="assets/fiq-logo.png" alt="FluidityIQ" style="height:20px;object-fit:contain">
+    </div>
+    <div style="padding:0 14px 6px 14px">
+      <button data-cmdk-trigger="1" style="display:flex;align-items:center;gap:8px;width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:9px;padding:8px 10px;color:#8FA5C4;font-family:'Urbanist',sans-serif;font-size:13px;cursor:pointer;text-align:left" style-hover="background:rgba(255,255,255,0.1);color:#C9D9EE">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <span style="flex:1">Jump to…</span>
+        <span style="font-family:'Source Code Pro',monospace;font-size:11px;color:#5D7397;border:1px solid rgba(255,255,255,0.14);border-radius:5px;padding:1px 5px">⌘K</span>
+      </button>
+    </div>
+    <div style="margin:0 14px 8px 14px;border:1px solid rgba(150,245,241,0.25);background:rgba(150,245,241,0.08);border-radius:9px;padding:7px 10px;display:flex;align-items:center;gap:8px">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#96F5F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+      <span style="font-size:11.5px;font-weight:800;color:#96F5F1;letter-spacing:0.04em">PLATFORM ADMIN</span>
+    </div>
+    <nav style="flex:1;overflow-y:auto;padding:4px 14px;display:flex;flex-direction:column;gap:2px">
+      <a href="fiq-07-account.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:8px;color:#8FA5C4;font-size:12.5px;font-weight:600" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+        Back to my account
+      </a>
+      <div style="height:8px"></div>
+      <button onClick="{{ goCustomers }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:{{ nCustBg }};border:none;color:{{ nCustColor }};font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;box-shadow:{{ nCustShadow }}">Customers</button>
+      <button onClick="{{ goActivity }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:{{ nActBg }};border:none;color:{{ nActColor }};font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;box-shadow:{{ nActShadow }}">Activity</button>
+      <button onClick="{{ goUnpaid }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:{{ nUnpBg }};border:none;color:{{ nUnpColor }};font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;box-shadow:{{ nUnpShadow }}">
+        Unpaid invoices
+        <span style="margin-left:auto;background:#E5484D;color:#fff;border-radius:9px;padding:0 7px;font-family:'Source Code Pro',monospace;font-size:10.5px;font-weight:600">3</span>
+      </button>
+      <button onClick="{{ goDrafts }}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:{{ nDraBg }};border:none;color:{{ nDraColor }};font-family:'Urbanist',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;box-shadow:{{ nDraShadow }}">Draft invoices</button>
+    </nav>
+    <div style="padding:8px 14px 6px 14px;border-top:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:1px">
+      <a href="mailto:support@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><path d="m4.93 4.93 4.24 4.24"></path><path d="m14.83 9.17 4.24-4.24"></path><path d="m14.83 14.83 4.24 4.24"></path><path d="m9.17 14.83-4.24 4.24"></path></svg>Support</a>
+      <a href="mailto:feedback@fluidityiq.com" style="display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:8px;color:#9FB2CC;font-size:13px;font-weight:500" style-hover="background:rgba(255,255,255,0.06);color:#DCE8F7"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"></path><path d="M6 12h16"></path></svg>Feedback</a>
+    </div>
+    <div style="padding:2px 10px 10px 10px">
+      <dc-import name="AccountMenu" sub="FIQ staff" hint-size="100%,44px"></dc-import>
+    </div>
+  </aside>
+    </div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+    <header data-screen-label="Top bar" style="height:56px;flex-shrink:0;background:#FFFFFF;border-bottom:1px solid #E3EAF2;display:flex;align-items:center;gap:12px;padding:0 24px">
+      <button onClick="{{ toggleRail }}" title="Toggle sidebar (⌘B)" style="height:30px;margin-left:-24px;border:none;border-radius:0 999px 999px 0;background:#0F1C33;color:#C9D9EE;display:flex;align-items:center;padding:0 12px 0 10px;cursor:pointer;flex-shrink:0;box-shadow:0 2px 5px rgba(15,28,51,0.28),1px 0 3px rgba(15,28,51,0.16)" style-hover="background:linear-gradient(90deg,#0F1C33 0%,#1B2A44 55%);color:#fff;box-shadow:0 3px 7px rgba(15,28,51,0.4),1px 0 3px rgba(15,28,51,0.2)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M9 3v18"></path></svg>
+      </button>
+      <span style="font-size:13.5px;font-weight:700">{{ tabTitle }}</span>
+      <span style="flex:1"></span>
+      <sc-if value="{{ onCustomers }}" hint-placeholder-val="{{ true }}">
+        <button style="border:none;background:#14406B;color:#fff;border-radius:8px;padding:7px 14px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="background:#1B5488">+ Add customer</button>
+      </sc-if>
+      <sc-if value="{{ onActivity }}" hint-placeholder-val="{{ false }}">
+        <button style="border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:7px 12px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">Export CSV</button>
+      </sc-if>
+    </header>
+    <main style="flex:1;overflow-y:auto;padding:22px 26px 60px 26px">
+      <div style="max-width:1080px;margin:0 auto">
+        <sc-if value="{{ onCustomers }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+            <button style="display:flex;align-items:center;gap:5px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:600;cursor:pointer">Billing: All <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <button style="display:flex;align-items:center;gap:5px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:600;cursor:pointer">Trial: All <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <button style="display:flex;align-items:center;gap:5px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:600;cursor:pointer">Onboarding: All <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <button style="display:flex;align-items:center;gap:5px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:600;cursor:pointer">Partner: All <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <button onClick="{{ toggleFollowUp }}" style="display:flex;align-items:center;gap:6px;border:1px solid {{ fuBorder }};background:{{ fuBg }};color:{{ fuColor }};border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+              Needs follow-up
+            </button>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#6B7C95;cursor:pointer;margin-left:4px"><input type="checkbox" style="width:13px;height:13px;accent-color:#14406B">Show hidden</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#6B7C95;cursor:pointer"><input type="checkbox" style="width:13px;height:13px;accent-color:#14406B">Show suspended</label>
+            <button style="margin-left:auto;border:none;background:transparent;color:#6B7C95;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="color:#E5484D">Reset filters</button>
+          </div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;overflow:hidden">
+            <div style="display:grid;grid-template-columns:1.4fr 120px 120px 130px 120px 36px;padding:10px 18px;background:#FBFCFE;border-bottom:1px solid #E3EAF2;gap:8px">
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Organization</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Plan</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Trial</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Onboarding</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Invites</span>
+              <span></span>
+            </div>
+            <sc-for list="{{ customers }}" as="c" hint-placeholder-count="6">
+              <div style="position:relative;display:grid;grid-template-columns:1.4fr 120px 120px 130px 120px 36px;padding:11px 18px;border-bottom:1px solid #EDF2F8;gap:8px;align-items:center;background:{{ c.rowBg }}" style-hover="background:#F5FAFD">
+                <span style="min-width:0">
+                  <span style="display:flex;align-items:center;gap:7px"><span style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.org }}</span>
+                  <sc-if value="{{ c.followUp }}" hint-placeholder-val="{{ false }}"><span title="Needs follow-up" style="width:8px;height:8px;border-radius:50%;background:#E5484D;flex-shrink:0"></span></sc-if></span>
+                  <span style="display:block;margin-top:2px;font-size:11.5px;color:#8296AE">{{ c.meta }}</span>
+                </span>
+                <span style="font-size:12px;font-weight:600;color:#3A4A63">{{ c.plan }}</span>
+                <span style="border:1px solid {{ c.trialBorder }};background:{{ c.trialBg }};color:{{ c.trialColor }};border-radius:6px;padding:2px 8px;font-size:10.5px;font-weight:700;text-align:center;white-space:nowrap">{{ c.trial }}</span>
+                <span style="border:1px solid {{ c.obBorder }};background:{{ c.obBg }};color:{{ c.obColor }};border-radius:6px;padding:2px 8px;font-size:10.5px;font-weight:700;text-align:center;white-space:nowrap">{{ c.onboarding }}</span>
+                <span style="font-size:11.5px;color:#6B7C95;white-space:nowrap">{{ c.invites }}</span>
+                <button onClick="{{ c.toggleMenu }}" style="width:28px;height:28px;border:none;border-radius:7px;background:transparent;color:#8296AE;cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:#EDF2F8;color:#14243D">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                </button>
+                <sc-if value="{{ c.menuOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:absolute;top:42px;right:14px;z-index:30;background:#fff;border:1px solid #E3EAF2;border-radius:10px;box-shadow:0 10px 30px rgba(16,35,61,0.16);padding:5px;min-width:180px;display:flex;flex-direction:column">
+                    <button style="display:flex;align-items:center;gap:8px;width:100%;border:none;background:transparent;border-radius:6px;padding:6px 9px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:500;color:#14243D;cursor:pointer;text-align:left" style-hover="background:#F1F5F9"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7C95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M8 2v4"></path><path d="M16 2v4"></path><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M3 10h18"></path><path d="M12 14v4"></path><path d="M10 16h4"></path></svg>Extend trial…</button>
+                    <button style="display:flex;align-items:center;gap:8px;width:100%;border:none;background:transparent;border-radius:6px;padding:6px 9px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:500;color:#14243D;cursor:pointer;text-align:left" style-hover="background:#F1F5F9"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7C95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M2 21a8 8 0 0 1 13.292-6"></path><circle cx="10" cy="8" r="5"></circle><path d="M19 16v6"></path><path d="M22 19h-6"></path></svg>Add admin…</button>
+                    <button style="display:flex;align-items:center;gap:8px;width:100%;border:none;background:transparent;border-radius:6px;padding:6px 9px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:500;color:#14243D;cursor:pointer;text-align:left" style-hover="background:#F1F5F9"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7C95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"></path><path d="M6 12h16"></path></svg>Resend invite</button>
+                    <div style="height:1px;background:#EDF2F8;margin:4px 6px"></div>
+                    <button style="display:flex;align-items:center;gap:8px;width:100%;border:none;background:transparent;border-radius:6px;padding:6px 9px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:500;color:#14243D;cursor:pointer;text-align:left" style-hover="background:#F1F5F9"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6B7C95" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="m15 18-.722-3.25"></path><path d="M2 8a10.645 10.645 0 0 0 20 0"></path><path d="m20 15-1.726-2.05"></path><path d="m4 15 1.726-2.05"></path><path d="m9 18 .722-3.25"></path></svg>Hide from list</button>
+                    <button style="display:flex;align-items:center;gap:8px;width:100%;border:none;background:transparent;border-radius:6px;padding:6px 9px;font-family:'Urbanist',sans-serif;font-size:12.5px;font-weight:600;color:#E5484D;cursor:pointer;text-align:left" style-hover="background:#FEF1F1"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><rect x="14" y="4" width="4" height="16" rx="1"></rect><rect x="6" y="4" width="4" height="16" rx="1"></rect></svg>Suspend customer</button>
+                  </div>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onActivity }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+            <button style="display:flex;align-items:center;gap:5px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:600;cursor:pointer">Window: 30 days <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <button style="display:flex;align-items:center;gap:5px;border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:8px;padding:6px 11px;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:600;cursor:pointer">Roll up: Organization <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></button>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#6B7C95;cursor:pointer"><input type="checkbox" checked style="width:13px;height:13px;accent-color:#14406B">Include Connected Apps</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#6B7C95;cursor:pointer"><input type="checkbox" style="width:13px;height:13px;accent-color:#14406B">Show hidden</label>
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#6B7C95;cursor:pointer"><input type="checkbox" style="width:13px;height:13px;accent-color:#14406B">Show orgs with no usage</label>
+            <button style="margin-left:auto;border:none;background:transparent;color:#6B7C95;font-family:'Urbanist',sans-serif;font-size:12px;font-weight:700;cursor:pointer" style-hover="color:#E5484D">Reset</button>
+          </div>
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;overflow:hidden">
+            <div style="display:grid;grid-template-columns:1.5fr repeat(5,86px) 100px;padding:10px 18px;background:#FBFCFE;border-bottom:1px solid #E3EAF2;gap:8px">
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Organization</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">Utility</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">Design</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">Research</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">Portfolio</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">API</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">Total tasks</span>
+            </div>
+            <sc-for list="{{ activity }}" as="r" hint-placeholder-count="6">
+              <div style="display:grid;grid-template-columns:1.5fr repeat(5,86px) 100px;padding:11px 18px;border-bottom:1px solid #EDF2F8;gap:8px;align-items:center">
+                <span style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.org }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12px;text-align:right;color:#3A4A63">{{ r.utility }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12px;text-align:right;color:#3A4A63">{{ r.design }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12px;text-align:right;color:#3A4A63">{{ r.research }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12px;text-align:right;color:#3A4A63">{{ r.portfolio }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12px;text-align:right;color:#3A4A63">{{ r.api }}</span>
+                <span style="text-align:right"><span style="font-family:'Source Code Pro',monospace;font-size:12.5px;font-weight:600">{{ r.total }}</span><span style="display:block;margin-top:3px;height:4px;border-radius:2px;background:#EDF2F8;overflow:hidden"><span style="display:block;height:100%;width:{{ r.pct }};background:linear-gradient(90deg,#46C0EC,#24397A)"></span></span></span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onUnpaid }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;overflow:hidden">
+            <div style="display:grid;grid-template-columns:1.4fr 130px 110px 110px 110px 120px;padding:10px 18px;background:#FBFCFE;border-bottom:1px solid #E3EAF2;gap:8px">
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Organization</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Invoice</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">Amount</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Due</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Status</span>
+              <span></span>
+            </div>
+            <sc-for list="{{ unpaid }}" as="r" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:1.4fr 130px 110px 110px 110px 120px;padding:12px 18px;border-bottom:1px solid #EDF2F8;gap:8px;align-items:center">
+                <span style="font-size:13px;font-weight:700">{{ r.org }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#3A4A63">{{ r.number }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12.5px;font-weight:600;text-align:right">{{ r.amount }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#3A4A63">{{ r.due }}</span>
+                <span style="border:1px solid {{ r.pillBorder }};background:{{ r.pillBg }};color:{{ r.pillColor }};border-radius:6px;padding:2px 8px;font-size:10.5px;font-weight:700;text-align:center;white-space:nowrap">{{ r.status }}</span>
+                <span style="display:flex;gap:6px;justify-content:flex-end">
+                  <button style="border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:7px;padding:5px 10px;font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">Remind</button>
+                  <button style="border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:7px;padding:5px 10px;font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">Open</button>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ onDrafts }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px solid #E3EAF2;border-radius:14px;overflow:hidden">
+            <div style="display:grid;grid-template-columns:1.4fr 180px 110px 90px 130px;padding:10px 18px;background:#FBFCFE;border-bottom:1px solid #E3EAF2;gap:8px">
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Organization</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE">Period</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">Amount</span>
+              <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:#8296AE;text-align:right">Lines</span>
+              <span></span>
+            </div>
+            <sc-for list="{{ drafts }}" as="r" hint-placeholder-count="3">
+              <div style="display:grid;grid-template-columns:1.4fr 180px 110px 90px 130px;padding:12px 18px;border-bottom:1px solid #EDF2F8;gap:8px;align-items:center">
+                <span style="font-size:13px;font-weight:700">{{ r.org }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#3A4A63">{{ r.period }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12.5px;font-weight:600;text-align:right">{{ r.amount }}</span>
+                <span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#3A4A63;text-align:right">{{ r.lines }}</span>
+                <span style="display:flex;gap:6px;justify-content:flex-end">
+                  <button style="border:1px solid #DCE4EE;background:#fff;color:#3A4A63;border-radius:7px;padding:5px 10px;font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer" style-hover="background:#F5F8FB">Review</button>
+                  <button style="border:none;background:#14406B;color:#fff;border-radius:7px;padding:5px 10px;font-family:'Urbanist',sans-serif;font-size:11.5px;font-weight:700;cursor:pointer" style-hover="background:#1B5488">Finalize</button>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+          <p style="margin:12px 2px 0 2px;font-size:12px;color:#8296AE">Drafts finalize automatically 72 h after cycle close unless held.</p>
+        </sc-if>
+      </div>
+    </main>
+  </div>
+<dc-import name="CommandK" hint-size="1px,1px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    try { this.setState({ railCollapsed: localStorage.getItem('fiq-rail-collapsed') === '1' }); } catch (e) {}
+    this._onKey = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); this._toggleRail(); } };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); }
+  _toggleRail() {
+    this.setState((s) => {
+      const next = !s.railCollapsed;
+      try { localStorage.setItem('fiq-rail-collapsed', next ? '1' : '0'); } catch (e) {}
+      return { railCollapsed: next };
+    });
+  }
+  _railVals() {
+    const c = !!this.state.railCollapsed;
+    const layer = (w, on) => 'position:absolute;left:0;top:0;bottom:0;width:' + w + 'px;opacity:' + (on ? '1' : '0') + ';pointer-events:' + (on ? 'auto' : 'none') + ';transition:opacity .16s linear' + (on ? ' .06s' : '');
+    return {
+      railOpen: !c, railClosed: c,
+      railWrapStyle: 'position:relative;z-index:40;height:100%;flex-shrink:0;background:#101828;width:' + (c ? 52 : 236) + 'px;transition:width .2s linear',
+      railExpandedLayer: layer(236, !c),
+      railCollapsedLayer: layer(52, c),
+      toggleRail: () => this._toggleRail(),
+      expandRail: () => this._toggleRail()
+    };
+  }
+  state = { tab: "customers", menuFor: null, followUp: false };
+  customerRows = [
+    { id: 1, org: "Hopkins House IP", meta: "5 members · joined May 2026", plan: "Platform", trial: "9 days left", trialKind: "warn", onboarding: "Complete", obKind: "ok", invites: "0 pending", followUp: false },
+    { id: 2, org: "Nordfjord Marin AB", meta: "12 members · partner: Beacon IP", plan: "Unlimited", trial: "Converted", trialKind: "ok", onboarding: "Complete", obKind: "ok", invites: "1 pending", followUp: false },
+    { id: 3, org: "Castellan & Wu LLP", meta: "3 members · coupon LAUNCH25", plan: "Platform", trial: "Expired Jul 30", trialKind: "bad", onboarding: "Stalled at billing", obKind: "warn", invites: "2 dead", followUp: true },
+    { id: 4, org: "VoltMar Inc.", meta: "1 member · self-serve", plan: "Platform", trial: "22 days left", trialKind: "warn", onboarding: "Invite sent", obKind: "warn", invites: "1 pending", followUp: false },
+    { id: 5, org: "Beacon IP Consulting", meta: "Partner org · 28 members", plan: "Enterprise", trial: "—", trialKind: "ok", onboarding: "Complete", obKind: "ok", invites: "0 pending", followUp: false },
+    { id: 6, org: "Shorewind Legal", meta: "2 members · invoice billing", plan: "Platform", trial: "Converted", trialKind: "ok", onboarding: "Complete", obKind: "ok", invites: "0 pending", followUp: true }
+  ];
+  renderVals() {
+    const st = this.state;
+    const titles = { customers: "Customers", activity: "Activity", unpaid: "Unpaid invoices", drafts: "Draft invoices" };
+    const nav = (on) => ({ bg: on ? "rgba(150,245,241,0.12)" : "transparent", color: on ? "#D8FDFB" : "#9FB2CC", shadow: on ? "inset 2px 0 0 #96F5F1" : "none" });
+    const nC = nav(st.tab === "customers"), nA = nav(st.tab === "activity"), nU = nav(st.tab === "unpaid"), nD = nav(st.tab === "drafts");
+    const pill = (kind) => kind === "ok" ? { bg: "#EFFAF1", border: "#BCE5C5", color: "#2E7D3A" } : kind === "warn" ? { bg: "#FDF6E3", border: "#F1DFA4", color: "#9A7B18" } : { bg: "#FDF1F1", border: "#F2C6C8", color: "#B4494E" };
+    const shown = this.customerRows.filter((c) => !st.followUp || c.followUp);
+    return { ...this._railVals(),
+      tabTitle: "Platform admin · " + titles[st.tab],
+      onCustomers: st.tab === "customers", onActivity: st.tab === "activity", onUnpaid: st.tab === "unpaid", onDrafts: st.tab === "drafts",
+      nCustBg: nC.bg, nCustColor: nC.color, nCustShadow: nC.shadow,
+      nActBg: nA.bg, nActColor: nA.color, nActShadow: nA.shadow,
+      nUnpBg: nU.bg, nUnpColor: nU.color, nUnpShadow: nU.shadow,
+      nDraBg: nD.bg, nDraColor: nD.color, nDraShadow: nD.shadow,
+      fuBg: st.followUp ? "#FDF1F1" : "#fff", fuBorder: st.followUp ? "#F2C6C8" : "#DCE4EE", fuColor: st.followUp ? "#B4494E" : "#3A4A63",
+      customers: shown.map((c) => {
+        const t = pill(c.trialKind), o = pill(c.obKind);
+        return {
+          ...c,
+          trialBg: t.bg, trialBorder: t.border, trialColor: t.color,
+          obBg: o.bg, obBorder: o.border, obColor: o.color,
+          rowBg: c.followUp ? "#FFFDFA" : "#fff",
+          menuOpen: st.menuFor === c.id,
+          toggleMenu: (e) => { e.stopPropagation(); this.setState((s) => ({ menuFor: s.menuFor === c.id ? null : c.id })); }
+        };
+      }),
+      activity: [
+        { org: "Beacon IP Consulting", utility: "212", design: "84", research: "41", portfolio: "26", api: "1,204", total: "1,567", pct: "100%" },
+        { org: "Nordfjord Marin AB", utility: "148", design: "61", research: "38", portfolio: "19", api: "0", total: "266", pct: "17%" },
+        { org: "Hopkins House IP", utility: "41", design: "22", research: "15", portfolio: "8", api: "0", total: "86", pct: "6%" },
+        { org: "VoltMar Inc.", utility: "22", design: "31", research: "4", portfolio: "0", api: "0", total: "57", pct: "4%" },
+        { org: "Shorewind Legal", utility: "18", design: "2", research: "9", portfolio: "3", api: "0", total: "32", pct: "2%" },
+        { org: "Castellan & Wu LLP", utility: "0", design: "0", research: "0", portfolio: "0", api: "0", total: "0", pct: "0%" }
+      ],
+      unpaid: [
+        { org: "Castellan & Wu LLP", number: "INV-2417", amount: "$1,208.00", due: "Jul 15", status: "42 d overdue", pillBg: "#FDF1F1", pillBorder: "#F2C6C8", pillColor: "#B4494E" },
+        { org: "VoltMar Inc.", number: "INV-2431", amount: "$364.00", due: "Aug 1", status: "13 d overdue", pillBg: "#FDF6E3", pillBorder: "#F1DFA4", pillColor: "#9A7B18" },
+        { org: "Shorewind Legal", number: "INV-2436", amount: "$188.00", due: "Aug 12", status: "2 d overdue", pillBg: "#FDF6E3", pillBorder: "#F1DFA4", pillColor: "#9A7B18" }
+      ],
+      drafts: [
+        { org: "Hopkins House IP", period: "Jul 23 – Aug 23", amount: "$742.00", lines: "5" },
+        { org: "Nordfjord Marin AB", period: "Aug 1 – Aug 31", amount: "$2,180.00", lines: "9" },
+        { org: "VoltMar Inc.", period: "Aug 3 – Sep 3", amount: "$296.00", lines: "3" }
+      ],
+      goCustomers: () => this.setState({ tab: "customers" }),
+      goActivity: () => this.setState({ tab: "activity" }),
+      goUnpaid: () => this.setState({ tab: "unpaid" }),
+      goDrafts: () => this.setState({ tab: "drafts" }),
+      toggleFollowUp: () => this.setState((s) => ({ followUp: !s.followUp })),
+      closeMenus: () => { if (this.state.menuFor !== null) this.setState({ menuFor: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

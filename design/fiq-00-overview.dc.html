@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Oswald:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#0F1C33}
+a{color:#46C0EC;text-decoration:none}
+a:hover{color:#96F5F1}
+*{box-sizing:border-box}
+::selection{background:#BDE9FA;color:#0F1C33}
+</style>
+</helmet>
+<div style="min-height:100vh;background:radial-gradient(1200px 520px at 85% -12%,rgba(70,192,236,0.2),transparent 60%),#0F1C33;font-family:'Urbanist',system-ui,sans-serif;color:#DCE8F7;padding:44px 40px 80px 40px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <img src="assets/fiq-logo-icon-small.png" alt="FluidityIQ" style="width:34px;height:34px;object-fit:contain">
+      <img src="assets/fiq-logo.png" alt="FluidityIQ" style="height:24px;object-fit:contain">
+      <span style="margin-left:10px;border:1px solid rgba(150,245,241,0.35);background:rgba(150,245,241,0.1);color:#96F5F1;border-radius:8px;padding:3px 11px;font-size:12px;font-weight:800;letter-spacing:0.06em;white-space:nowrap">REDESIGN · BEFORE / AFTER</span>
+    </div>
+    <h1 style="margin:22px 0 0 0;font-size:32px;font-weight:800;color:#fff;letter-spacing:-0.01em;max-width:760px">Every screen of FluidityIQ — today's app beside its redesign.</h1>
+    <p style="margin:12px 0 0 0;font-size:15px;color:#9FB2CC;line-height:1.65;max-width:760px">Left card = the current app, recreated from <span style="font-family:'Source Code Pro',monospace;font-size:13px;color:#C9D9EE">fiq-frontend</span> source. Right card = the redesign, fully clickable. Click any card to open that screen full-size; the redesigned screens link to each other like the real product. Mock data differs by side on purpose — the comparison is structural. Handoff docs: <span style="font-family:'Source Code Pro',monospace;font-size:13px;color:#C9D9EE">HANDOFF.md</span> · <span style="font-family:'Source Code Pro',monospace;font-size:13px;color:#C9D9EE">API-CHANGES.md</span> in this project.</p>
+
+    <sc-for list="{{ pairs }}" as="p" hint-placeholder-count="3">
+      <div style="margin-top:44px">
+        <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">
+          <span style="font-family:'Source Code Pro',monospace;font-size:12px;color:#5D7397">{{ p.num }}</span>
+          <h2 style="margin:0;font-size:21px;font-weight:800;color:#fff">{{ p.title }}</h2>
+          <span style="font-size:13px;color:#9FB2CC">{{ p.change }}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:14px;align-items:start">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <span style="font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#8FA5C4;white-space:nowrap">Before · today</span>
+            </div>
+            <a href="{{ p.beforeHref }}" style="display:block;width:100%;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.14);background:#F8FAFC;position:relative" style-hover="border-color:rgba(150,245,241,0.6);box-shadow:0 14px 40px rgba(0,0,0,0.4)" title="Open the current-app recreation">
+              <span style="display:block;width:100%;padding-top:66%;position:relative">
+                <iframe src="{{ p.beforeHref }}" loading="lazy" scrolling="no" tabindex="-1" style="position:absolute;left:0;top:0;width:1440px;height:958px;border:0;transform:scale(0.4028);transform-origin:0 0;pointer-events:none" title="{{ p.title }} — before"></iframe>
+              </span>
+            </a>
+          </div>
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <span style="font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:0.16em;text-transform:uppercase;color:#96F5F1;white-space:nowrap">After · redesign</span>
+              <span style="font-size:11.5px;color:#5D7397;white-space:nowrap">clickable</span>
+            </div>
+            <a href="{{ p.afterHref }}" style="display:block;width:100%;border-radius:12px;overflow:hidden;border:1px solid rgba(70,192,236,0.45);background:#F4F7FA;position:relative" style-hover="border-color:#96F5F1;box-shadow:0 14px 40px rgba(0,0,0,0.4)" title="Open the redesigned prototype">
+              <span style="display:block;width:100%;padding-top:66%;position:relative">
+                <iframe src="{{ p.afterHref }}" loading="lazy" scrolling="no" tabindex="-1" style="position:absolute;left:0;top:0;width:1440px;height:958px;border:0;transform:scale(0.4028);transform-origin:0 0;pointer-events:none" title="{{ p.title }} — after"></iframe>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:12px;align-items:flex-start;flex-wrap:wrap">
+          <span style="flex-shrink:0;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#F0B429;border:1px solid rgba(240,180,41,0.35);background:rgba(240,180,41,0.08);border-radius:6px;padding:3px 8px;margin-top:1px">API</span>
+          <span style="font-size:13px;color:#C9D9EE;line-height:1.6;max-width:1000px">{{ p.api }}</span>
+        </div>
+        <sc-if value="{{ p.states }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap">
+            <span style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:#8FA5C4">More states</span>
+            <sc-for list="{{ p.states }}" as="st" hint-placeholder-count="2">
+              <a href="{{ st.href }}" style="border:1px solid rgba(150,245,241,0.3);background:rgba(150,245,241,0.06);color:#96F5F1;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:600" style-hover="background:rgba(150,245,241,0.16)">{{ st.label }}</a>
+            </sc-for>
+          </div>
+        </sc-if>
+      </div>
+    </sc-for>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:52px">
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:15px;padding:20px">
+        <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#96F5F1;margin-bottom:10px">Key UX moves</div>
+        <ul style="margin:0;padding-left:18px;font-size:13px;color:#C9D9EE;line-height:1.9">
+          <li>96px two-row dark header → 56px light bar + contextual dark rail (results gain ~15% vertical space)</li>
+          <li>Results / Groups / Research routes → one workspace with tabs; groups click-through filters the table</li>
+          <li>Patent popout → in-context drawer with prev/next; popout window kept for two-monitor workflows</li>
+          <li>Analytics = filters: every chart value toggles a removable chip</li>
+          <li>Task cost surfaced before every run (metered-plan trust)</li>
+          <li>⌘K jump across libraries, searches, and patents</li>
+        </ul>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:15px;padding:20px">
+        <div style="font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:#F0B429;margin-bottom:10px">API changes at a glance</div>
+        <ul style="margin:0;padding-left:18px;font-size:13px;color:#C9D9EE;line-height:1.9">
+          <li>One consolidated results payload: rows + assignee/jurisdiction/year/IPC aggregates</li>
+          <li>Clustering + artifact-processing status pushed over SSE, not polled</li>
+          <li>Patent detail split: eager overview, lazy claims/description/family per drawer tab</li>
+          <li>Lightweight <span style="font-family:'Source Code Pro',monospace;font-size:12px">/workspace-summary</span> for rail counts</li>
+          <li>Task-cost preview endpoint for the new-search composer</li>
+          <li>Full list with request/response sketches → <span style="font-family:'Source Code Pro',monospace;font-size:12px">API-CHANGES.md</span></li>
+        </ul>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:14px;flex-wrap:wrap">
+      <a href="fiq-13-design-language.dc.html" style="flex:1;min-width:300px;display:block;background:#fff;border-radius:15px;padding:18px;color:#14243D;border:2px solid #96F5F1" style-hover="transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,0.35)">
+        <span style="font-family:'Source Code Pro',monospace;font-size:11px;color:#8296AE">13 · rationale</span>
+        <span style="display:block;margin-top:4px;font-size:16px;font-weight:800">Design language — type, color, spacing</span>
+        <span style="display:block;margin-top:5px;font-size:12.5px;color:#6B7C95;line-height:1.55">Every recommended change to fonts, colors, sizes, radii and padding — old value → new value, with the reasoning. Written for handoff.</span>
+      </a>
+      <a href="fiq-12-edge-pages.dc.html" style="flex:1;min-width:300px;display:block;background:#fff;border-radius:15px;padding:18px;color:#14243D" style-hover="transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,0.35)">
+        <span style="font-family:'Source Code Pro',monospace;font-size:11px;color:#8296AE">12</span>
+        <span style="display:block;margin-top:4px;font-size:16px;font-weight:800">Edge pages</span>
+        <span style="display:block;margin-top:5px;font-size:12.5px;color:#6B7C95;line-height:1.55">No-access, suspended, and the standalone patent popout window — redesigned.</span>
+      </a>
+      <a href="fiq-09-onboarding.dc.html" style="flex:1;min-width:300px;display:block;background:#fff;border-radius:15px;padding:18px;color:#14243D" style-hover="transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,0.35)">
+        <span style="font-family:'Source Code Pro',monospace;font-size:11px;color:#8296AE">09</span>
+        <span style="display:block;margin-top:4px;font-size:16px;font-weight:800">Onboarding wizard</span>
+        <span style="display:block;margin-top:5px;font-size:12.5px;color:#6B7C95;line-height:1.55">Team → plan → billing → invite, with the partner variant.</span>
+      </a>
+    </div>
+    <p style="margin:26px 0 0 0;font-size:12.5px;color:#5D7397">Type: Urbanist · Oswald (labels &amp; numerals) · Source Code Pro (patent IDs). Palette: FIQ navy #24397A / brand blue #46C0EC / aqua #96F5F1 on ice #F4F7FA — from the existing token set, mapped to ShadCN CSS variables for handoff.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1360, &quot;height&quot;: 1000}}">
+class Component extends DCLogic {
+  renderVals() {
+    const pairs = [
+      { num: '01', title: 'Libraries home', change: 'card grid + chip soup → dense scannable rows with inline stats', beforeHref: 'legacy-app.dc.html#libraries', afterHref: 'fiq-01-libraries.dc.html', api: 'One GET /libraries call should return stats AND creator display names — today the client hydrates "Created by" via a second WorkOS lookup, which is why chips flash a spinner.', states: [{ label: 'First run — guided welcome', href: 'fiq-01-libraries.dc.html?first-run' }] },
+      { num: '02', title: 'Library workspace', change: 'Searches and the Innovation Library (artifacts + bookmarks) become sibling tabs in one workspace', beforeHref: 'legacy-app.dc.html#searches', afterHref: 'fiq-02-library.dc.html', api: 'New lightweight GET /libraries/{id}/summary for rail + tab counts (searches, artifacts, bookmarks, per-search result counts). Artifact processing status should push over SSE instead of the manual refresh button.', states: [{ label: 'Empty — inline creation', href: 'fiq-02-library.dc.html?view=empty' }, { label: 'No search entitlement', href: 'fiq-02-library.dc.html?view=no-entitlement' }] },
+      { num: '03', title: 'New search composer', change: 'three separate routes → one composer with a utility / design / portfolio type switcher', beforeHref: 'legacy-app.dc.html#newsearch', afterHref: 'fiq-03-new-search.dc.html', api: 'Unify POST /searches with a type discriminator (today: three shapes across pil_service). New GET /billing/task-cost?type=… powers the pre-run cost line — metered-plan trust depends on it.' },
+      { num: '04', title: 'Results workspace — utility & portfolio', change: 'grid + separate Groups page + popout → one workspace: cross-filtering analytics, groups as filters, patent drawer', beforeHref: 'legacy-app.dc.html#results', afterHref: 'fiq-04-results-utility.dc.html', api: 'Biggest change: one consolidated results payload returning rows + assignee/jurisdiction/year/IPC aggregates (replaces three client-side aggregations incl. the lazy IPCR fetch). Clustering status via SSE instead of polling. Patent detail splits: eager overview; claims/description/family lazy per drawer tab.', states: [{ label: 'Portfolio results page', href: 'fiq-10-results-portfolio.dc.html' }, { label: 'Search running — captive loading', href: 'fiq-04-results-utility.dc.html?running' }] },
+      { num: '05', title: 'Results workspace — design', change: 'compact-header page → same workspace shell; emphasis re-rank without a paid task; filters in a sheet', beforeHref: 'legacy-app.dc.html#design', afterHref: 'fiq-05-results-design.dc.html', api: 'No new endpoints — emphasis re-ranking stays client-side on cached embedding vectors (it is free today; keep it that way). Optional: server param for the bookmark filter so it survives deep links.', states: [{ label: 'Design run — captive loading', href: 'fiq-05-results-design.dc.html?running' }] },
+      { num: '06', title: 'Research agent', change: 'thread list + chat → sessions rail with cited answers and context toggles (results / bookmarks / artifacts)', beforeHref: 'legacy-app.dc.html#research', afterHref: 'fiq-06-research.dc.html', api: 'Thread list + run statuses over one SSE stream (today: 10s polling). Citation chips need a resolve endpoint (patent id → search-result row) so deep links can open the drawer with full context.', states: [{ label: 'Nothing to ground on', href: 'fiq-06-research.dc.html?ungrounded' }] },
+      { num: '07', title: 'Account center', change: 'six separate pages under a dark header → one screen with a left sub-nav', beforeHref: 'legacy-account.dc.html#settings', afterHref: 'fiq-07-account.dc.html', api: 'One GET /account/overview (plan, seats, usage, billing attention) replaces the per-card Stripe reads that make each tab load separately today.' },
+      { num: '08', title: 'Platform admin', change: 'five table pages → one console with tabs, follow-up triage kept', beforeHref: 'legacy-admin.dc.html#customers', afterHref: 'fiq-08-admin.dc.html', api: 'Note: production added an Overutilization tab (seat overuse) since the first redesign pass — carried into the redesign. CSV export should move server-side (today it assembles in the browser).' },
+      { num: '09', title: 'Onboarding', change: 'multi-page wizard → four steps with a live progress rail; partner variant preserved', beforeHref: 'legacy-account.dc.html#onboarding', afterHref: 'fiq-09-onboarding.dc.html', api: 'Unchanged endpoints. One addition: idempotent PATCH /onboarding/state so a refresh mid-wizard resumes exactly where the user left off.' },
+      { num: '10', title: 'Patent popout window', change: 'raw detail dump → structured overview / claims / citations with a navigation stack', beforeHref: 'legacy-app.dc.html#popout', afterHref: 'fiq-12-edge-pages.dc.html#popout', api: 'Same split-payload endpoints as the drawer (04). The popout syncs selection with the main window over BroadcastChannel — no API change.' },
+      { num: '11', title: 'No access & suspended', change: 'bare empty-states → branded gates that explain what happened and who can fix it', beforeHref: 'legacy-account.dc.html#noaccess', afterHref: 'fiq-12-edge-pages.dc.html#noaccess', api: 'Re-check button should hit a cheap GET /access/recheck that revalidates entitlements without a full session refresh.' }
+    ];
+    return { pairs };
+  }
+}
+</script>
+</body>
+</html>

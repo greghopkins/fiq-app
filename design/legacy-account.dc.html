@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="assets/licons.js"></script>
+<style>
+html,body{margin:0;padding:0;background:#F5F6F8}
+a{color:#1D7FB0;text-decoration:none}
+a:hover{color:#14406B}
+*{box-sizing:border-box}
+input,textarea,select,button{font-family:'Urbanist',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F5F6F8;font-family:'Urbanist',system-ui,sans-serif;color:#42424C;font-size:16px">
+
+  <sc-if value="{{ hasShell }}" hint-placeholder-val="{{ true }}">
+  <div style="position:sticky;top:0;z-index:50;display:flex;flex-direction:column;height:96px;background:#374050;padding:0 16px;box-shadow:0 4px 6px rgba(0,0,0,0.12)" data-screen-label="Legacy account shell">
+    <div style="display:flex;align-items:center;justify-content:space-between;height:52px">
+      <div style="display:flex;flex:1;align-items:center;gap:12px">
+        <img src="assets/fiq-logo-icon-small.png" alt="Fiq Logo" style="width:30px;height:30px;object-fit:contain">
+        <img src="assets/fiq-logo.png" alt="FluidityIQ" style="height:26px;margin-top:6px;object-fit:contain">
+      </div>
+      <div style="display:flex;flex-shrink:0;align-items:center;gap:16px">
+        <l-i n="bell" s="24" c="#8B95A5"></l-i>
+        <div style="width:40px;height:40px;border-radius:999px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#42424C;cursor:pointer">GH</div>
+      </div>
+    </div>
+    <div style="display:flex;flex:1;align-items:flex-end;gap:12px;overflow:hidden">
+      <a href="legacy-app.dc.html" style="display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:rgba(255,255,255,0.7);margin-bottom:10px" style-hover="color:#fff"><l-i n="arrow-left" s="14" c="rgba(255,255,255,0.7)"></l-i>Back to app</a>
+      <div style="width:1px;height:20px;background:rgba(255,255,255,0.2);margin-bottom:10px"></div>
+      <div style="display:flex;gap:16px">
+        <a href="#settings" style="{{ tSettings }}"><l-i n="user" s="20" c="#fff"></l-i>Settings</a>
+        <a href="#subscription" style="{{ tSubscription }}"><l-i n="credit-card" s="20" c="#fff"></l-i>Subscription</a>
+        <a href="#usage" style="{{ tUsage }}"><l-i n="bar-chart-3" s="20" c="#fff"></l-i>Current Usage</a>
+        <a href="#spending" style="{{ tSpending }}"><l-i n="circle-dollar-sign" s="20" c="#fff"></l-i>Library Spending</a>
+        <a href="#team" style="{{ tTeam }}"><l-i n="users" s="20" c="#fff"></l-i>Team</a>
+        <a href="#apikeys" style="{{ tApikeys }}"><l-i n="key-round" s="20" c="#fff"></l-i>API Keys</a>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ true }}">
+  <div style="padding:32px;display:flex;justify-content:center" data-screen-label="Legacy · Account settings">
+    <div style="width:100%;max-width:720px;display:flex;flex-direction:column;gap:24px">
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05)">
+        <div style="padding:24px 24px 0 24px;font-size:24px;font-weight:600;letter-spacing:-0.01em">Profile</div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <div><label style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">First name</label><input value="Greg" style="width:100%;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 12px;font-size:14px"></div>
+            <div><label style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">Last name</label><input value="Hopkins" style="width:100%;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 12px;font-size:14px"></div>
+          </div>
+          <div><label style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">Email</label><input value="greg@hopkins.house" disabled style="width:100%;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 12px;font-size:14px;background:#F8FAFC;color:#64748B"></div>
+          <div><button style="display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#3FADD4">Save changes</button></div>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05)">
+        <div style="padding:24px 24px 0 24px;font-size:24px;font-weight:600;letter-spacing:-0.01em">Security</div>
+        <div style="padding:24px;display:flex;align-items:center;justify-content:space-between">
+          <div><div style="font-size:14px;font-weight:600">Password</div><div style="font-size:13px;color:#64748B">Managed by WorkOS AuthKit. You'll be redirected to update it.</div></div>
+          <button style="display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#F1F5F9">Change password</button>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05)">
+        <div style="padding:24px 24px 0 24px;font-size:24px;font-weight:600;letter-spacing:-0.01em">Active sessions</div>
+        <div style="padding:24px;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid #F1F5F9;border-radius:10px;padding:12px 16px">
+            <div><div style="font-size:14px;font-weight:600">Chrome on macOS · Pittsburgh, PA</div><div style="font-size:13px;color:#64748B">Current session · started Aug 20, 2026</div></div>
+            <span style="border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600;background:#BBF7D0;color:#052E16">This device</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid #F1F5F9;border-radius:10px;padding:12px 16px">
+            <div><div style="font-size:14px;font-weight:600">Safari on iOS · Pittsburgh, PA</div><div style="font-size:13px;color:#64748B">Last active Aug 17, 2026</div></div>
+            <button style="border:none;background:transparent;font-size:13px;color:#DC2626;cursor:pointer;padding:4px 8px;border-radius:6px" style-hover="background:#FEE2E2">Revoke</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isSubscription }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:32px;display:flex;justify-content:center" data-screen-label="Legacy · Subscription">
+    <div style="width:100%;max-width:1100px;display:flex;flex-direction:column;gap:24px">
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,0.05);padding:24px">
+        <div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600"><l-i n="credit-card" s="18" c="#24397A"></l-i>Current plan<span style="margin-left:4px;border-radius:999px;border:1px solid #FBBF24;background:#FEF3C7;color:#92400E;padding:2px 10px;font-size:12px;font-weight:600">Trial · 9 days left</span></div>
+        <div style="display:flex;align-items:baseline;gap:12px;margin-top:12px"><span style="font-size:28px;font-weight:700;color:#1B3150">FluidityIQ Platform — Unlimited</span><span style="font-size:14px;color:#64748B">$3,500 / month · billed annually</span></div>
+        <p style="margin:10px 0 0 0;font-size:14px;color:#64748B">Unlimited utility &amp; design searches, classification grouping, and Deep Research Agent for up to 10 members.</p>
+        <div style="display:flex;gap:12px;margin-top:16px">
+          <button style="display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#3FADD4">Subscribe now</button>
+          <button style="display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#F1F5F9">Compare plans</button>
+        </div>
+      </div>
+      <div>
+        <h2 style="margin:0 0 4px 0;font-size:20px;font-weight:600;letter-spacing:-0.01em">Choose your subscriptions</h2>
+        <div style="font-size:16px;font-weight:600;margin:16px 0 8px 0;color:#1B3150">FluidityIQ Platform</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px">
+            <div style="font-size:18px;font-weight:600">Pay as you go</div>
+            <div style="margin:8px 0;font-size:26px;font-weight:700;color:#1B3150">$500<span style="font-size:14px;font-weight:500;color:#64748B"> / month + usage</span></div>
+            <ul style="margin:12px 0 16px 0;padding-left:18px;font-size:14px;color:#64748B;line-height:1.9">
+              <li>$95 per patent or design search</li>
+              <li>$225 per portfolio search</li>
+              <li>$45 per Deep Research thread</li>
+              <li>Per-library spending reports</li>
+            </ul>
+            <button style="width:100%;height:40px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#F1F5F9">Select</button>
+          </div>
+          <div style="background:#fff;border:2px solid #46C0EC;border-radius:16px;padding:24px;position:relative">
+            <span style="position:absolute;top:-10px;right:16px;background:#46C0EC;color:#fff;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;letter-spacing:0.04em">CURRENT TRIAL</span>
+            <div style="font-size:18px;font-weight:600">Unlimited</div>
+            <div style="margin:8px 0;font-size:26px;font-weight:700;color:#1B3150">$3,500<span style="font-size:14px;font-weight:500;color:#64748B"> / month, annual</span></div>
+            <ul style="margin:12px 0 16px 0;padding-left:18px;font-size:14px;color:#64748B;line-height:1.9">
+              <li>Unlimited searches, all types</li>
+              <li>Unlimited Deep Research threads</li>
+              <li>Up to 10 members</li>
+              <li>Priority support</li>
+            </ul>
+            <button style="width:100%;height:40px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#3FADD4">Subscribe</button>
+          </div>
+        </div>
+        <div style="font-size:16px;font-weight:600;margin:20px 0 8px 0;color:#1B3150">FluidityIQ Connected Apps</div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+          <div><div style="font-size:18px;font-weight:600">Connected Apps</div><p style="margin:6px 0 0 0;font-size:14px;color:#64748B">API access for semantic search and novelty reports from your own tools. Metered per call.</p></div>
+          <button style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;cursor:pointer;flex-shrink:0" style-hover="background:#F1F5F9">Contact sales</button>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;margin-bottom:12px"><l-i n="credit-card" s="17" c="#24397A"></l-i>Payment method</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid #F1F5F9;border-radius:10px;padding:12px 16px">
+            <div style="display:flex;align-items:center;gap:12px"><span style="font-family:'Source Code Pro',monospace;font-size:13px">VISA •••• 4242</span><span style="font-size:13px;color:#64748B">Expires 11/28</span></div>
+            <button style="border:none;background:transparent;font-size:13px;color:#1D7FB0;cursor:pointer">Update</button>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;margin-bottom:12px"><l-i n="receipt-text" s="17" c="#24397A"></l-i>Billing email</div>
+          <div style="display:flex;gap:8px"><input value="ap@hopkins.house" style="flex:1;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 12px;font-size:14px"><button style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#F1F5F9">Save</button></div>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px">
+        <div style="font-size:24px;font-weight:600;margin-bottom:16px">Invoices</div>
+        <table style="width:100%;border-collapse:collapse;font-size:14px">
+          <thead><tr style="border-bottom:1px solid #E2E8F0;color:#64748B;text-align:left"><th style="padding:8px 8px;font-weight:600">Date</th><th style="padding:8px 8px;font-weight:600">Number</th><th style="padding:8px 8px;font-weight:600">Amount</th><th style="padding:8px 8px;font-weight:600">Status</th><th></th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px">Aug 1, 2026</td><td style="padding:10px 8px;font-family:'Source Code Pro',monospace;font-size:12.5px">FIQ-2026-0812</td><td style="padding:10px 8px">$0.00</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#BBF7D0;color:#052E16">Trial</span></td><td style="padding:10px 8px;text-align:right"><a href="#subscription" style="font-size:13px">PDF</a></td></tr>
+            <tr><td style="padding:10px 8px">Jul 1, 2026</td><td style="padding:10px 8px;font-family:'Source Code Pro',monospace;font-size:12.5px">FIQ-2026-0703</td><td style="padding:10px 8px">$0.00</td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#BBF7D0;color:#052E16">Trial</span></td><td style="padding:10px 8px;text-align:right"><a href="#subscription" style="font-size:13px">PDF</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isUsage }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:32px;display:flex;justify-content:center" data-screen-label="Legacy · Current Usage">
+    <div style="width:100%;max-width:1100px;display:flex;flex-direction:column;gap:24px">
+      <div style="font-size:24px;font-weight:600">Current Usage</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B"><l-i n="search" s="14" c="#64748B"></l-i>Utility searches</div><div style="font-size:30px;font-weight:700;margin-top:8px;color:#1B3150">14</div><div style="font-size:13px;color:#64748B">this billing period</div></div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B"><l-i n="image" s="14" c="#64748B"></l-i>Design searches</div><div style="font-size:30px;font-weight:700;margin-top:8px;color:#1B3150">6</div><div style="font-size:13px;color:#64748B">this billing period</div></div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B"><l-i n="briefcase" s="14" c="#64748B"></l-i>Portfolio searches</div><div style="font-size:30px;font-weight:700;margin-top:8px;color:#1B3150">2</div><div style="font-size:13px;color:#64748B">this billing period</div></div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B"><l-i n="book-open-text" s="14" c="#64748B"></l-i>Research threads</div><div style="font-size:30px;font-weight:700;margin-top:8px;color:#1B3150">9</div><div style="font-size:13px;color:#64748B">this billing period</div></div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B"><l-i n="sparkles" s="14" c="#64748B"></l-i>Novelty reports</div><div style="font-size:30px;font-weight:700;margin-top:8px;color:#1B3150">0</div><div style="font-size:13px;color:#64748B">Connected Apps</div></div>
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:20px"><div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#64748B"><l-i n="hash" s="14" c="#64748B"></l-i>Semantic searches</div><div style="font-size:30px;font-weight:700;margin-top:8px;color:#1B3150">0</div><div style="font-size:13px;color:#64748B">Connected Apps</div></div>
+      </div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px">
+        <div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;margin-bottom:6px"><l-i n="receipt-text" s="17" c="#24397A"></l-i>Invoice preview</div>
+        <p style="margin:0 0 12px 0;font-size:13px;color:#64748B">Unlimited plan — usage does not affect this period's invoice.</p>
+        <div style="display:flex;justify-content:space-between;border-top:1px solid #F1F5F9;padding-top:12px;font-size:14px"><span>FluidityIQ Platform — Unlimited (annual)</span><span style="font-family:'Source Code Pro',monospace">$3,500.00</span></div>
+        <div style="display:flex;justify-content:space-between;padding-top:8px;font-size:14px;font-weight:700"><span>Estimated total (Sep 1)</span><span style="font-family:'Source Code Pro',monospace">$3,500.00</span></div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isSpending }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:32px;display:flex;justify-content:center" data-screen-label="Legacy · Library Spending">
+    <div style="width:100%;max-width:1100px;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="font-size:24px;font-weight:600">Library Spending</div>
+        <div style="display:flex;align-items:center;gap:8px;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 12px;font-size:14px;background:#fff">Aug 1 – Aug 20, 2026<l-i n="chevron-down" s="14" c="#64748B"></l-i></div>
+      </div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px">
+        <table style="width:100%;border-collapse:collapse;font-size:14px">
+          <thead><tr style="border-bottom:1px solid #E2E8F0;color:#64748B;text-align:left"><th style="padding:8px;font-weight:600">Library</th><th style="padding:8px;font-weight:600">Searches</th><th style="padding:8px;font-weight:600">Portfolio</th><th style="padding:8px;font-weight:600">Research</th><th style="padding:8px;font-weight:600;text-align:right">Spend</th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Battery Electrode Tech</td><td style="padding:10px 8px">9</td><td style="padding:10px 8px">1</td><td style="padding:10px 8px">6</td><td style="padding:10px 8px;text-align:right;font-family:'Source Code Pro',monospace">$1,350.00</td></tr>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Medical Device Portfolio</td><td style="padding:10px 8px">7</td><td style="padding:10px 8px">1</td><td style="padding:10px 8px">2</td><td style="padding:10px 8px;text-align:right;font-family:'Source Code Pro',monospace">$980.00</td></tr>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Wearable Sensor Patents</td><td style="padding:10px 8px">4</td><td style="padding:10px 8px">0</td><td style="padding:10px 8px">1</td><td style="padding:10px 8px;text-align:right;font-family:'Source Code Pro',monospace">$425.00</td></tr>
+            <tr><td style="padding:10px 8px;font-weight:700">Total</td><td style="padding:10px 8px;font-weight:700">20</td><td style="padding:10px 8px;font-weight:700">2</td><td style="padding:10px 8px;font-weight:700">9</td><td style="padding:10px 8px;text-align:right;font-family:'Source Code Pro',monospace;font-weight:700">$2,755.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:0;font-size:13px;color:#94A3B8">Shown only on the metered pay-as-you-go Platform plan, to admin and finance roles.</p>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isTeam }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:32px;display:flex;justify-content:center" data-screen-label="Legacy · Team">
+    <div style="width:100%;max-width:1100px;display:flex;flex-direction:column;gap:24px">
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px">
+        <div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;margin-bottom:12px"><l-i n="building-2" s="17" c="#24397A"></l-i>Team</div>
+        <div style="display:flex;gap:8px;max-width:480px"><input value="Hopkins IP Group" style="flex:1;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 12px;font-size:14px"><button style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#F1F5F9">Rename</button></div>
+      </div>
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600"><l-i n="users" s="17" c="#24397A"></l-i>Members<span style="font-size:13px;font-weight:500;color:#64748B">4 of 10 seats</span></div>
+          <div style="display:flex;gap:8px"><input placeholder="colleague@hopkins.house" style="width:260px;height:40px;border:1px solid #E2E8F0;border-radius:8px;padding:0 12px;font-size:14px"><button style="height:40px;padding:0 16px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#3FADD4">Invite</button></div>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:14px">
+          <thead><tr style="border-bottom:1px solid #E2E8F0;color:#64748B;text-align:left"><th style="padding:8px;font-weight:600">Member</th><th style="padding:8px;font-weight:600">Role</th><th style="padding:8px;font-weight:600">Status</th><th></th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px"><div style="font-weight:600">Greg Hopkins</div><div style="font-size:13px;color:#64748B">greg@hopkins.house</div></td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#F1F5F9">Admin</span></td><td style="padding:10px 8px;color:#64748B">Active</td><td></td></tr>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px"><div style="font-weight:600">Sarah Kim</div><div style="font-size:13px;color:#64748B">sarah@hopkins.house</div></td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#F1F5F9">Member</span></td><td style="padding:10px 8px;color:#64748B">Active</td><td style="padding:10px 8px;text-align:right"><button style="border:none;background:transparent;font-size:13px;color:#DC2626;cursor:pointer;padding:4px 8px;border-radius:6px" style-hover="background:#FEE2E2">Remove</button></td></tr>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px"><div style="font-weight:600">Dana Whitfield</div><div style="font-size:13px;color:#64748B">dana@hopkins.house</div></td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#F1F5F9">Finance</span></td><td style="padding:10px 8px;color:#64748B">Active</td><td style="padding:10px 8px;text-align:right"><button style="border:none;background:transparent;font-size:13px;color:#DC2626;cursor:pointer;padding:4px 8px;border-radius:6px" style-hover="background:#FEE2E2">Remove</button></td></tr>
+            <tr><td style="padding:10px 8px"><div style="font-weight:600">mike@hopkins.house</div><div style="font-size:13px;color:#64748B">Invitation sent Aug 14</div></td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#F1F5F9">Member</span></td><td style="padding:10px 8px"><span style="border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;background:#FEF08A;color:#422006">Pending</span></td><td style="padding:10px 8px;text-align:right"><button style="border:none;background:transparent;font-size:13px;color:#64748B;cursor:pointer;padding:4px 8px;border-radius:6px" style-hover="background:#F1F5F9">Resend</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isApikeys }}" hint-placeholder-val="{{ false }}">
+  <div style="padding:32px;display:flex;justify-content:center" data-screen-label="Legacy · API Keys">
+    <div style="width:100%;max-width:1100px">
+      <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600"><l-i n="key-round" s="17" c="#24397A"></l-i>API Keys<span style="font-size:13px;font-weight:500;color:#64748B">Connected Apps</span></div>
+          <button style="height:40px;padding:0 16px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#3FADD4">Create key</button>
+        </div>
+        <table style="width:100%;border-collapse:collapse;font-size:14px">
+          <thead><tr style="border-bottom:1px solid #E2E8F0;color:#64748B;text-align:left"><th style="padding:8px;font-weight:600">Name</th><th style="padding:8px;font-weight:600">Key</th><th style="padding:8px;font-weight:600">Created</th><th style="padding:8px;font-weight:600">Last used</th><th></th></tr></thead>
+          <tbody>
+            <tr style="border-bottom:1px solid #F1F5F9"><td style="padding:10px 8px;font-weight:600">Novelty pipeline</td><td style="padding:10px 8px;font-family:'Source Code Pro',monospace;font-size:12.5px">fiq_live_••••••••7a2f</td><td style="padding:10px 8px;color:#64748B">May 3, 2026</td><td style="padding:10px 8px;color:#64748B">Aug 19, 2026</td><td style="padding:10px 8px;text-align:right"><button style="border:none;background:transparent;font-size:13px;color:#DC2626;cursor:pointer;padding:4px 8px;border-radius:6px" style-hover="background:#FEE2E2">Revoke</button></td></tr>
+            <tr><td style="padding:10px 8px;font-weight:600">Staging</td><td style="padding:10px 8px;font-family:'Source Code Pro',monospace;font-size:12.5px">fiq_test_••••••••c941</td><td style="padding:10px 8px;color:#64748B">Jun 12, 2026</td><td style="padding:10px 8px;color:#64748B">Jul 2, 2026</td><td style="padding:10px 8px;text-align:right"><button style="border:none;background:transparent;font-size:13px;color:#DC2626;cursor:pointer;padding:4px 8px;border-radius:6px" style-hover="background:#FEE2E2">Revoke</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isOnboarding }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:calc(100vh - 96px)" data-screen-label="Legacy · Onboarding">
+    <div style="display:flex;flex-direction:column;align-items:center;gap:32px;padding:64px 16px">
+      <div style="width:100%;max-width:768px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))">
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px">
+          <span style="width:36px;height:36px;border-radius:999px;background:#46C0EC;display:flex;align-items:center;justify-content:center"><l-i n="check" s="16" c="#fff"></l-i></span>
+          <span style="font-size:13px;font-weight:600;text-align:center">Name your Team</span>
+        </div>
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px">
+          <span style="position:absolute;left:calc(-50% + 26px);right:calc(50% + 26px);top:18px;height:1px;background:#46C0EC"></span>
+          <span style="width:36px;height:36px;border-radius:999px;border:2px solid #46C0EC;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#1B3150">2</span>
+          <span style="font-size:13px;font-weight:600;text-align:center">Choose your Subscriptions</span>
+        </div>
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px">
+          <span style="position:absolute;left:calc(-50% + 26px);right:calc(50% + 26px);top:18px;height:1px;background:#E2E8F0"></span>
+          <span style="width:36px;height:36px;border-radius:999px;border:2px solid #E2E8F0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#94A3B8">3</span>
+          <span style="font-size:13px;font-weight:500;color:#94A3B8;text-align:center">Collect Billing Information</span>
+        </div>
+        <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:8px">
+          <span style="position:absolute;left:calc(-50% + 26px);right:calc(50% + 26px);top:18px;height:1px;background:#E2E8F0"></span>
+          <span style="width:36px;height:36px;border-radius:999px;border:2px solid #E2E8F0;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#94A3B8">4</span>
+          <span style="font-size:13px;font-weight:500;color:#94A3B8;text-align:center">Invite Members</span>
+        </div>
+      </div>
+      <div style="max-width:672px;text-align:center">
+        <h1 style="margin:0;font-size:30px;font-weight:600;letter-spacing:-0.02em">Choose your subscriptions</h1>
+        <p style="margin:8px 0 0 0;font-size:16px;color:#64748B">Pick the plan that fits how your team searches. You can change this any time.</p>
+      </div>
+      <div style="width:100%;max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="background:#fff;border:1px solid #E2E8F0;border-radius:16px;padding:24px">
+          <div style="font-size:18px;font-weight:600">Pay as you go</div>
+          <div style="margin:8px 0;font-size:26px;font-weight:700;color:#1B3150">$500<span style="font-size:14px;font-weight:500;color:#64748B"> / mo + usage</span></div>
+          <ul style="margin:12px 0 16px 0;padding-left:18px;font-size:14px;color:#64748B;line-height:1.9"><li>$95 per search</li><li>$225 per portfolio search</li><li>$45 per research thread</li></ul>
+          <button style="width:100%;height:40px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#F1F5F9">Select</button>
+        </div>
+        <div style="background:#fff;border:2px solid #46C0EC;border-radius:16px;padding:24px">
+          <div style="font-size:18px;font-weight:600">Unlimited</div>
+          <div style="margin:8px 0;font-size:26px;font-weight:700;color:#1B3150">$3,500<span style="font-size:14px;font-weight:500;color:#64748B"> / mo, annual</span></div>
+          <ul style="margin:12px 0 16px 0;padding-left:18px;font-size:14px;color:#64748B;line-height:1.9"><li>Unlimited searches</li><li>Unlimited research threads</li><li>Up to 10 members</li></ul>
+          <button style="width:100%;height:40px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:#3FADD4">Select Unlimited</button>
+        </div>
+      </div>
+      <div style="width:100%;max-width:672px;display:flex;justify-content:space-between">
+        <button style="height:40px;padding:0 16px;border-radius:999px;border:1px solid #E2E8F0;background:#fff;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px" style-hover="background:#F1F5F9"><l-i n="arrow-left" s="14" c="#42424C"></l-i>Back</button>
+        <button style="height:40px;padding:0 24px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px" style-hover="background:#3FADD4">Continue<l-i n="arrow-right" s="14" c="#fff"></l-i></button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isNoaccess }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:calc(100vh - 96px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px" data-screen-label="Legacy · No access">
+    <l-i n="credit-card" s="48" c="#94A3B8"></l-i>
+    <div style="text-align:center;max-width:480px">
+      <h3 style="margin:0;font-size:24px;font-weight:600">No active subscription</h3>
+      <p style="margin:8px 0 0 0;font-size:15px;color:#64748B;line-height:1.6">Your team's plan is inactive. Reactivate it to restore access for everyone.</p>
+    </div>
+    <button style="margin-top:8px;height:40px;padding:0 20px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px" style-hover="background:#3FADD4"><l-i n="refresh-ccw" s="14" c="#fff"></l-i>Re-check access</button>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isSuspended }}" hint-placeholder-val="{{ false }}">
+  <div style="min-height:calc(100vh - 96px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px" data-screen-label="Legacy · Suspended">
+    <l-i n="pause" s="48" c="#94A3B8"></l-i>
+    <div style="text-align:center;max-width:480px">
+      <h3 style="margin:0;font-size:24px;font-weight:600">Account suspended</h3>
+      <p style="margin:8px 0 0 0;font-size:15px;color:#64748B;line-height:1.6">This organization's access has been suspended. Contact support@fluidityiq.com to resolve billing and restore access.</p>
+    </div>
+    <button style="margin-top:8px;height:40px;padding:0 20px;border-radius:999px;border:none;background:#46C0EC;color:#F8FAFC;font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px" style-hover="background:#3FADD4"><l-i n="refresh-ccw" s="14" c="#fff"></l-i>Re-check access</button>
+  </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;: {&quot;width&quot;: 1440, &quot;height&quot;: 960}}">
+class Component extends DCLogic {
+  state = { screen: 'settings' };
+  componentDidMount() {
+    const read = () => {
+      const h = (window.location.hash || '#settings').slice(1);
+      const valid = ['settings','subscription','usage','spending','team','apikeys','onboarding','noaccess','suspended'];
+      this.setState({ screen: valid.indexOf(h) >= 0 ? h : 'settings' });
+      window.scrollTo(0, 0);
+    };
+    read();
+    window.addEventListener('hashchange', read);
+  }
+  renderVals() {
+    const s = this.state.screen;
+    const tab = (on) => 'display:flex;align-items:center;gap:8px;height:40px;padding:0 8px;color:#fff;font-size:15px;border-bottom:4px solid ' + (on ? '#46C0EC' : 'transparent') + ';transition:border-color .3s';
+    const standalone = s === 'onboarding' || s === 'noaccess' || s === 'suspended';
+    return {
+      hasShell: true,
+      shellStandalone: standalone,
+      isSettings: s === 'settings', isSubscription: s === 'subscription', isUsage: s === 'usage',
+      isSpending: s === 'spending', isTeam: s === 'team', isApikeys: s === 'apikeys',
+      isOnboarding: s === 'onboarding', isNoaccess: s === 'noaccess', isSuspended: s === 'suspended',
+      tSettings: tab(s === 'settings'), tSubscription: tab(s === 'subscription'), tUsage: tab(s === 'usage'),
+      tSpending: tab(s === 'spending'), tTeam: tab(s === 'team'), tApikeys: tab(s === 'apikeys')
+    };
+  }
+}
+</script>
+</body>
+</html>
