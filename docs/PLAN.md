@@ -7,7 +7,7 @@ screens → hardening), each gated on pixel parity with the `.dc.html` prototype
 ## Progress
 
 - [x] M0 — Scaffold + spec vault
-- [ ] M1 — DAL + mock engine
+- [x] M1 — DAL + mock engine
 - [ ] M2 — Shell (rail, top bar, ⌘K, account menu)
 - [ ] M3 — Libraries home (fiq-01)
 - [ ] M4 — Library workspace (fiq-02)
@@ -41,6 +41,26 @@ screens → hardening), each gated on pixel parity with the `.dc.html` prototype
 - **Parity workflow**: serve `design/` with a static server so prototypes run with their
   `support.js` runtime; compare side-by-side with the dev app at 1440×900, then fluid check
   at 1680/1920.
+- **`/design-language` reference page** (M0): faithful in-app recreation of
+  `fiq-13-design-language.dc.html` — the standing parity target for tokens/type/color.
+  `/` redirects there until the Libraries home lands in M3. Two global rendering choices
+  fell out of its parity check: no `antialiased` on `<html>`, UA-default line-height on
+  prototype-derived layouts (Tailwind preflight's 1.5 runs taller than the prototypes).
+- **Branch-only workflow for now** — milestones land on stacked branches
+  (`m0-scaffold` → `m1-dal` → …); PRs come later when the user asks (PR #1 was closed
+  unmerged on request).
+- **Seed = declared counts + user deltas** (M1): prototypes declare bigger numbers than the
+  sample rows they ship (48 bookmarks vs 6 rows, 12 marked vs 2 flagged, 6 messages vs 4
+  shipped). The declared number is truth; user actions move it by a delta
+  (`store.bookmarkDelta`, `store.artifactCountDeltas`, `innovationCounts`). Corpus-level
+  aggregates ship seeded per search (`aggregatesBySearch`); unseeded searches compute from
+  rows. Contract deltas found while seeding: cluster groups carry `avgScore`+`color` (not
+  bands), years aggregate stacks high/medium/low, `matchRationale` + `figureLabel` on
+  patents/rows, declared totals on claims/citations sections, `sizeBytes` on artifacts.
+- **Seed provenance**: verbatim from fiq-01/02/04/05/06/07/10 + RailTree + AccountMenu.
+  Invented-where-silent (flagged in comments at the definition site): createdAt dates, the
+  archived search row, non-hydrofoil artifact/bookmark splits, G05D treemap count, org name,
+  design abstracts. Color conflicts resolved to RailTree (#2DD4BF sensors, #FBBF24 aquadyne).
 
 ## Stack (pinned at scaffold)
 
